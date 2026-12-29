@@ -1,0 +1,2 @@
+{"payload": {"synthetic_loads": true, "thermal_initialisation": "steady_state"}, "t": "2025-05-15T00:00:00+05:30", "type": "BLOCK_START"}
+{"payload": {"name": "oracle", "p90_peak_kva": 258.1149628962633}, "t": "2025-05-15T00:00:00+05:30", "type": "FORECAST"}

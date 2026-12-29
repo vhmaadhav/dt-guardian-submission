@@ -1,0 +1,23 @@
+bess_kwh: 0
+controller:
+  name: dt_guardian
+  params: {}
+days:
+  synthetic:
+    n: 1
+    tmax: 44
+    tmin: 30
+description: 'One synthetic day: schema and plumbing smoke test.'
+events:
+  overrides:
+    disable:
+    - outages
+    - comms
+    - meter
+    - timeouts
+forecaster:
+  name: persistence
+headroom_every_steps: 4
+name: smoke_dtg
+seed: 20261207
+variant: DT-REF
