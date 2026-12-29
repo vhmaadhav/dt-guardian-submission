@@ -1,0 +1,75 @@
+{
+  "file": "ETTh1.csv",
+  "mode": "full-informer",
+  "manifest_sha256": "f18de3ad269cef59bb07b5438d79bb3042d3be49bdeecf01c1cd6d29695ee066",
+  "step_minutes": 60.0,
+  "steps_per_day": 24,
+  "rows_used": 14400,
+  "rows_in_file": 17420,
+  "splits": {
+    "train": [
+      0,
+      8640,
+      "2016-07-01 00:00:00",
+      "2017-06-25 23:00:00"
+    ],
+    "val": [
+      8640,
+      11520,
+      "2017-06-26 00:00:00",
+      "2017-10-23 23:00:00"
+    ],
+    "test": [
+      11520,
+      14400,
+      "2017-10-24 00:00:00",
+      "2018-02-20 23:00:00"
+    ]
+  },
+  "load_proxy": "sum of |HUFL|,|HULL|,|MUFL|,|MULL|,|LUFL|,|LULL|",
+  "fixed_from_profile": {
+    "r_loss_ratio": 9.862,
+    "k11": 1.0,
+    "k22": 2.0,
+    "tau_w_min": 4.0,
+    "profile": "is1180_eel2_200kva"
+  },
+  "fit": {
+    "rated_load_proxy_units": 12.736242655409741,
+    "dtheta_or_k": 7.035587009302311,
+    "tau_o_min": 599.9999999997932,
+    "x_exp": 0.5000000000000655,
+    "ambient_coef": [
+      4.607877801356316,
+      -4.858956416596006,
+      -1.6565026447226585,
+      -8.540292304320493,
+      -3.525659272809846
+    ],
+    "ambient_terms": [
+      "const",
+      "cos_daily",
+      "sin_daily",
+      "cos_annual",
+      "sin_annual"
+    ],
+    "burn_steps": 48,
+    "rmse_fit_c": 3.8805833509875454,
+    "jacobian_cond": 3.357203504612598e+18,
+    "converged": true,
+    "at_bounds": [
+      "tau_o_min",
+      "x_exp"
+    ],
+    "n_iter": 14,
+    "start_costs": [
+      129386.30202091925,
+      129386.30202091916,
+      129386.30202091922
+    ]
+  },
+  "ambient_proxy_c_range": [
+    -9.753558235936708,
+    18.969388992744083
+  ]
+}

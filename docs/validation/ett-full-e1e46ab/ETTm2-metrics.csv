@@ -1,0 +1,17 @@
+split,task,model,mae,rmse,bias,n
+val,A_free_run,physics_IS2026-7,3.69109,4.57268,0.0330251,11520
+val,A_free_run,persistence_last_train,6.72211,8.22308,0.557346,11520
+val,A_free_run,seasonal_naive_last_train_day,6.74521,8.35076,3.01782,11520
+val,A_free_run,linreg_load,11.3697,12.997,-11.1653,11520
+val,A_free_run,linreg_load_plus_ambient_basis,3.64784,4.53494,-0.167601,11520
+val,B_one_step,physics_IS2026-7,0.324336,0.426089,0.00263468,11520
+val,B_one_step,persistence_t_minus_1,0.216829,0.339735,0.00148772,11520
+val,B_one_step,seasonal_naive_t_minus_24h,3.1,4.3457,0.122737,11520
+test,A_free_run,physics_IS2026-7,3.6426,4.51984,0.966196,11520
+test,A_free_run,persistence_last_train,22.2796,23.392,22.2796,11520
+test,A_free_run,seasonal_naive_last_train_day,24.74,25.5881,24.74,11520
+test,A_free_run,linreg_load,10.2832,12.0232,9.43051,11520
+test,A_free_run,linreg_load_plus_ambient_basis,3.72029,4.6213,0.810419,11520
+test,B_one_step,physics_IS2026-7,0.336036,0.416836,0.0677679,11520
+test,B_one_step,persistence_t_minus_1,0.212498,0.333174,0.000934592,11520
+test,B_one_step,seasonal_naive_t_minus_24h,2.67671,3.55989,0.11839,11520

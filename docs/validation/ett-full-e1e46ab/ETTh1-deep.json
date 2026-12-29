@@ -1,0 +1,23 @@
+{
+  "file": "ETTh1.csv",
+  "horizon_h": 24,
+  "seq_len_h": 96,
+  "epochs_run": 5,
+  "best_val_mse_std": 0.08769268542528152,
+  "test_mse_std": 0.19950635972941988,
+  "test_mae_std": 0.40034270908382474,
+  "test_mae_c": 3.673741276809618,
+  "test_rmse_c": 4.098783850415514,
+  "n_test_windows": 2857,
+  "features": [
+    "OT",
+    "HUFL",
+    "HULL",
+    "MUFL",
+    "MULL",
+    "LUFL",
+    "LULL"
+  ],
+  "torch": "2.16.0+cpu",
+  "protocol": "Informer-style 12/4/4-month split; LSTM 2x64; seed 0; not run locally"
+}

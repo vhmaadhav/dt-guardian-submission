@@ -1,0 +1,142 @@
+{
+ "test": "slovenia",
+ "forecasts": 2628,
+ "places": {
+  "TR1": 219,
+  "TR2": 219,
+  "TR3": 219,
+  "TR4": 219,
+  "TR6": 219,
+  "TR8": 219,
+  "TR9": 219,
+  "TR11": 219,
+  "TR12": 219,
+  "TR14": 219,
+  "TR15": 219,
+  "TR16": 219
+ },
+ "days": 219,
+ "span": [
+  "2025-04-01",
+  "2025-12-29"
+ ],
+ "error_percent": {
+  "ours": NaN,
+  "ours, never saw these stations": NaN,
+  "amazon/chronos-2": 17.784,
+  "google/timesfm-2.5-200m-pytorch": 19.881,
+  "same time yesterday": 26.59,
+  "same time last week": 28.337,
+  "average of last 7 days": 26.104,
+  "blend of recent days": 24.014
+ },
+ "band_holds": {
+  "ours": 0.257,
+  "ours, never saw these stations": 0.739,
+  "amazon/chronos-2": 0.761,
+  "google/timesfm-2.5-200m-pytorch": 0.804
+ },
+ "by_place": {
+  "TR1": {
+   "ours": NaN,
+   "amazon/chronos-2": 5.34,
+   "google/timesfm-2.5-200m-pytorch": 5.94
+  },
+  "TR2": {
+   "ours": NaN,
+   "amazon/chronos-2": 8.27,
+   "google/timesfm-2.5-200m-pytorch": 8.56
+  },
+  "TR3": {
+   "ours": NaN,
+   "amazon/chronos-2": 23.64,
+   "google/timesfm-2.5-200m-pytorch": 24.7
+  },
+  "TR4": {
+   "ours": NaN,
+   "amazon/chronos-2": 20.37,
+   "google/timesfm-2.5-200m-pytorch": 21.42
+  },
+  "TR6": {
+   "ours": NaN,
+   "amazon/chronos-2": 24.29,
+   "google/timesfm-2.5-200m-pytorch": 25.06
+  },
+  "TR8": {
+   "ours": NaN,
+   "amazon/chronos-2": 10.76,
+   "google/timesfm-2.5-200m-pytorch": 12.69
+  },
+  "TR9": {
+   "ours": NaN,
+   "amazon/chronos-2": 17.91,
+   "google/timesfm-2.5-200m-pytorch": 20.64
+  },
+  "TR11": {
+   "ours": NaN,
+   "amazon/chronos-2": 9.95,
+   "google/timesfm-2.5-200m-pytorch": 10.97
+  },
+  "TR12": {
+   "ours": NaN,
+   "amazon/chronos-2": 30.09,
+   "google/timesfm-2.5-200m-pytorch": 37.71
+  },
+  "TR14": {
+   "ours": NaN,
+   "amazon/chronos-2": 20.3,
+   "google/timesfm-2.5-200m-pytorch": 20.86
+  },
+  "TR15": {
+   "ours": NaN,
+   "amazon/chronos-2": 29.5,
+   "google/timesfm-2.5-200m-pytorch": 33.37
+  },
+  "TR16": {
+   "ours": NaN,
+   "amazon/chronos-2": 12.99,
+   "google/timesfm-2.5-200m-pytorch": 16.65
+  }
+ },
+ "ours_minus": {
+  "amazon/chronos-2": [
+   NaN,
+   3.213,
+   5.336
+  ],
+  "google/timesfm-2.5-200m-pytorch": [
+   NaN,
+   0.408,
+   2.747
+  ],
+  "same time yesterday": [
+   NaN,
+   -7.163,
+   -3.505
+  ],
+  "same time last week": [
+   NaN,
+   -10.271,
+   -4.954
+  ],
+  "average of last 7 days": [
+   NaN,
+   -6.107,
+   -3.028
+  ],
+  "blend of recent days": [
+   NaN,
+   -3.3,
+   -1.505
+  ]
+ },
+ "verdict": {
+  "amazon/chronos-2": "not shown",
+  "google/timesfm-2.5-200m-pytorch": "not shown",
+  "same time yesterday": "more accurate",
+  "same time last week": "more accurate",
+  "average of last 7 days": "more accurate",
+  "blend of recent days": "more accurate",
+  "honest band": false
+ }
+}

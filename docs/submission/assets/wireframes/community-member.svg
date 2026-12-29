@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="390" height="844" viewBox="0 0 390 844">
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", "Noto Sans Devanagari", "Noto Sans Tamil", sans-serif; fill: #111; }
+    .s { font-size: 11px; fill: #555; }
+    .m { font-size: 13px; fill: #333; }
+    .h { font-size: 11px; font-weight: 700; fill: #555; letter-spacing: 0.4px; }
+    .big { font-size: 36px; font-weight: 700; }
+    .acc { fill: #0d7a6f; }
+    .accTxt { fill: #0d7a6f; }
+    .card { fill: #f4f4f4; stroke: #bdbdbd; stroke-width: 1; }
+    .pill { fill: #0d7a6f; }
+    .pillTxt { font-size: 12px; font-weight: 700; fill: #ffffff; }
+    .off { fill: #e2e2e2; }
+  </style>
+
+  <!-- device frame -->
+  <rect x="1" y="1" width="388" height="842" rx="24" fill="#ffffff" stroke="#888" stroke-width="2"/>
+  <text x="20" y="22" class="s">9:41</text>
+
+  <!-- header -->
+  <text x="20" y="50" font-size="17" font-weight="700">Your neighbourhood power</text>
+  <text x="20" y="70" class="s">आपका मोहल्ला · உங்கள் பகுதி</text>
+  <rect x="282" y="34" width="88" height="24" rx="12" class="pill"/>
+  <text x="326" y="51" text-anchor="middle" class="pillTxt">OPTED IN</text>
+
+  <!-- card 1: today's solar-window savings -->
+  <rect x="16" y="88" width="358" height="142" rx="14" class="card"/>
+  <text x="32" y="110" class="h">TODAY · SOLAR WINDOW 09:00–16:00</text>
+  <text x="32" y="152" class="big">₹ 14.20</text>
+  <text x="32" y="172" class="s">saved today (example)</text>
+  <line x1="200" y1="122" x2="200" y2="188" stroke="#bdbdbd"/>
+  <text x="216" y="148" font-size="22" font-weight="700" class="accTxt">2.4 kWh</text>
+  <text x="216" y="166" class="s">moved into the solar window</text>
+  <text x="216" y="180" class="s">(example: pump +</text>
+  <text x="216" y="194" class="s">shared flexible loads)</text>
+  <rect x="32" y="200" width="326" height="10" rx="5" fill="#dddddd"/>
+  <rect x="32" y="200" width="202" height="10" rx="5" class="acc"/>
+  <text x="32" y="222" class="s">62% of your flexible use ran in solar hours (example)</text>
+
+  <!-- card 2: critical bus status (clinic and telecom only) -->
+  <rect x="16" y="242" width="358" height="178" rx="14" class="card"/>
+  <text x="32" y="264" class="h">CRITICAL BUS · never curtailed</text>
+
+  <circle cx="56" cy="290" r="15" fill="#ffffff" stroke="#111" stroke-width="2"/>
+  <path d="M56 283 V297 M49 290 H63" stroke="#111" stroke-width="3"/>
+  <text x="82" y="295" class="m">Clinic · 5 kW</text>
+  <rect x="292" y="278" width="60" height="24" rx="12" class="pill"/>
+  <text x="322" y="294" text-anchor="middle" class="pillTxt">ON</text>
+
+  <circle cx="56" cy="330" r="15" fill="#ffffff" stroke="#111" stroke-width="2"/>
+  <path d="M56 322 L64 338 L48 338 Z" fill="none" stroke="#111" stroke-width="2"/>
+  <text x="82" y="335" class="m">Telecom tower · 3 kW</text>
+  <rect x="292" y="318" width="60" height="24" rx="12" class="pill"/>
+  <text x="322" y="334" text-anchor="middle" class="pillTxt">ON</text>
+
+  <text x="32" y="368" font-size="12" font-weight="700">Shared battery supplying critical bus: YES</text>
+  <rect x="32" y="374" width="326" height="8" rx="4" fill="#dddddd"/>
+  <rect x="32" y="374" width="209" height="8" rx="4" class="acc"/>
+  <line x1="113.5" y1="371" x2="113.5" y2="385" stroke="#111" stroke-width="2" stroke-dasharray="3 2"/>
+  <text x="32" y="400" class="s">SoC 64% (example) · dashed line = reserve floor 25%</text>
+
+  <!-- community pumps: flexible, not critical -->
+  <text x="32" y="438" class="s">Community pumps (flexible, solar window): 2 of 4 running (example)</text>
+
+  <!-- card 3: fair-rotation log -->
+  <rect x="16" y="448" width="358" height="132" rx="14" class="card"/>
+  <text x="32" y="470" class="h">FAIR ROTATION LOG</text>
+  <text x="32" y="494" class="m"><tspan font-weight="700">18:10</tspan>  Deferred 30 min · not your turn</text>
+  <text x="32" y="518" class="m"><tspan font-weight="700">19:30</tspan>  Your turn · flexible load allowed</text>
+  <text x="32" y="542" class="m"><tspan font-weight="700">Tomorrow 06:00</tspan>  Next rotation slot</text>
+  <text x="32" y="564" class="s">Turns are shared by household group (example entries).</text>
+
+  <!-- urgent override: one tap -->
+  <rect x="16" y="594" width="358" height="70" rx="14" fill="#ffffff" stroke="#0d7a6f" stroke-width="3"/>
+  <text x="195" y="624" text-anchor="middle" font-size="22" font-weight="700" class="accTxt">URGENT OVERRIDE</text>
+  <text x="195" y="648" text-anchor="middle" class="s">तुरंत ओवरराइड · அவசர மேலெழுத்து · tap once</text>
+  <text x="195" y="682" text-anchor="middle" class="s">Every override is logged and capped:</text>
+  <text x="195" y="698" text-anchor="middle" class="s">2 per household per week (cap value illustrative)</text>
+
+  <text x="195" y="724" text-anchor="middle" font-size="11" fill="#777777">Illustrative — synthetic values. Not field data.</text>
+
+  <!-- bottom navigation -->
+  <line x1="0" y1="744" x2="390" y2="744" stroke="#bdbdbd"/>
+  <circle cx="65" cy="772" r="14" class="acc"/>
+  <circle cx="195" cy="772" r="14" fill="#ffffff" stroke="#111" stroke-width="2"/>
+  <circle cx="325" cy="772" r="14" fill="#ffffff" stroke="#111" stroke-width="2"/>
+  <text x="65" y="802" text-anchor="middle" class="s" font-weight="700">Today</text>
+  <text x="195" y="802" text-anchor="middle" class="s">Turns</text>
+  <text x="325" y="802" text-anchor="middle" class="s">Help · मदद</text>
+  <rect x="145" y="828" width="100" height="4" rx="2" fill="#111"/>
+</svg>

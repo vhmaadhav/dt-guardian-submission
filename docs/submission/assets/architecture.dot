@@ -1,0 +1,33 @@
+digraph guardian {
+  graph [rankdir=LR, bgcolor="#F6F8FB", pad="0.35", nodesep="0.32", ranksep="0.55", fontname="DejaVu Sans", fontsize=20, labelloc=t, label="DT Guardian | implemented software simulation\nOffline control loop; hardware and utility integration remain proposed", compound=true];
+  node [shape=box, style="rounded,filled", fillcolor="#FFFFFF", color="#CAD5E2", fontname="DejaVu Sans", fontsize=12, margin="0.18,0.14", penwidth=1.2];
+  edge [color="#62758B", arrowsize=0.75, fontname="DejaVu Sans", fontsize=10];
+
+  inputs [label="Scenario inputs\nWeather reanalysis\nSynthetic loads, PV and availability", fillcolor="#E8EFFA"];
+  observe [label="Observe\nP/Q, thermal state, BESS state\nEndpoint health"];
+  forecast [label="Forecast\nQuantile GBM + conformal intervals"];
+  headroom [label="Thermal envelope\nAsset-specific headroom\nModel and criterion dependent"];
+  plan [label="Plan\nMILP; ageing and unmet-energy costs\nSoft export cap; voltage proxy\nOptional heat-alert reserve", fillcolor="#DCEFEA", color="#5B9E8B"];
+  fallback [label="On optimiser failure\nGreedy fallback; checked hold\nEscalate insufficient flexibility", fillcolor="#FFF2DA", color="#C9A45B"];
+  validate [label="Validate actions\nControl rights and consent\nT0 curtailment guard"];
+  plant [label="Advance simulated plant\nLoads and BESS; thermal step\nLumped feeder voltage"];
+  record [label="Record evidence\nTime series, why-records and metrics", fillcolor="#E8EFFA"];
+  limits [label="Limits\nNo guarantee of safe supply\nFinite BESS can leave critical energy unserved\nVoltage proxy is not power quality or full power flow", fillcolor="#FFF2DA", color="#C9A45B"];
+  proposed [label="Outside demonstrated implementation\nReal meter and endpoint adapters\nPower-quality control; OpenDSS AC flow\nElectrical single-line and approvals", fillcolor="#ECEFF3", color="#A6AFBB", style="rounded,filled,dashed"];
+
+  inputs -> observe;
+  observe -> forecast;
+  observe -> headroom;
+  forecast -> plan;
+  headroom -> plan;
+  plan -> validate;
+  plan -> fallback [label="failure"];
+  fallback -> validate;
+  validate -> plant;
+  plant -> record;
+  plant -> observe [label="next step", constraint=false, color="#5B9E8B"];
+  {rank=same; forecast; headroom; proposed;}
+  {rank=same; plan; fallback; limits;}
+  headroom -> proposed [style=invis];
+  fallback -> limits [style=invis];
+}

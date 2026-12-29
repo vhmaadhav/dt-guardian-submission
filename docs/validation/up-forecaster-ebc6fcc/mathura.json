@@ -1,0 +1,74 @@
+{
+ "test": "mathura",
+ "forecasts": 1804,
+ "places": {
+  "Mathura": 1804
+ },
+ "days": 456,
+ "span": [
+  "2019-10-01",
+  "2021-02-19"
+ ],
+ "error_percent": {
+  "ours": 18.206,
+  "amazon/chronos-2": 17.862,
+  "google/timesfm-2.5-200m-pytorch": 18.291,
+  "same time yesterday": 22.985,
+  "same time last week": 26.942,
+  "average of last 7 days": 19.691,
+  "blend of recent days": 18.726
+ },
+ "band_holds": {
+  "ours": 0.744,
+  "amazon/chronos-2": 0.773,
+  "google/timesfm-2.5-200m-pytorch": 0.79
+ },
+ "by_place": {
+  "Mathura": {
+   "ours": 18.21,
+   "amazon/chronos-2": 17.86,
+   "google/timesfm-2.5-200m-pytorch": 18.29
+  }
+ },
+ "ours_minus": {
+  "amazon/chronos-2": [
+   0.344,
+   0.205,
+   0.484
+  ],
+  "google/timesfm-2.5-200m-pytorch": [
+   -0.084,
+   -0.285,
+   0.106
+  ],
+  "same time yesterday": [
+   -4.779,
+   -5.129,
+   -4.446
+  ],
+  "same time last week": [
+   -8.736,
+   -9.566,
+   -7.953
+  ],
+  "average of last 7 days": [
+   -1.484,
+   -1.843,
+   -1.131
+  ],
+  "blend of recent days": [
+   -0.52,
+   -0.705,
+   -0.336
+  ]
+ },
+ "verdict": {
+  "amazon/chronos-2": "not shown",
+  "google/timesfm-2.5-200m-pytorch": "as accurate",
+  "same time yesterday": "more accurate",
+  "same time last week": "more accurate",
+  "average of last 7 days": "more accurate",
+  "blend of recent days": "more accurate",
+  "honest band": true
+ }
+}

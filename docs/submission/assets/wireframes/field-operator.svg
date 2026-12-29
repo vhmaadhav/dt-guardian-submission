@@ -1,0 +1,177 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="800" viewBox="0 0 1280 800">
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif; fill: #111; }
+    .s { font-size: 11px; fill: #555; }
+    .m { font-size: 13px; fill: #333; }
+    .h { font-size: 11px; font-weight: 700; fill: #555; letter-spacing: 0.4px; }
+    .acc { fill: #0d7a6f; }
+    .accTxt { fill: #0d7a6f; }
+    .card { fill: #f6f6f6; stroke: #bdbdbd; stroke-width: 1; }
+    .track { stroke: #111; fill: none; }
+    .w { fill: #ffffff; }
+  </style>
+
+  <!-- background and top bar -->
+  <rect x="0" y="0" width="1280" height="800" fill="#ffffff"/>
+  <rect x="0" y="0" width="1280" height="56" fill="#2b2b2b"/>
+  <text x="24" y="35" font-size="18" font-weight="700" class="w">DT Guardian · Field operator console</text>
+  <text x="840" y="35" font-size="13" class="w">Operator: local SHG / cooperative (example)</text>
+  <rect x="1140" y="16" width="124" height="24" rx="12" class="acc"/>
+  <text x="1202" y="32" text-anchor="middle" font-size="12" font-weight="700" class="w">EDGE ONLINE</text>
+
+  <!-- A1: edge controller health -->
+  <rect x="16" y="72" width="380" height="150" rx="10" class="card"/>
+  <text x="32" y="94" class="h">EDGE CONTROLLER HEALTH</text>
+  <circle cx="36" cy="122" r="6" class="acc"/>
+  <text x="50" y="127" font-size="16" font-weight="700">Online · heartbeat OK (example)</text>
+  <text x="32" y="150" font-size="12" class="m">Last cloud sync: 2 min ago (example)</text>
+  <text x="32" y="172" font-size="12" class="m">Works offline: YES, dispatch runs on the edge box</text>
+  <text x="32" y="194" font-size="12" class="m">Queued records to upload: 0 (example)</text>
+
+  <!-- A2: failsafe status -->
+  <rect x="16" y="234" width="380" height="170" rx="10" class="card"/>
+  <text x="32" y="256" class="h">FAILSAFE STATUS</text>
+  <rect x="32" y="268" width="348" height="34" rx="6" fill="#ffffff" stroke="#999"/>
+  <text x="44" y="290" font-size="13">Primary · MILP optimiser</text>
+  <text x="368" y="290" text-anchor="end" class="s" font-weight="700">STANDBY</text>
+  <rect x="32" y="310" width="348" height="34" rx="6" class="acc"/>
+  <text x="44" y="332" font-size="13" font-weight="700" class="w">Active · Deterministic fail-safe chain</text>
+  <text x="368" y="332" text-anchor="end" font-size="11" font-weight="700" class="w">ACTIVE</text>
+  <text x="32" y="362" font-size="12" class="m">Chain: EVs → pumps → least-burden AC → safe hold</text>
+  <text x="32" y="384" font-size="12" class="m">OPTIMISER_FALLBACK events today: 1 (example)</text>
+
+  <!-- A3: today's actions -->
+  <rect x="16" y="416" width="380" height="344" rx="10" class="card"/>
+  <text x="32" y="438" class="h">TODAY'S ACTIONS (example plan)</text>
+
+  <circle cx="38" cy="478" r="12" fill="#111"/>
+  <text x="38" y="482" text-anchor="middle" font-size="12" font-weight="700" class="w">1</text>
+  <text x="60" y="476" font-size="13" font-weight="700">Pump group run moved to 11:00–14:00</text>
+  <text x="60" y="492" class="s">solar window; 4 pumps × 3.7 kW (example)</text>
+
+  <circle cx="38" cy="528" r="12" fill="#111"/>
+  <text x="38" y="532" text-anchor="middle" font-size="12" font-weight="700" class="w">2</text>
+  <text x="60" y="526" font-size="12" font-weight="700">E-rickshaw yard charging deferred 19:00–20:30</text>
+  <text x="60" y="542" class="s">3 vehicles (example); fair rotation, lowest burden first</text>
+
+  <circle cx="38" cy="578" r="12" fill="#111"/>
+  <text x="38" y="582" text-anchor="middle" font-size="12" font-weight="700" class="w">3</text>
+  <text x="60" y="576" font-size="12" font-weight="700">BESS holds reserve floor at evening peak</text>
+  <text x="60" y="592" class="s">clinic + telecom stay on the critical bus</text>
+
+  <circle cx="38" cy="628" r="12" fill="#111"/>
+  <text x="38" y="632" text-anchor="middle" font-size="12" font-weight="700" class="w">4</text>
+  <text x="60" y="626" font-size="13" font-weight="700">Heat alert: reserve +15 pts for 2 hours</text>
+  <text x="60" y="642" class="s">only if hot-spot forecast nears 120 °C (example)</text>
+
+  <circle cx="38" cy="678" r="12" fill="#111"/>
+  <text x="38" y="682" text-anchor="middle" font-size="12" font-weight="700" class="w">5</text>
+  <text x="60" y="676" font-size="13" font-weight="700">No call-out needed today</text>
+  <text x="60" y="692" class="s">no essential energy forecast unmet (example)</text>
+
+  <!-- B1: DT loading and temperature -->
+  <rect x="412" y="72" width="468" height="300" rx="10" class="card"/>
+  <text x="428" y="94" class="h">DT LOADING &amp; TEMPERATURE · 200 kVA ONAN</text>
+  <rect x="628.5" y="104" width="52.5" height="186" fill="#e3f1ee"/>
+  <text x="654" y="118" text-anchor="middle" font-size="10" class="accTxt">11–14h</text>
+  <line x1="436" y1="130" x2="856" y2="130" stroke="#111" stroke-dasharray="4 4"/>
+  <text x="440" y="126" font-size="10">1.5 pu normal current limit (IEC 60076-7)</text>
+  <line x1="436" y1="183.3" x2="856" y2="183.3" stroke="#777" stroke-dasharray="4 4"/>
+  <text x="440" y="179" font-size="10">1.0 pu = 200 kVA rated</text>
+  <line x1="436" y1="112" x2="436" y2="290" stroke="#777"/>
+  <line x1="436" y1="290" x2="856" y2="290" stroke="#777"/>
+  <polyline points="436,242 471,247.3 506,249.5 541,231.3 576,215.3 611,206.8 628.5,213.2 646,204.7 681,199.3 716,194 751,178 768.5,170.5 786,164.1 803.5,159.9 821,173.3 838.5,204.7 856,236.7" fill="none" stroke="#0d7a6f" stroke-width="2.5"/>
+  <text x="856" y="152" text-anchor="end" font-size="11">peak 1.22 pu at 21:00 (example)</text>
+  <text x="436" y="306" font-size="10">00:00</text>
+  <text x="541" y="306" text-anchor="middle" font-size="10">06:00</text>
+  <text x="646" y="306" text-anchor="middle" font-size="10">12:00</text>
+  <text x="751" y="306" text-anchor="middle" font-size="10">18:00</text>
+  <text x="856" y="306" text-anchor="end" font-size="10">24:00</text>
+
+  <rect x="436" y="318" width="136" height="48" rx="6" fill="#ffffff" stroke="#999"/>
+  <text x="444" y="332" class="s">Peak loading</text>
+  <text x="444" y="350" font-size="17" font-weight="700">122 % kVA</text>
+  <text x="444" y="362" font-size="10" class="s">example, 21:00</text>
+
+  <rect x="580" y="318" width="136" height="48" rx="6" fill="#ffffff" stroke="#999"/>
+  <text x="588" y="332" class="s">Top-oil, peak</text>
+  <text x="588" y="350" font-size="17" font-weight="700">82 °C</text>
+  <text x="588" y="362" font-size="10" class="s">limit 105 °C (normal)</text>
+
+  <rect x="724" y="318" width="136" height="48" rx="6" fill="#ffffff" stroke="#999"/>
+  <text x="732" y="332" class="s">Hot-spot, peak</text>
+  <text x="732" y="350" font-size="17" font-weight="700">101 °C</text>
+  <text x="732" y="362" font-size="10" class="s">IEC 120 · PSPCL 95 °C</text>
+
+  <!-- B2: fairness and equity log -->
+  <rect x="412" y="384" width="468" height="376" rx="10" class="card"/>
+  <text x="428" y="406" class="h">FAIRNESS &amp; EQUITY LOG (opt-in circuits)</text>
+  <text x="432" y="442" font-size="26" font-weight="700" class="accTxt">0.91</text>
+  <text x="500" y="430" font-size="13" font-weight="700">Jain index</text>
+  <text x="500" y="448" class="s">1 = equal shares · 1/n = one circuit takes all (example)</text>
+
+  <text x="432" y="480" class="h">HOUSEHOLD GROUP</text>
+  <text x="620" y="480" class="h">HOUSEHOLDS</text>
+  <text x="716" y="480" class="h">DEFERRALS, 7 DAYS</text>
+  <line x1="432" y1="488" x2="860" y2="488" stroke="#bdbdbd"/>
+  <text x="432" y="508" font-size="13">Low-income</text>
+  <text x="620" y="508" font-size="13">195</text>
+  <text x="716" y="508" font-size="13">14</text>
+  <rect x="790" y="499" width="56" height="10" class="acc"/>
+  <text x="432" y="536" font-size="13">Middle-income</text>
+  <text x="620" y="536" font-size="13">90</text>
+  <text x="716" y="536" font-size="13">6</text>
+  <rect x="790" y="527" width="24" height="10" fill="#888"/>
+  <text x="432" y="564" font-size="13">Higher-use</text>
+  <text x="620" y="564" font-size="13">30</text>
+  <text x="716" y="564" font-size="13">2</text>
+  <rect x="790" y="555" width="8" height="10" fill="#888"/>
+  <text x="432" y="594" class="s">Household counts are scenario values from assumptions.yaml;</text>
+  <text x="432" y="608" class="s">deferral counts are example values only.</text>
+  <text x="432" y="630" class="s">Each deferral goes to the lowest 7-day burden first (BurdenTracker).</text>
+  <text x="432" y="646" class="s">Spread 22 min · Gini 0.18 (example)</text>
+  <rect x="432" y="656" width="436" height="84" fill="none" stroke="#999" stroke-dasharray="6 4"/>
+  <text x="650" y="703" text-anchor="middle" font-size="12" class="s">Jain index, last 14 days (chart placeholder)</text>
+
+  <!-- C1: shared BESS state -->
+  <rect x="896" y="72" width="368" height="300" rx="10" class="card"/>
+  <text x="912" y="94" class="h">SHARED BESS · CRITICAL BUS · 30 kWh (scenario)</text>
+  <rect x="962" y="104" width="20" height="8" fill="#111"/>
+  <rect x="922" y="112" width="100" height="200" rx="8" fill="#ffffff" stroke="#111" stroke-width="2"/>
+  <rect x="926" y="185" width="92" height="123" fill="#0d7a6f" fill-opacity="0.35"/>
+  <line x1="918" y1="260" x2="1026" y2="260" stroke="#111" stroke-width="2" stroke-dasharray="4 3"/>
+  <text x="1044" y="150" font-size="22" font-weight="700">SoC 64%</text>
+  <text x="1044" y="174" font-size="12" font-weight="700" class="accTxt">● SUPPLYING critical bus</text>
+  <text x="1044" y="196" font-size="11" class="s">Reserve floor 25%</text>
+  <text x="1044" y="210" font-size="10" class="s">(design choice, pending approval)</text>
+  <text x="1044" y="236" font-size="11" class="s">Heat-alert reserve +15 pts (example)</text>
+  <text x="1044" y="258" font-size="11" class="s">Time to floor at 8 kW: about 1.5 h</text>
+  <text x="1044" y="274" font-size="10" class="s">(64% − 25%) × 30 kWh ÷ 8 kW,</text>
+  <text x="1044" y="288" font-size="10" class="s">before losses</text>
+  <text x="922" y="340" font-size="11" class="s">Serves clinic (5 kW) and telecom (3 kW) only.</text>
+  <text x="922" y="356" font-size="11" class="s">Community pumps are not on the critical bus.</text>
+
+  <!-- C2: data basis and gaps -->
+  <rect x="896" y="384" width="368" height="376" rx="10" class="card"/>
+  <text x="912" y="406" class="h">DATA BASIS · config/assumptions.yaml</text>
+  <text x="912" y="430" font-size="12" class="m">Low-income households: 195 (scenario)</text>
+  <text x="912" y="452" font-size="12" class="m">Middle-income 90 · higher-use 30 (scenario)</text>
+  <text x="912" y="474" font-size="12" class="m">Community pumps: 4 × 3.7 kW (5 HP)</text>
+  <text x="912" y="496" font-size="12" class="m">Critical bus: clinic 5 kW · telecom 3 kW (T0)</text>
+  <text x="912" y="518" font-size="12" class="m">BESS: 30 kWh scenario · 50 kW (calibration)</text>
+  <text x="912" y="540" font-size="12" class="m">DT: 200 kVA ONAN, 11/0.433 kV (PSPCL spec)</text>
+  <text x="912" y="562" font-size="12" class="m">Limits: top-oil 105 °C, hot-spot 120 °C (IS 2026-7)</text>
+  <text x="912" y="584" font-size="12" class="m">Solar window 09:00–16:00 (press-reported, tier C)</text>
+
+  <rect x="912" y="600" width="336" height="76" rx="6" fill="#ffffff" stroke="#111" stroke-dasharray="5 3"/>
+  <text x="924" y="620" font-size="12" font-weight="700">NOT YET IN BACKEND</text>
+  <text x="924" y="638" font-size="11" class="m">Edge heartbeat, sync queue and fail-safe UI flags</text>
+  <text x="924" y="652" font-size="11" class="m">are mock values; no src/dtg signal found yet.</text>
+
+  <text x="912" y="704" font-size="11" class="s">Every number on this page is an example output for layout.</text>
+  <text x="912" y="720" font-size="11" class="s">Nothing here is measured field data.</text>
+
+  <!-- footer -->
+  <rect x="0" y="770" width="1280" height="30" fill="#e9e9e9"/>
+  <text x="640" y="789" text-anchor="middle" font-size="12" font-weight="700">Illustrative — synthetic values. Not field data. Wireframe for Schneider Challenge 03 submission.</text>
+</svg>

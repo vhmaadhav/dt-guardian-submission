@@ -1,0 +1,72 @@
+{
+  "mode": "protocol",
+  "lgbm": true,
+  "tasks": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+  ],
+  "methods": [
+    "seasonal_naive_official",
+    "seasonal_naive_364d",
+    "vanilla_mlr_scenarios",
+    "vanilla_numeric_sensitivity",
+    "lgbm_cqr_prereg",
+    "lgbm_cqr_selected",
+    "lgbm_oracle_selected"
+  ],
+  "dev_selection": {
+    "dev_tasks": [
+      4,
+      5,
+      6
+    ],
+    "test_tasks": [
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "rule": "lowest mean pinball over dev rounds; ties keep the pre-registered default",
+    "calibration_days_candidates": [
+      30,
+      90,
+      180,
+      365
+    ],
+    "calibration_days_default": 365,
+    "calibration_days_chosen": 180,
+    "vanilla_candidates": [
+      "vanilla_mlr_scenarios",
+      "vanilla_numeric_sensitivity"
+    ],
+    "vanilla_default": "vanilla_mlr_scenarios",
+    "vanilla_chosen": "vanilla_mlr_scenarios",
+    "dev_mean_pinball": {
+      "lgbm_cal30d": 10.718901181898616,
+      "lgbm_cal90d": 9.978128452499568,
+      "lgbm_cal180d": 9.840980978530864,
+      "lgbm_cal365d": 9.85037084707813,
+      "vanilla_mlr_scenarios": 10.532265038566775,
+      "vanilla_numeric_sensitivity": 11.4587190051973
+    }
+  },
+  "archive_sha256": "d68d957270edd93b26a37d0f9b5e901f942abdf34c75eacbe14e417beb16e154",
+  "git_head": "c5bde5bef848de58cff9797c75c48a4d0ec3f4fa",
+  "config_seed": "config/assumptions.yaml forecasting.seed",
+  "lightgbm_threads": 1
+}

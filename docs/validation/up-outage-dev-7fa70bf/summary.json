@@ -1,0 +1,324 @@
+{
+ "city": "Bareilly",
+ "begin": "2019-07-16 00:00:00",
+ "silent_voltage_share": 0.3261,
+ "dropped_origin_share": 0.2589,
+ "lines_homes": [
+  8,
+  6,
+  6,
+  5,
+  5,
+  4,
+  3,
+  3
+ ],
+ "edge_median_s": 0.00267,
+ "model_mb": 0.366,
+ "onsite": {
+  "forecasts": 16827,
+  "cut_share": 0.05116,
+  "metrics": {
+   "ours": {
+    "brier": 0.03793,
+    "skill_pct": 21.94,
+    "auc": 0.8413
+   },
+   "always the average": {
+    "brier": 0.04859,
+    "skill_pct": 0.0,
+    "auc": 0.4996
+   },
+   "same as yesterday": {
+    "brier": 0.06704,
+    "skill_pct": -37.97,
+    "auc": 0.6495
+   },
+   "how often at this time, last 7 days": {
+    "brier": 0.04139,
+    "skill_pct": 14.83,
+    "auc": 0.7693
+   },
+   "how often near this time, last 7 days": {
+    "brier": 0.04051,
+    "skill_pct": 16.63,
+    "auc": 0.8108
+   },
+   "how often near this time, last 28 days": {
+    "brier": 0.03992,
+    "skill_pct": 17.85,
+    "auc": 0.8268
+   }
+  },
+  "brier_diff_ci": {
+   "how often near this time, last 28 days": [
+    -0.00199,
+    -0.00241,
+    -0.00157
+   ],
+   "always the average": [
+    -0.01066,
+    -0.01162,
+    -0.00966
+   ]
+  },
+  "catch_all_pct": {
+   "ours": 36.24,
+   "always the average": 10.41,
+   "same as yesterday": 27.86,
+   "how often at this time, last 7 days": 34.23,
+   "how often near this time, last 7 days": 32.96,
+   "how often near this time, last 28 days": 32.22
+  },
+  "catch_power_on_pct": {
+   "ours": 36.07,
+   "always the average": 10.37,
+   "same as yesterday": 28.28,
+   "how often at this time, last 7 days": 34.63,
+   "how often near this time, last 7 days": 33.18,
+   "how often near this time, last 28 days": 32.5
+  },
+  "catch_diff_vs_28d_all_pct": [
+   4.02,
+   2.82,
+   5.29
+  ],
+  "catch_diff_vs_28d_power_on_pct": [
+   3.57,
+   2.32,
+   4.91
+  ],
+  "by_line": {
+   "0": {
+    "hours_out_day": 3.63,
+    "auc_ours": 0.828,
+    "auc_best_rule": 0.812
+   },
+   "1": {
+    "hours_out_day": 2.08,
+    "auc_ours": 0.862,
+    "auc_best_rule": 0.85
+   },
+   "2": {
+    "hours_out_day": 0.47,
+    "auc_ours": 0.632,
+    "auc_best_rule": 0.577
+   },
+   "3": {
+    "hours_out_day": 0.29,
+    "auc_ours": 0.652,
+    "auc_best_rule": 0.616
+   },
+   "4": {
+    "hours_out_day": 0.79,
+    "auc_ours": 0.733,
+    "auc_best_rule": 0.687
+   },
+   "5": {
+    "hours_out_day": 0.56,
+    "auc_ours": 0.685,
+    "auc_best_rule": 0.663
+   },
+   "6": {
+    "hours_out_day": 0.46,
+    "auc_ours": 0.654,
+    "auc_best_rule": 0.621
+   },
+   "7": {
+    "hours_out_day": 0.56,
+    "auc_ours": 0.665,
+    "auc_best_rule": 0.564
+   }
+  },
+  "calibration": [
+   {
+    "forecast": 0.0107,
+    "observed": 0.0119,
+    "n": 842636
+   },
+   {
+    "forecast": 0.0319,
+    "observed": 0.0306,
+    "n": 449344
+   },
+   {
+    "forecast": 0.0686,
+    "observed": 0.0659,
+    "n": 133566
+   },
+   {
+    "forecast": 0.1441,
+    "observed": 0.1461,
+    "n": 102650
+   },
+   {
+    "forecast": 0.2424,
+    "observed": 0.2436,
+    "n": 41307
+   },
+   {
+    "forecast": 0.374,
+    "observed": 0.3827,
+    "n": 25887
+   },
+   {
+    "forecast": 0.7073,
+    "observed": 0.7551,
+    "n": 20002
+   }
+  ]
+ },
+ "lolo": {
+  "forecasts": 16827,
+  "cut_share": 0.05116,
+  "metrics": {
+   "ours": {
+    "brier": 0.03841,
+    "skill_pct": 20.95,
+    "auc": 0.833
+   },
+   "always the average": {
+    "brier": 0.04859,
+    "skill_pct": 0.0,
+    "auc": 0.4996
+   },
+   "same as yesterday": {
+    "brier": 0.06704,
+    "skill_pct": -37.97,
+    "auc": 0.6495
+   },
+   "how often at this time, last 7 days": {
+    "brier": 0.04139,
+    "skill_pct": 14.83,
+    "auc": 0.7693
+   },
+   "how often near this time, last 7 days": {
+    "brier": 0.04051,
+    "skill_pct": 16.63,
+    "auc": 0.8108
+   },
+   "how often near this time, last 28 days": {
+    "brier": 0.03992,
+    "skill_pct": 17.85,
+    "auc": 0.8268
+   }
+  },
+  "brier_diff_ci": {
+   "how often near this time, last 28 days": [
+    -0.00151,
+    -0.00194,
+    -0.00106
+   ],
+   "always the average": [
+    -0.01018,
+    -0.01113,
+    -0.00918
+   ]
+  },
+  "catch_all_pct": {
+   "ours": 36.01,
+   "always the average": 10.41,
+   "same as yesterday": 27.86,
+   "how often at this time, last 7 days": 34.23,
+   "how often near this time, last 7 days": 32.96,
+   "how often near this time, last 28 days": 32.22
+  },
+  "catch_power_on_pct": {
+   "ours": 35.93,
+   "always the average": 10.37,
+   "same as yesterday": 28.28,
+   "how often at this time, last 7 days": 34.63,
+   "how often near this time, last 7 days": 33.18,
+   "how often near this time, last 28 days": 32.5
+  },
+  "catch_diff_vs_28d_all_pct": [
+   3.79,
+   2.69,
+   4.95
+  ],
+  "catch_diff_vs_28d_power_on_pct": [
+   3.43,
+   2.28,
+   4.65
+  ],
+  "by_line": {
+   "0": {
+    "hours_out_day": 3.63,
+    "auc_ours": 0.821,
+    "auc_best_rule": 0.812
+   },
+   "1": {
+    "hours_out_day": 2.08,
+    "auc_ours": 0.859,
+    "auc_best_rule": 0.85
+   },
+   "2": {
+    "hours_out_day": 0.47,
+    "auc_ours": 0.61,
+    "auc_best_rule": 0.577
+   },
+   "3": {
+    "hours_out_day": 0.29,
+    "auc_ours": 0.623,
+    "auc_best_rule": 0.616
+   },
+   "4": {
+    "hours_out_day": 0.79,
+    "auc_ours": 0.732,
+    "auc_best_rule": 0.687
+   },
+   "5": {
+    "hours_out_day": 0.56,
+    "auc_ours": 0.682,
+    "auc_best_rule": 0.663
+   },
+   "6": {
+    "hours_out_day": 0.46,
+    "auc_ours": 0.65,
+    "auc_best_rule": 0.621
+   },
+   "7": {
+    "hours_out_day": 0.56,
+    "auc_ours": 0.658,
+    "auc_best_rule": 0.564
+   }
+  },
+  "calibration": [
+   {
+    "forecast": 0.0108,
+    "observed": 0.0126,
+    "n": 827609
+   },
+   {
+    "forecast": 0.0318,
+    "observed": 0.0316,
+    "n": 458207
+   },
+   {
+    "forecast": 0.0692,
+    "observed": 0.0707,
+    "n": 159277
+   },
+   {
+    "forecast": 0.1404,
+    "observed": 0.1513,
+    "n": 90985
+   },
+   {
+    "forecast": 0.2424,
+    "observed": 0.248,
+    "n": 35217
+   },
+   {
+    "forecast": 0.3815,
+    "observed": 0.3786,
+    "n": 23489
+   },
+   {
+    "forecast": 0.6821,
+    "observed": 0.7338,
+    "n": 20608
+   }
+  ]
+ }
+}
