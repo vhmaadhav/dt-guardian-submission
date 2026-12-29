@@ -1,0 +1,26 @@
+variant: DT-REF
+seed: 20261207
+days:
+  pick: hottest_contiguous
+  n: 3
+controller:
+  name: dt_guardian
+  params: {}
+forecaster:
+  name: persistence
+  params:
+    spread_frac: 0.1
+bess_kwh: 100
+bess_topology: lv_busbar
+overrides:
+  pv.aggregate_kwp: 120
+events:
+  overrides:
+    disable:
+    - outages
+    - comms
+    - meter
+    - timeouts
+headroom_every_steps: 4
+description: 'Hottest three consecutive days with 120 kWp PV and a 100 kWh LV-busbar battery under DT Guardian.'
+name: high_pv_60pct_bess_busbar

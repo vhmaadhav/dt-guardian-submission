@@ -1,0 +1,152 @@
+{
+  "assets": [
+    {
+      "bytes": 38201784,
+      "git_blob_sha1": null,
+      "path": "lcl/data-00000-of-00001.arrow",
+      "repo": "DAG-UPB/lotsa_energy",
+      "revision": "d75380d0238f1eb9166f12554b807abf826bc690",
+      "role": "reference_subset",
+      "sha256": "c54dede74d58e89184d220a933a1d34a1204277af4030aefe54cf7fb9a1ca592"
+    },
+    {
+      "bytes": 339957816,
+      "git_blob_sha1": null,
+      "path": "london_smart_meters_with_missing/data-00000-of-00002.arrow",
+      "repo": "DAG-UPB/lotsa_energy",
+      "revision": "d75380d0238f1eb9166f12554b807abf826bc690",
+      "role": "households",
+      "sha256": "7960d7a8238bd23d2a65ed68952faa4d53fdb9aee2935cc75e3ed88ef27a5628"
+    },
+    {
+      "bytes": 325354176,
+      "git_blob_sha1": null,
+      "path": "london_smart_meters_with_missing/data-00001-of-00002.arrow",
+      "repo": "DAG-UPB/lotsa_energy",
+      "revision": "d75380d0238f1eb9166f12554b807abf826bc690",
+      "role": "households",
+      "sha256": "0526676b7f481454b876efa608dd02e0786990cae63d6c598f41c71bc6f3ab6d"
+    },
+    {
+      "bytes": 419545,
+      "git_blob_sha1": "c71d3918140865709c451d0150b6e67fe4280d24",
+      "path": "raw_charging_stations/Se_01_2024.csv",
+      "repo": "shadenn/EV_Charging_demand",
+      "revision": "06961234b30849e5ee4120e022e54f9512de87b5",
+      "role": "ev_sessions",
+      "sha256": null
+    },
+    {
+      "bytes": 1035652,
+      "git_blob_sha1": "4388158e47121aad61341aac7f80e465c424e6e5",
+      "path": "raw_charging_stations/Se_01_2025.csv",
+      "repo": "shadenn/EV_Charging_demand",
+      "revision": "06961234b30849e5ee4120e022e54f9512de87b5",
+      "role": "ev_sessions",
+      "sha256": null
+    },
+    {
+      "bytes": 443402,
+      "git_blob_sha1": "2c4821644a6c012986e96d96e3520b75a28d2bc2",
+      "path": "raw_charging_stations/Se_02_2024.csv",
+      "repo": "shadenn/EV_Charging_demand",
+      "revision": "06961234b30849e5ee4120e022e54f9512de87b5",
+      "role": "ev_sessions",
+      "sha256": null
+    },
+    {
+      "bytes": 552116,
+      "git_blob_sha1": "edf2473cc40541189299214269c81cec124f4d8a",
+      "path": "raw_charging_stations/Se_03_2024.csv",
+      "repo": "shadenn/EV_Charging_demand",
+      "revision": "06961234b30849e5ee4120e022e54f9512de87b5",
+      "role": "ev_sessions",
+      "sha256": null
+    },
+    {
+      "bytes": 681646,
+      "git_blob_sha1": "63714308102a81fdb29a302938c8ec9983530b9e",
+      "path": "raw_charging_stations/Se_04_2024.csv",
+      "repo": "shadenn/EV_Charging_demand",
+      "revision": "06961234b30849e5ee4120e022e54f9512de87b5",
+      "role": "ev_sessions",
+      "sha256": null
+    },
+    {
+      "bytes": 723153,
+      "git_blob_sha1": "a9f5dc9fa815c93117ebdcaaa9ffae69dcd0e8ff",
+      "path": "raw_charging_stations/Se_05_2024.csv",
+      "repo": "shadenn/EV_Charging_demand",
+      "revision": "06961234b30849e5ee4120e022e54f9512de87b5",
+      "role": "ev_sessions",
+      "sha256": null
+    },
+    {
+      "bytes": 744680,
+      "git_blob_sha1": "8f8628abed3600561d4c120c2d2d487e3c23088d",
+      "path": "raw_charging_stations/Se_06_2024.csv",
+      "repo": "shadenn/EV_Charging_demand",
+      "revision": "06961234b30849e5ee4120e022e54f9512de87b5",
+      "role": "ev_sessions",
+      "sha256": null
+    },
+    {
+      "bytes": 862993,
+      "git_blob_sha1": "2265f0936e03d3029995b9b2650be6aa4bc8bb79",
+      "path": "raw_charging_stations/Se_07_2024.csv",
+      "repo": "shadenn/EV_Charging_demand",
+      "revision": "06961234b30849e5ee4120e022e54f9512de87b5",
+      "role": "ev_sessions",
+      "sha256": null
+    },
+    {
+      "bytes": 993919,
+      "git_blob_sha1": "3b60e6f62537dd6a9874a51c3f8fedd4c94c4301",
+      "path": "raw_charging_stations/Se_08_2024.csv",
+      "repo": "shadenn/EV_Charging_demand",
+      "revision": "06961234b30849e5ee4120e022e54f9512de87b5",
+      "role": "ev_sessions",
+      "sha256": null
+    },
+    {
+      "bytes": 899905,
+      "git_blob_sha1": "2a7a5a14ccf711ffecbf8f72649e54fbb710e6cc",
+      "path": "raw_charging_stations/Se_09_2024.csv",
+      "repo": "shadenn/EV_Charging_demand",
+      "revision": "06961234b30849e5ee4120e022e54f9512de87b5",
+      "role": "ev_sessions",
+      "sha256": null
+    },
+    {
+      "bytes": 1051923,
+      "git_blob_sha1": "81408ee14b207c8de8a5722033e966a863fb62d6",
+      "path": "raw_charging_stations/Se_10_2024.csv",
+      "repo": "shadenn/EV_Charging_demand",
+      "revision": "06961234b30849e5ee4120e022e54f9512de87b5",
+      "role": "ev_sessions",
+      "sha256": null
+    },
+    {
+      "bytes": 1100028,
+      "git_blob_sha1": "81bd04b1a94ef9fc0ca146027a03e0b6c87fd2e0",
+      "path": "raw_charging_stations/Se_11_2024.csv",
+      "repo": "shadenn/EV_Charging_demand",
+      "revision": "06961234b30849e5ee4120e022e54f9512de87b5",
+      "role": "ev_sessions",
+      "sha256": null
+    },
+    {
+      "bytes": 1200127,
+      "git_blob_sha1": "8d6e8b05b99f1ecf6e6d540fdc9f49946a49a8d2",
+      "path": "raw_charging_stations/Se_12_2024.csv",
+      "repo": "shadenn/EV_Charging_demand",
+      "revision": "06961234b30849e5ee4120e022e54f9512de87b5",
+      "role": "ev_sessions",
+      "sha256": null
+    }
+  ],
+  "ev_card_licence": "CC-BY-4.0",
+  "lcl_original_licence": "Creative Commons Attribution; version UNVERIFIED on primary page",
+  "lcl_primary_source": "https://data.london.gov.uk/dataset/smartmeter-energy-consumption-data-in-london-households-vqm0d",
+  "note": "Non-LFS CSV blobs are pinned by revision plus Git blob SHA-1; fetch records their computed SHA-256 too. Dataset-info inherited byte counts are not download integrity checks."
+}

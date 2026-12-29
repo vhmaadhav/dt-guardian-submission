@@ -1,0 +1,26 @@
+variant: DT-REF
+seed: 20261207
+days:
+  pick: hottest_contiguous
+  n: 3
+controller:
+  name: no_control
+  params: {}
+forecaster:
+  name: persistence
+  params:
+    spread_frac: 0.1
+bess_kwh: 100
+events:
+  overrides:
+    outage_profile: legacy_esmi
+    disable:
+    - comms
+    - meter
+    - timeouts
+headroom_every_steps: 4
+description: 'Stochastic outages on the unscaled ESMI urban profile (#95): 54.1 min/day of 0 V
+  time, including monitoring-downtime blocks, against 36 min/day for the FY2024-25 anchor. Stress
+  case, not a current estimate; drawn from events.outage_legacy_rate_per_day with the fitted urban
+  start-hour and duration shape. Same seed as the other scenarios.'
+name: legacy_esmi

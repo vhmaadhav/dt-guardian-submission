@@ -1,0 +1,21 @@
+variant: DT-REF
+seed: 20261207
+days:
+  pick: hottest_contiguous
+  n: 3
+controller:
+  name: no_control
+  params: {}
+forecaster:
+  name: quantile_gbm
+bess_kwh: 0
+events:
+  overrides:
+    disable:
+    - outages
+    - comms
+    - meter
+    - timeouts
+headroom_every_steps: 4
+description: GBM forecast with strictly pre-scenario training and CQR intervals.
+name: hot_evening_gbm

@@ -1,0 +1,48 @@
+name: re_monsoon_low_solar
+variant: DT-REF
+seed: 20261207
+days:
+  start: '2024-06-29'
+  end: '2024-06-30'
+  n: 1
+controller:
+  name: reserve_flex
+  params: {}
+forecaster:
+  name: persistence
+  params:
+    spread_frac: 0.1
+bess_kwh: 30
+bess_topology: critical_bus
+overrides:
+  pv.aggregate_kwp: 40
+  pv.derate: 0.4
+  bess.p_max_kw: 15
+  bess.soc_init: 0.5
+events:
+  overrides:
+    outages_local:
+    - - '18:30'
+      - '20:30'
+    - - '21:30'
+      - '23:30'
+    disable:
+    - comms
+    - meter
+    - timeouts
+headroom_every_steps: 4
+description: >
+  SYNTHETIC 1-day monsoon low-solar intermittency scenario (DT-REF loads, outages,
+  derate proxy, and BESS sizing are synthetic; weather uses real Open-Meteo ERA5
+  Lucknow reanalysis for 2024-06-29, the lowest-solar day in the committed archive:
+  100% cloud cover 06:00-18:00, peak 501 W/m2, daily hourly sum 3319 W/m2).
+  Applies pv.derate=0.4 (synthetic heavy-monsoon attenuation proxy on the 40 kWp
+  base PV) and starts the 30 kWh / 15 kW critical-bus BESS at soc_init=0.5 so
+  suppressed daytime solar cannot recharge the battery before two evening/night
+  supply gaps (18:30-20:30 and 21:30-23:30, with a 1-hour recharge window between
+  them). Simulator note: config/assumptions.yaml has no synthetic overcast/rain
+  irradiance override, so this combines the lowest-solar ERA5 day with pv.derate.
+  Causal evaluation (hide_future_outages=True) is enforced by
+  scripts/eval_intermittency.py (not a YAML key). Baseline DT-REF EV yard stays at
+  defaults for schema parity; this scenario centers community pumps, DT copper
+  losses, and critical-bus reserve under solar recharge scarcity.

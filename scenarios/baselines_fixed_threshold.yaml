@@ -1,0 +1,24 @@
+variant: DT-REF
+seed: 20261207
+days:
+  pick: hottest_contiguous
+  n: 3
+controller:
+  name: fixed_threshold
+  params:
+    threshold_pu: 1.0
+forecaster:
+  name: persistence
+  params:
+    spread_frac: 0.1
+bess_kwh: 0
+events:
+  overrides:
+    disable:
+    - outages
+    - comms
+    - meter
+    - timeouts
+headroom_every_steps: 4
+description: 'Hot evening, fixed 1.0 pu measurement threshold (no forecast, no thermal model).'
+name: baselines_fixed_threshold

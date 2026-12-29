@@ -1,0 +1,25 @@
+variant: DT-REF
+seed: 20261207
+days:
+  pick: design_hot
+  n: 3
+controller:
+  name: no_control
+  params: {}
+forecaster:
+  name: persistence
+  params:
+    spread_frac: 0.1
+bess_kwh: 0
+events:
+  overrides:
+    disable:
+    - outages
+    - comms
+    - timeouts
+headroom_every_steps: 4
+description: 'Noisy/missing meter: hold last good measurement.'
+overrides:
+  events.meter_missing_prob: 0.2
+  events.meter_noise_sd_frac: 0.1
+name: noisy_meter

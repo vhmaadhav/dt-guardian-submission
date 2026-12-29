@@ -1,0 +1,29 @@
+variant: DT-REF
+seed: 20261207
+days:
+  pick: design_hot
+  n: 3
+controller:
+  name: no_control
+  params: {}
+forecaster:
+  name: persistence
+  params:
+    spread_frac: 0.1
+bess_kwh: 0
+events:
+  overrides:
+    disable:
+    - outages
+    - comms
+    - meter
+    - timeouts
+headroom_every_steps: 4
+description: >-
+  High-AC sensitivity: the pre-#94 appliance mix (all middle and higher-use households own AC, 38.1% of
+  households; every low-income household has a cooler) at the #94 calibrated household level. Isolates the
+  effect of the BEE/CLASP Composite-zone AC share on the design-hot peak.
+overrides:
+  neighbourhood.ac_ownership_pct: 38.1
+  neighbourhood.cooler_ownership_pct: 100
+name: high_ac

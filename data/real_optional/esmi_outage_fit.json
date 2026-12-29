@@ -1,0 +1,612 @@
+{
+  "dataset": {
+    "citation": "Prayas (Energy Group), Electricity Supply Monitoring Initiative (ESMI) minute-wise voltage data, https://doi.org/10.7910/DVN/CLLZZM, Harvard Dataverse, V2 (2021)",
+    "doi": "doi:10.7910/DVN/CLLZZM",
+    "url": "https://doi.org/10.7910/DVN/CLLZZM",
+    "licence": "CC0 1.0 Universal (public domain dedication), https://creativecommons.org/publicdomain/zero/1.0/",
+    "access_date": "2026-10-22",
+    "guestbook_id": 251,
+    "guestbook_question_id": 182,
+    "files": [
+      {
+        "id": 3360848,
+        "label": "ESMI location information.tab",
+        "name": "esmi_location_information.tab",
+        "size_bytes": 56731,
+        "md5_dataverse": "f3e785dd06350a6c8e714ceca9b743a7",
+        "md5_served": "80c4d155133303adc5a7ba05d908305e",
+        "md5_matches_metadata": false
+      },
+      {
+        "id": 3360846,
+        "label": "ESMI minute-wise voltage data 2014.tab",
+        "name": "esmi_minute_voltage_2014.tab",
+        "size_bytes": 15311456,
+        "md5_dataverse": "2e78dafcbdc21e46b91d59b851ddf90a",
+        "md5_served": "c8db566fc503be168e20e1f0b57a0e37",
+        "md5_matches_metadata": false
+      },
+      {
+        "id": 3360855,
+        "label": "ESMI minute-wise voltage data 2015.tab",
+        "name": "esmi_minute_voltage_2015.tab",
+        "size_bytes": 205062222,
+        "md5_dataverse": "f75a2dbbfe919c251d14f4aff60c03cd",
+        "md5_served": "2a66ecae446e882de40c51dd9e982d61",
+        "md5_matches_metadata": false
+      }
+    ],
+    "years_used": [
+      "2014",
+      "2015"
+    ],
+    "window_start": "2014-10-22",
+    "window_end": "2015-12-31"
+  },
+  "detection": {
+    "zero_voltage_v": 0.0,
+    "min_minutes": 5,
+    "max_minutes": 1440,
+    "missing_rule": "a nan minute is unavailable data; it breaks a run and is never an outage",
+    "minimum_rule": "runs shorter than min_minutes are meter/voltage blips and are dropped; the 5-minute default is a sensitivity choice (see sensitivity.min_minutes)",
+    "offline_rule": "runs of max_minutes or more are monitoring downtime and are excluded from the event fit; their minutes stay in the raw level so the exclusion is quantified",
+    "censoring_rule": "a run touching a missing sample or the window edge is censored: it counts in the raw level and is dropped from the duration and start-hour fits"
+  },
+  "sites": {
+    "observed": 190,
+    "with_location": 190,
+    "unmatched": 0,
+    "by_class": {
+      "urban": 55,
+      "municipal": 89,
+      "rural": 46
+    },
+    "up_sites": 31,
+    "known_minutes": 49537500,
+    "raw_voltage": {
+      "min_positive_v": 44.0,
+      "positive_below_50_v": 155
+    }
+  },
+  "anchors": {
+    "source": "PIB/MoP FY2024-25 average daily supply hours, rural 22.6 h and urban 23.4 h (docs/research/evidence-2026-10-21b-directions.md); municipal areas are treated as urban",
+    "supply_hours_per_day": {
+      "urban": 23.4,
+      "municipal": 23.4,
+      "rural": 22.6
+    }
+  },
+  "classes": {
+    "urban": {
+      "sites": 55,
+      "site_days": 8833.4,
+      "events": {
+        "n": 4657,
+        "per_day": 0.5272,
+        "raw_median_min": 25.0,
+        "raw_mean_min": 49.08,
+        "grid_median_min": 30.0,
+        "grid_mean_min": 51.31,
+        "quantiles_raw_min": {
+          "p10": 6.0,
+          "p25": 9.0,
+          "p50": 25.0,
+          "p75": 59.0,
+          "p90": 79.0,
+          "p95": 133.0,
+          "p99": 484.32
+        },
+        "share_gt_3h": 0.0339,
+        "share_1_3h": 0.2804,
+        "start_share_17_23": 0.236,
+        "evening_min_per_day_17_23": 6.03,
+        "site_day_share_with_gt_3h": 0.0171,
+        "share_ge_24h": 0.0002,
+        "censored_runs": 72,
+        "blip_runs": 2368,
+        "offline_runs": 67,
+        "offline_sites": 21,
+        "start_hour_counts": [
+          80,
+          61,
+          48,
+          55,
+          43,
+          69,
+          196,
+          218,
+          241,
+          296,
+          377,
+          363,
+          307,
+          286,
+          270,
+          274,
+          275,
+          272,
+          243,
+          203,
+          137,
+          135,
+          109,
+          99
+        ],
+        "start_hour_weights": [
+          0.017178,
+          0.013099,
+          0.010307,
+          0.01181,
+          0.009233,
+          0.014816,
+          0.042087,
+          0.046811,
+          0.05175,
+          0.06356,
+          0.08095500000000005,
+          0.077947,
+          0.065922,
+          0.061413,
+          0.057977,
+          0.058836,
+          0.059051,
+          0.058407,
+          0.05218,
+          0.04359,
+          0.029418,
+          0.028989,
+          0.023406,
+          0.021258
+        ]
+      },
+      "level_min_per_day": {
+        "raw": 54.15,
+        "events": 25.87,
+        "offline_blocks": 25.75,
+        "blips": 0.64,
+        "censored": 1.88
+      },
+      "fit": {
+        "median_min": 25.0,
+        "sigma": 1.1615,
+        "raw_mean_min": 49.08,
+        "observed_grid_median_min": 30.0,
+        "observed_grid_mean_min": 51.31,
+        "predicted_grid_median_min": 30.0,
+        "predicted_grid_mean_min": 51.15,
+        "predicted_share_gt_3h": 0.0358,
+        "predicted_share_1_3h": 0.3277,
+        "n": 4657
+      },
+      "anchor": {
+        "supply_hours_per_day": 23.4,
+        "outage_min_per_day": 36.0
+      },
+      "rates": {
+        "legacy_per_day": 1.0585,
+        "scaled_per_day": 0.7038
+      },
+      "scale_factor": 0.6649
+    },
+    "municipal": {
+      "sites": 89,
+      "site_days": 15462.4,
+      "events": {
+        "n": 17073,
+        "per_day": 1.1042,
+        "raw_median_min": 23.0,
+        "raw_mean_min": 60.53,
+        "grid_median_min": 30.0,
+        "grid_mean_min": 63.03,
+        "quantiles_raw_min": {
+          "p10": 6.0,
+          "p25": 9.0,
+          "p50": 23.0,
+          "p75": 64.0,
+          "p90": 137.0,
+          "p95": 206.0,
+          "p99": 592.0
+        },
+        "share_gt_3h": 0.0583,
+        "share_1_3h": 0.2668,
+        "start_share_17_23": 0.2545,
+        "evening_min_per_day_17_23": 14.47,
+        "site_day_share_with_gt_3h": 0.0594,
+        "share_ge_24h": 0.0,
+        "censored_runs": 149,
+        "blip_runs": 6999,
+        "offline_runs": 65,
+        "offline_sites": 31,
+        "start_hour_counts": [
+          294,
+          222,
+          247,
+          204,
+          220,
+          280,
+          518,
+          747,
+          743,
+          1077,
+          1186,
+          1195,
+          1160,
+          1069,
+          1129,
+          1033,
+          1093,
+          1133,
+          942,
+          683,
+          678,
+          487,
+          422,
+          311
+        ],
+        "start_hour_weights": [
+          0.01722,
+          0.013003,
+          0.014467,
+          0.011949,
+          0.012886,
+          0.0164,
+          0.03034,
+          0.043753,
+          0.043519,
+          0.063082,
+          0.069466,
+          0.069994,
+          0.067944,
+          0.062613,
+          0.066128,
+          0.060505,
+          0.064019,
+          0.066362,
+          0.055175,
+          0.040005,
+          0.039712,
+          0.028525,
+          0.024717,
+          0.018216
+        ]
+      },
+      "level_min_per_day": {
+        "raw": 82.61,
+        "events": 66.83,
+        "offline_blocks": 12.66,
+        "blips": 1.16,
+        "censored": 1.95
+      },
+      "fit": {
+        "median_min": 23.0,
+        "sigma": 1.3911,
+        "raw_mean_min": 60.53,
+        "observed_grid_median_min": 30.0,
+        "observed_grid_mean_min": 63.03,
+        "predicted_grid_median_min": 30.0,
+        "predicted_grid_mean_min": 63.34,
+        "predicted_share_gt_3h": 0.0589,
+        "predicted_share_1_3h": 0.3037,
+        "n": 17073
+      },
+      "anchor": {
+        "supply_hours_per_day": 23.4,
+        "outage_min_per_day": 36.0
+      },
+      "rates": {
+        "legacy_per_day": 1.3041,
+        "scaled_per_day": 0.5683
+      },
+      "scale_factor": 0.4358
+    },
+    "rural": {
+      "sites": 46,
+      "site_days": 10105.2,
+      "events": {
+        "n": 19416,
+        "per_day": 1.9214,
+        "raw_median_min": 22.0,
+        "raw_mean_min": 106.81,
+        "grid_median_min": 15.0,
+        "grid_mean_min": 109.47,
+        "quantiles_raw_min": {
+          "p10": 6.0,
+          "p25": 8.0,
+          "p50": 22.0,
+          "p75": 77.0,
+          "p90": 356.0,
+          "p95": 550.0,
+          "p99": 969.0
+        },
+        "share_gt_3h": 0.1612,
+        "share_1_3h": 0.1777,
+        "start_share_17_23": 0.2467,
+        "evening_min_per_day_17_23": 54.37,
+        "site_day_share_with_gt_3h": 0.244,
+        "share_ge_24h": 0.001,
+        "censored_runs": 122,
+        "blip_runs": 13291,
+        "offline_runs": 159,
+        "offline_sites": 26,
+        "start_hour_counts": [
+          224,
+          312,
+          236,
+          243,
+          225,
+          377,
+          763,
+          955,
+          857,
+          1433,
+          1444,
+          1421,
+          1203,
+          1015,
+          1115,
+          1269,
+          1323,
+          1742,
+          1091,
+          757,
+          532,
+          376,
+          291,
+          212
+        ],
+        "start_hour_weights": [
+          0.011537,
+          0.016069,
+          0.012155,
+          0.012515,
+          0.011588,
+          0.019417,
+          0.039297,
+          0.049186,
+          0.044139,
+          0.073805,
+          0.074372,
+          0.073187,
+          0.061959,
+          0.052276,
+          0.057427,
+          0.065358,
+          0.06814,
+          0.08972200000000005,
+          0.056191,
+          0.038988,
+          0.0274,
+          0.019365,
+          0.014988,
+          0.010919
+        ]
+      },
+      "level_min_per_day": {
+        "raw": 255.4,
+        "events": 205.23,
+        "offline_blocks": 43.59,
+        "blips": 3.27,
+        "censored": 3.32
+      },
+      "fit": {
+        "median_min": 22.0,
+        "sigma": 1.7777,
+        "raw_mean_min": 106.81,
+        "observed_grid_median_min": 15.0,
+        "observed_grid_mean_min": 109.47,
+        "predicted_grid_median_min": 15.0,
+        "predicted_grid_mean_min": 110.43,
+        "predicted_share_gt_3h": 0.1059,
+        "predicted_share_1_3h": 0.2762,
+        "n": 19416
+      },
+      "anchor": {
+        "supply_hours_per_day": 22.6,
+        "outage_min_per_day": 84.0
+      },
+      "rates": {
+        "legacy_per_day": 2.3128,
+        "scaled_per_day": 0.7607
+      },
+      "scale_factor": 0.3289
+    }
+  },
+  "up_subset": {
+    "urban": {
+      "sites": 2,
+      "events": 293,
+      "events_per_day": 0.9449,
+      "median_min": 15.0,
+      "share_gt_3h": 0.0444,
+      "level_raw_min_per_day": 102.85
+    },
+    "municipal": {
+      "sites": 21,
+      "events": 5462,
+      "events_per_day": 2.2816,
+      "median_min": 45.0,
+      "share_gt_3h": 0.0791,
+      "level_raw_min_per_day": 196.6
+    },
+    "rural": {
+      "sites": 8,
+      "events": 1731,
+      "events_per_day": 3.4961,
+      "median_min": 120.0,
+      "share_gt_3h": 0.4119,
+      "level_raw_min_per_day": 787.57
+    },
+    "all": {
+      "sites": 31,
+      "events": 7486,
+      "events_per_day": 2.34
+    }
+  },
+  "sensitivity": {
+    "min_minutes": {
+      "1": {
+        "urban": {
+          "events": 7013,
+          "events_per_day": 0.7939,
+          "median_min": 15.0,
+          "share_gt_3h": 0.0225,
+          "minutes_per_day": 26.51
+        },
+        "municipal": {
+          "events": 24052,
+          "events_per_day": 1.5555,
+          "median_min": 15.0,
+          "share_gt_3h": 0.0414,
+          "minutes_per_day": 67.99
+        },
+        "rural": {
+          "events": 32689,
+          "events_per_day": 3.2349,
+          "median_min": 15.0,
+          "share_gt_3h": 0.0958,
+          "minutes_per_day": 208.49
+        }
+      },
+      "3": {
+        "urban": {
+          "events": 5560,
+          "events_per_day": 0.6294,
+          "median_min": 15.0,
+          "share_gt_3h": 0.0284,
+          "minutes_per_day": 26.22
+        },
+        "municipal": {
+          "events": 20249,
+          "events_per_day": 1.3096,
+          "median_min": 15.0,
+          "share_gt_3h": 0.0492,
+          "minutes_per_day": 67.54
+        },
+        "rural": {
+          "events": 24769,
+          "events_per_day": 2.4511,
+          "median_min": 15.0,
+          "share_gt_3h": 0.1264,
+          "minutes_per_day": 207.04
+        }
+      },
+      "5": {
+        "urban": {
+          "events": 4657,
+          "events_per_day": 0.5272,
+          "median_min": 30.0,
+          "share_gt_3h": 0.0339,
+          "minutes_per_day": 25.87
+        },
+        "municipal": {
+          "events": 17073,
+          "events_per_day": 1.1042,
+          "median_min": 30.0,
+          "share_gt_3h": 0.0583,
+          "minutes_per_day": 66.83
+        },
+        "rural": {
+          "events": 19416,
+          "events_per_day": 1.9214,
+          "median_min": 15.0,
+          "share_gt_3h": 0.1612,
+          "minutes_per_day": 205.23
+        }
+      },
+      "10": {
+        "urban": {
+          "events": 3476,
+          "events_per_day": 0.3935,
+          "median_min": 45.0,
+          "share_gt_3h": 0.0455,
+          "minutes_per_day": 24.99
+        },
+        "municipal": {
+          "events": 12457,
+          "events_per_day": 0.8056,
+          "median_min": 45.0,
+          "share_gt_3h": 0.08,
+          "minutes_per_day": 64.84
+        },
+        "rural": {
+          "events": 13714,
+          "events_per_day": 1.3571,
+          "median_min": 45.0,
+          "share_gt_3h": 0.2282,
+          "minutes_per_day": 201.54
+        }
+      }
+    },
+    "max_minutes": {
+      "720": {
+        "urban": {
+          "events": 4626,
+          "events_per_day": 0.5237,
+          "median_min": 30.0,
+          "share_gt_3h": 0.0275,
+          "minutes_per_day": 23.22
+        },
+        "municipal": {
+          "events": 16957,
+          "events_per_day": 1.0967,
+          "median_min": 15.0,
+          "share_gt_3h": 0.0519,
+          "minutes_per_day": 60.81
+        },
+        "rural": {
+          "events": 18774,
+          "events_per_day": 1.8578,
+          "median_min": 15.0,
+          "share_gt_3h": 0.1325,
+          "minutes_per_day": 146.08
+        }
+      },
+      "1440": {
+        "urban": {
+          "events": 4657,
+          "events_per_day": 0.5272,
+          "median_min": 30.0,
+          "share_gt_3h": 0.0339,
+          "minutes_per_day": 27.75
+        },
+        "municipal": {
+          "events": 17073,
+          "events_per_day": 1.1042,
+          "median_min": 30.0,
+          "share_gt_3h": 0.0583,
+          "minutes_per_day": 68.79
+        },
+        "rural": {
+          "events": 19416,
+          "events_per_day": 1.9214,
+          "median_min": 15.0,
+          "share_gt_3h": 0.1612,
+          "minutes_per_day": 208.55
+        }
+      },
+      "none": {
+        "urban": {
+          "events": 4715,
+          "events_per_day": 0.5338,
+          "median_min": 30.0,
+          "share_gt_3h": 0.0458,
+          "minutes_per_day": 53.51
+        },
+        "municipal": {
+          "events": 17125,
+          "events_per_day": 1.1075,
+          "median_min": 30.0,
+          "share_gt_3h": 0.0612,
+          "minutes_per_day": 81.45
+        },
+        "rural": {
+          "events": 19561,
+          "events_per_day": 1.9357,
+          "median_min": 30.0,
+          "share_gt_3h": 0.1674,
+          "minutes_per_day": 252.13
+        }
+      }
+    }
+  }
+}

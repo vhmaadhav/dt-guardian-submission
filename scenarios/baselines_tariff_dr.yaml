@@ -1,0 +1,23 @@
+variant: DT-REF
+seed: 20261207
+days:
+  pick: hottest_contiguous
+  n: 3
+controller:
+  name: tariff_dr
+  params: {}
+forecaster:
+  name: persistence
+  params:
+    spread_frac: 0.1
+bess_kwh: 0
+events:
+  overrides:
+    disable:
+    - outages
+    - comms
+    - meter
+    - timeouts
+headroom_every_steps: 4
+description: 'Hot evening, tariff-only DR: solar/off-peak EV charging and pumps moved to 05:00-10:00.'
+name: baselines_tariff_dr

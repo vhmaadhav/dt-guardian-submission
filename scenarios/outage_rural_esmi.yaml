@@ -1,0 +1,25 @@
+variant: DT-REF
+seed: 20261207
+days:
+  pick: hottest_contiguous
+  n: 3
+controller:
+  name: no_control
+  params: {}
+forecaster:
+  name: persistence
+  params:
+    spread_frac: 0.1
+bess_kwh: 100
+events:
+  overrides:
+    outage_profile: scaled_rural
+    disable:
+    - comms
+    - meter
+    - timeouts
+headroom_every_steps: 4
+description: 'Stochastic outages on the scaled ESMI rural profile (#95): 84 min/day anchored to the
+  FY2024-25 rural supply of 22.6 h/day, with the fitted Gram Panchayat start-hour and duration shape.
+  Sensitivity: a rural DT behind the same urban neighbourhood model.'
+name: outage_rural_esmi

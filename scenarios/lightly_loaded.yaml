@@ -1,0 +1,23 @@
+variant: DT-LIGHT
+seed: 20261207
+days:
+  pick: design_hot
+  n: 3
+controller:
+  name: no_control
+  params: {}
+forecaster:
+  name: persistence
+  params:
+    spread_frac: 0.1
+bess_kwh: 0
+events:
+  overrides:
+    disable:
+    - outages
+    - comms
+    - meter
+    - timeouts
+headroom_every_steps: 4
+description: 'DT-LIGHT: limited thermal value expected.'
+name: lightly_loaded

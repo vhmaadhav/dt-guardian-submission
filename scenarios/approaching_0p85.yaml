@@ -1,0 +1,29 @@
+name: approaching_0p85
+variant: DT-REF
+seed: 20261207
+days:
+  pick: hottest_contiguous
+  n: 1
+controller:
+  name: no_control
+  params: {}
+forecaster:
+  name: persistence
+  params:
+    spread_frac: 0.1
+bess_kwh: 0
+events:
+  overrides:
+    disable:
+    - outages
+    - comms
+    - meter
+    - timeouts
+headroom_every_steps: 4
+overrides:
+  neighbourhood.household_scale: 0.45
+description: >
+  Calibrated Approaching-band (0.80-0.90 pu) scenario on DT-REF using the measured eMARC UP
+  summer night household_scale (0.45 from config/calibration_record.yaml,
+  household_model.measured_level_alternative) on the hottest contiguous Lucknow reanalysis day
+  (n=1). Real Open-Meteo ERA5 weather with SYNTHETIC loads; simulated only, not field data.

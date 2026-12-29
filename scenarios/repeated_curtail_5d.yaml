@@ -1,0 +1,25 @@
+name: repeated_curtail_5d
+description: 'E7 (P0): five consecutive days, 7-11 June 2024 (real Open-Meteo ERA5 Lucknow weather, the start of the longest 2024 run at or above 42 C), with the household scale of overloaded_1p5 so DT Guardian must curtail opted-in AC on several days. Compare dt_guardian, dtg_no_fairness and rotation (fixed round-robin roster, two-hour stretch limit). Scale is not recalibrated for this block.'
+variant: DT-REF
+seed: 20261207
+days:
+  start: 2024-06-07
+  end: 2024-06-12
+controller:
+  name: dt_guardian
+  params: {}
+forecaster:
+  name: persistence
+  params:
+    spread_frac: 0.1
+bess_kwh: 0
+events:
+  overrides:
+    disable:
+    - outages
+    - comms
+    - meter
+    - timeouts
+headroom_every_steps: 4
+overrides:
+  neighbourhood.household_scale: 0.9368119714781642

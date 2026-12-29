@@ -1,0 +1,23 @@
+name: heatwave_alert_2024_noalert
+description: 'No-alert twin of heatwave_alert_2024: same days, seed, controller, forecaster, battery and events, with the heat-alert input omitted.'
+variant: DT-REF
+seed: 20261207
+days:
+  start: 2024-05-28
+  end: 2024-06-01
+controller:
+  name: dt_guardian
+  params: {}
+forecaster:
+  name: persistence
+  params:
+    spread_frac: 0.1
+bess_kwh: 100
+events:
+  overrides:
+    # Outages stay enabled (seeded, identical in the twin) so the BESS reserve policy is exercised.
+    disable:
+    - comms
+    - meter
+    - timeouts
+headroom_every_steps: 4

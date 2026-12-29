@@ -1,0 +1,25 @@
+variant: DT-REF
+seed: 20261207
+days:
+  pick: design_hot
+  n: 3
+controller:
+  name: no_control
+  params: {}
+forecaster:
+  name: persistence
+  params:
+    spread_frac: 0.1
+bess_kwh: 100
+events:
+  overrides:
+    outages_local:
+    - - '20:00'
+      - '24:00'
+    disable:
+    - comms
+    - meter
+    - timeouts
+headroom_every_steps: 4
+description: 'Four-hour outage: reserve exhaustion sensitivity.'
+name: outage_4h

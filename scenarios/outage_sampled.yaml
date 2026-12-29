@@ -1,0 +1,22 @@
+variant: DT-REF
+seed: 20261207
+days:
+  pick: hottest_contiguous
+  n: 3
+controller:
+  name: no_control
+  params: {}
+forecaster:
+  name: persistence
+  params:
+    spread_frac: 0.1
+bess_kwh: 100
+events:
+  overrides:
+    disable:
+    - comms
+    - meter
+    - timeouts
+headroom_every_steps: 4
+description: 'Stochastic outages on the hottest three days, no forced schedule: outage count, start hour and duration come from the events section of config/assumptions.yaml (rate, lognormal median and sigma are ranged). Monte Carlo samples those ranges and soc_init, so this family carries the outage uncertainty that the fixed outage_* scenarios do not. Battery 100 kWh on the critical bus.'
+name: outage_sampled

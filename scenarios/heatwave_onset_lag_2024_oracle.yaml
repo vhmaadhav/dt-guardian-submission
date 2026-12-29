@@ -1,0 +1,27 @@
+name: heatwave_onset_lag_2024_oracle
+description: 'E4 forecast-value variant (P0): heatwave_onset_lag_2024 with the oracle forecaster (perfect foresight of the bookings and weather), the upper bound for the forecast-value gap.'
+variant: DT-REF
+seed: 20261207
+days:
+  start: 2024-06-07
+  end: 2024-06-10
+controller:
+  name: dt_guardian
+  params: {}
+forecaster:
+  name: oracle
+bess_kwh: 100
+events:
+  overrides:
+    # Outages stay enabled (seeded, identical in the lag and no-lag twins) so the BESS reserve policy is exercised.
+    disable:
+    - comms
+    - meter
+    - timeouts
+heat_alert:
+  dates:
+  - '2024-06-08'
+  - '2024-06-09'
+  level: orange
+  source: "manual scenario input, heat declared on onset day 2 (IMD two-day rule, forecasting.heatwave_declaration_lag_days = 1; docs/p0-scenarios.md). Onset dates from committed Open-Meteo ERA5 Lucknow weather (data/weather/lucknow_summer.csv). Level orange is a scenario label; the controller reads only the alert days. Not an archived IMD bulletin."
+headroom_every_steps: 4

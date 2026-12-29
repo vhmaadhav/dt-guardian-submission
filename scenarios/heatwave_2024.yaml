@@ -1,0 +1,23 @@
+variant: DT-REF
+seed: 20261207
+days:
+  pick: heatwave_run
+  n: 1
+controller:
+  name: no_control
+  params: {}
+forecaster:
+  name: persistence
+  params:
+    spread_frac: 0.1
+bess_kwh: 0
+events:
+  overrides:
+    disable:
+    - outages
+    - comms
+    - meter
+    - timeouts
+headroom_every_steps: 4
+description: 'Longest heatwave: accumulated thermal stress.'
+name: heatwave_2024

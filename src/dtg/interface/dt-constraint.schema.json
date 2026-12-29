@@ -1,0 +1,416 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:dt-guardian:interface:dt-constraint:0.1.0",
+  "title": "DT Guardian per-DT constraint message (PROPOSED)",
+  "description": "PROPOSED interface, roadmap item B8. One distribution transformer's (DT) 15-minute kVA cap, forecast band, model-estimated thermal state, binding constraint and escalation events, exported from a DT Guardian run directory. Not implemented as a protocol adapter, not certified; no integration with any Schneider Electric product exists. The controller never needs this message to make a decision (offline-first): it is a publish/consume file or REST body shape only. See docs/interfaces.md.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "message_type",
+    "status",
+    "dt",
+    "issued_at",
+    "horizon",
+    "thermal_state_basis",
+    "steps",
+    "events",
+    "provenance"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "0.1.0",
+      "description": "Version of this message schema."
+    },
+    "message_type": {
+      "type": "string",
+      "const": "dt_constraint"
+    },
+    "status": {
+      "type": "string",
+      "const": "PROPOSED",
+      "description": "This interface is a proposal, not a deployed or certified integration."
+    },
+    "dt": {
+      "$ref": "#/$defs/dt"
+    },
+    "issued_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Simulated clock time (ISO 8601 with UTC offset) of the first step in the message. For an export of a simulation run this is run time, not wall-clock export time."
+    },
+    "horizon": {
+      "$ref": "#/$defs/horizon"
+    },
+    "thermal_state_basis": {
+      "type": "string",
+      "const": "model estimate, not measured",
+      "description": "Hot-spot and top-oil temperatures come from the thermal model (IEC 60076-7-style twin), not from a sensor."
+    },
+    "steps": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/step"
+      }
+    },
+    "events": {
+      "type": "array",
+      "description": "Demand-response and escalation events inside the horizon window, in time order. Per-load ACTION events are not published (privacy and size); see excluded_event_counts.",
+      "items": {
+        "$ref": "#/$defs/event"
+      }
+    },
+    "excluded_event_counts": {
+      "type": "object",
+      "description": "Count, by run event type, of events inside the window that were deliberately not published (for example ACTION, FORECAST, BLOCK_START).",
+      "additionalProperties": {
+        "type": "integer",
+        "minimum": 0
+      }
+    },
+    "provenance": {
+      "$ref": "#/$defs/provenance"
+    }
+  },
+  "$defs": {
+    "nullable_number": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "dt": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "rating_kva"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "description": "DT identifier as configured in the run (transformer.id)."
+        },
+        "rating_kva": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "Nameplate rating, kVA."
+        },
+        "hv_kv": {
+          "$ref": "#/$defs/nullable_number"
+        },
+        "lv_kv": {
+          "$ref": "#/$defs/nullable_number"
+        },
+        "cooling": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "vector_group": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "thermal_profile": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Name of the thermal parameter profile the model used."
+        }
+      }
+    },
+    "horizon": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "step_minutes",
+        "n_steps",
+        "start",
+        "end",
+        "basis"
+      ],
+      "properties": {
+        "step_minutes": {
+          "type": "integer",
+          "const": 15
+        },
+        "n_steps": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "start": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Start of the first step."
+        },
+        "end": {
+          "type": "string",
+          "format": "date-time",
+          "description": "End of the last step (exclusive)."
+        },
+        "basis": {
+          "type": "string",
+          "enum": [
+            "rolling_t0",
+            "lookahead"
+          ],
+          "description": "rolling_t0: each step carries the value the controller used at that step's own decision time (what a run log records). lookahead: every step was computed at issued_at. The exporter in src/dtg/interface/constraint.py emits rolling_t0 only."
+        }
+      }
+    },
+    "step": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "t",
+        "kva_cap",
+        "kva_cap_thermal",
+        "forecast_kva",
+        "thermal",
+        "binding_constraint",
+        "supply_available",
+        "heat_alert"
+      ],
+      "properties": {
+        "t": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Start of the 15-minute step."
+        },
+        "kva_cap": {
+          "$ref": "#/$defs/nullable_number",
+          "description": "Applied DT apparent-power cap, kVA (headroom_kva_applied: thermal headroom after any heat-alert tightening). null when the run computed no headroom (for example the no_control baseline)."
+        },
+        "kva_cap_thermal": {
+          "$ref": "#/$defs/nullable_number",
+          "description": "Raw thermal headroom before tightening, kVA (headroom_kva). null when not computed."
+        },
+        "forecast_kva": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "p10",
+            "p50",
+            "p90"
+          ],
+          "properties": {
+            "p10": {
+              "$ref": "#/$defs/nullable_number"
+            },
+            "p50": {
+              "$ref": "#/$defs/nullable_number"
+            },
+            "p90": {
+              "$ref": "#/$defs/nullable_number"
+            }
+          },
+          "description": "DT apparent-power forecast quantiles for this step, kVA."
+        },
+        "thermal": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "hot_spot_c",
+            "top_oil_c",
+            "estimated"
+          ],
+          "properties": {
+            "hot_spot_c": {
+              "$ref": "#/$defs/nullable_number",
+              "description": "Winding hot-spot temperature at the end of the step, deg C. Model estimate, not measured."
+            },
+            "top_oil_c": {
+              "$ref": "#/$defs/nullable_number",
+              "description": "Top-oil temperature at the end of the step, deg C. Model estimate, not measured."
+            },
+            "estimated": {
+              "type": "boolean",
+              "const": true,
+              "description": "Always true: model estimate, not measured."
+            }
+          }
+        },
+        "binding_constraint": {
+          "type": "string",
+          "enum": [
+            "thermal",
+            "ageing",
+            "reverse_flow",
+            "voltage_high",
+            "voltage_low",
+            "none"
+          ],
+          "description": "Which local constraint was binding at this step (dtg.simulator.network.BINDING_LABELS)."
+        },
+        "supply_available": {
+          "type": "boolean",
+          "description": "False during an upstream supply interruption (outage)."
+        },
+        "heat_alert": {
+          "type": "boolean",
+          "description": "True on a manual heat-alert day step."
+        }
+      }
+    },
+    "event": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "t",
+        "type",
+        "category",
+        "code",
+        "action_required",
+        "explanation"
+      ],
+      "properties": {
+        "t": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "type": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Run event type, for example ESCALATION, HEAT_ALERT, OUTAGE_START, OUTAGE_END, COMMS_LOSS, OPTIMISER_FALLBACK, METER_FAULT."
+        },
+        "category": {
+          "type": "string",
+          "enum": [
+            "escalation",
+            "demand_response",
+            "supply",
+            "communications",
+            "controller_fallback",
+            "data_quality",
+            "other"
+          ]
+        },
+        "code": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Escalation code, for example INSUFFICIENT_FLEX, OPTIMISER_FALLBACK, COMMS_LOSS, EMERGENCY_LIMITS, REVERSE_FLOW, VOLTAGE. null for non-escalation events."
+        },
+        "action_required": {
+          "type": "string",
+          "enum": [
+            "reinforcement_review",
+            "operator_review",
+            "shed_or_shift_request",
+            "none"
+          ],
+          "description": "reinforcement_review: available flexibility could not hold the DT under its cap (INSUFFICIENT_FLEX); repeated occurrence means the DT needs reinforcement review by the utility."
+        },
+        "explanation": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Plain-language explanation for an operator."
+        },
+        "details": {
+          "type": "object",
+          "description": "Remaining JSON-native fields of the run event payload, passed through unchanged."
+        }
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "generator",
+        "generator_git_sha",
+        "run_manifest_sha256",
+        "synthetic_loads"
+      ],
+      "properties": {
+        "generator": {
+          "type": "string",
+          "description": "Module that built the message."
+        },
+        "generator_git_sha": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "git HEAD of the exporter checkout when available, else null."
+        },
+        "run_git_sha": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "git HEAD recorded in the run's manifest.json."
+        },
+        "run_git_dirty": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "run_manifest_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$",
+          "description": "SHA-256 of the run's manifest.json bytes."
+        },
+        "config_sha256": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Resolved-config hash recorded in manifest.json."
+        },
+        "run_id": {
+          "type": "string",
+          "description": "Run directory name."
+        },
+        "scenario": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "controller": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "forecaster": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "seed": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "synthetic_loads": {
+          "type": "boolean",
+          "description": "Carried from the run (summary.json). true means the neighbourhood loads are synthetic, not field data."
+        },
+        "base_load_source": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "load_label": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    }
+  }
+}

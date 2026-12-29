@@ -1,0 +1,126 @@
+# Equal-budget tuning spaces (#121). Read by src/dtg/experiments/tuning.py and scripts/tune_controllers.py.
+#
+# Every controller gets the same number of counted trials, the same Latin-hypercube design (one seed, shared
+# unit-cube points mapped into each space) and the same train cells. Tuning runs on TRAIN days only; the headline
+# evaluation windows are never used for selection (enforced by tests/experiments/test_tuning.py).
+#
+# Parameter targets:
+#   option  -> controller constructor option (registry params, DT Guardian only)
+#   config  -> dot-path into config/assumptions.yaml, applied as a scenario `overrides` entry for that controller
+#
+# Bounds are tuning bounds, not claims about the physical system. Where config/assumptions.yaml declares a range
+# the bounds are taken from it; otherwise they are declared here as design choices. `default` must equal the value
+# the controller runs with today (checked by the tests), so the reference evaluation is the real default.
+
+budget:
+  trials: 40              # counted trials per controller (same for every controller)
+  seed: 20261207          # root seed of the shared Latin-hypercube design
+  design: latin_hypercube # numpy only; no new dependency
+  reference_default: true # the default parameters are evaluated once more, reported, and NOT counted in the budget
+
+objective:
+  primary: essential_eens_kwh                                  # minimised first
+  tie_breaks: [loss_of_life_h, curtailed_kwh, tod_energy_cost_inr]  # then in this order; then lowest trial index
+  aggregation: sum over train cells (loss_of_life_h summed too); a non-finite metric scores +inf
+
+train:
+  # Real-weather days from the committed Open-Meteo record (2025-06-12 max 42.6 C, 2025-06-13 max 42.4 C).
+  # Chosen to lie outside every headline and fast evaluation window, and outside the design-hot pool (daily max
+  # >= 43 C), so the seeded design-hot draw of outage_4h can never land on them. The test re-derives the
+  # evaluation days from the scenario files and fails on any overlap or on a day within `buffer_days` of one.
+  days: [2025-06-12, 2025-06-13]
+  buffer_days: 1
+  # Scenario templates (scenarios/<name>.yaml). Each template runs on each train day: one cell per pair.
+  # hot_evening: no battery, evening ramp. outage_2h: 100 kWh critical-bus battery, 2 h outage.
+  # outage_6h_30kwh_busbar: 30 kWh LV-busbar battery, 6 h outage (the stress case).
+  templates: [hot_evening, outage_2h, outage_6h_30kwh_busbar]
+
+controllers:
+  fixed_threshold:
+    params:
+      limit_pu:
+        target: config
+        path: baselines.fixed_threshold.limit_pu
+        kind: float
+        low: 0.8
+        high: 1.2
+        default: 1.0
+  tariff_dr:
+    params:
+      pump_window:
+        target: config
+        path: baselines.tariff_dr.pump_window
+        kind: choice
+        choices: ["05:00-10:00", "10:00-16:00", "06:00-12:00"]
+        default: "05:00-10:00"
+  battery_only:
+    params:
+      peak_pu:
+        target: config
+        path: baselines.battery_only.peak_pu
+        kind: float
+        low: 0.9
+        high: 1.1
+        default: 1.0
+      recharge_below_pu:
+        target: config
+        path: baselines.battery_only.recharge_below_pu
+        kind: float
+        low: 0.5
+        high: 0.8
+        default: 0.8
+      reserve_soc:
+        target: config
+        path: baselines.battery_only.reserve_soc
+        kind: float
+        low: 0.2
+        high: 0.8
+        default: 0.5
+  dt_guardian:
+    params:
+      use_quantile:
+        target: option
+        kind: float
+        low: 0.5
+        # Interpolate within the modelled P10/P50/P90 band; no unmodelled tail extrapolation.
+        high: 0.9
+        default: 0.9
+      fairness_weight:
+        target: option
+        kind: float
+        low: 0.0
+        high: 0.1
+        default: 0.02
+      reserve_base:
+        target: config
+        path: dispatch.reserve_base
+        kind: float
+        low: 0.1
+        high: 0.5
+        default: 0.25
+      reserve_risk_gain:
+        target: config
+        path: dispatch.reserve_risk_gain
+        kind: float
+        low: 0.25
+        high: 0.75
+        default: 0.5
+      reserve_width_gain:
+        target: config
+        path: dispatch.reserve_width_gain
+        kind: float
+        low: 0.1
+        high: 0.3
+        default: 0.2
+      discomfort:
+        target: config
+        path: dispatch.weights.discomfort
+        kind: float
+        low: 10
+        high: 20
+        default: 20
+# Not tuned, on purpose: dispatch.ageing.mode (a mode switch, not a weight), dispatch.headroom_hold_steps,
+# dispatch.replan_every_steps (discretisation), dispatch.weights.unmet / unmet_essential / slack / voltage_slack
+# (the value-of-lost-load and dominance terms that define the objective's ordering), BESS hardware, and the
+# event and forecast generators. Ablations (oracle, dtg_no_uncertainty, dtg_no_fairness) take the tuned
+# dt_guardian parameters; their registry-forced options still win.

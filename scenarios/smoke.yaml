@@ -1,0 +1,23 @@
+variant: DT-REF
+seed: 20261207
+days:
+  synthetic:
+    tmax: 44
+    tmin: 30
+    n: 1
+controller:
+  name: no_control
+  params: {}
+forecaster:
+  name: oracle
+bess_kwh: 0
+events:
+  overrides:
+    disable:
+    - outages
+    - comms
+    - meter
+    - timeouts
+headroom_every_steps: 4
+description: 'One synthetic day: schema and plumbing smoke test.'
+name: smoke

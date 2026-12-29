@@ -1,0 +1,25 @@
+name: reserve_flex
+description: >
+  Three hot days on the legacy asset with a 30 kWh LV-busbar battery.
+  Synthetic interruptions have no advance notice to the local controller.
+  The short recovery interval tests reserve replenishment and delayed EV charging.
+variant: DT-REF
+seed: 20261219
+days:
+  pick: hottest_contiguous
+  n: 3
+thermal_profile: iec_example_onan
+controller:
+  name: reserve_flex
+forecaster:
+  name: persistence
+bess_kwh: 30
+bess_topology: lv_busbar
+overrides:
+  bess.p_max_kw: 15
+events:
+  overrides:
+    outages_local:
+      - ['15:00', '18:00']
+      - ['18:30', '21:30']
+    disable: [comms, meter, timeouts]

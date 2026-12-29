@@ -1,0 +1,40 @@
+variant: DT-REF
+seed: 20261207
+days:
+  pick: hottest_contiguous
+  n: 3
+controller:
+  name: battery_only
+  params: {}
+forecaster:
+  name: persistence
+  params:
+    spread_frac: 0.1
+bess_kwh: 30
+bess_topology: lv_busbar
+overrides:
+  bess.p_max_kw: 15
+events:
+  overrides:
+    outages_local:
+    - - '22:00'
+      - '24:00'
+    - - 00:00
+      - 04:00
+    disable:
+    - comms
+    - meter
+    - timeouts
+headroom_every_steps: 4
+description: "London load shape \xD7 Lucknow climate; N=340 disjoint London-household\
+  \ base plus synthetic overlays. Six-hour daily outage (22:00-04:00, two windows\
+  \ because a window cannot cross midnight) with a 30 kWh, 15 kW LV-busbar battery.\
+  \ Stress case: about 8 kW critical load for 6 h needs roughly 48 kWh against about\
+  \ 24 kWh usable, so reserve management decides essential EENS. The evidence memo\
+  \ UP 2016-19 figure of 37 % of outages above 3 h is not reproduced by the 2014-15\
+  \ detection (16.1 % rural; docs/data-esmi.md), so this is a stress case, not a calibrated\
+  \ duration."
+name: fleet_dt2_outage_6h_30kwh_busbar
+loads:
+  base_source: real_fleet
+  real_fleet_member: dt2

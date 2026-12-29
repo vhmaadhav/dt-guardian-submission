@@ -1,0 +1,43 @@
+name: re_cloud_ramp
+variant: DT-REF
+seed: 20261207
+days:
+  start: '2024-05-07'
+  end: '2024-05-08'
+  n: 1
+controller:
+  name: reserve_flex
+  params: {}
+forecaster:
+  name: persistence
+  params:
+    spread_frac: 0.1
+bess_kwh: 30
+bess_topology: lv_busbar
+overrides:
+  pv.aggregate_kwp: 200
+  bess.p_max_kw: 15
+events:
+  overrides:
+    outages_local:
+    - - '17:30'
+      - '21:30'
+    disable:
+    - comms
+    - meter
+    - timeouts
+headroom_every_steps: 4
+description: >
+  SYNTHETIC 1-day renewable intermittency stress scenario (DT-REF loads, outages and
+  BESS sizing are synthetic; weather uses real Open-Meteo ERA5 Lucknow reanalysis for
+  2024-05-07). Clear morning skies peak at 883 W/m2 (12:00) before a sharp afternoon
+  cloud ramp drops irradiance to 98 W/m2 (16:00, 100% cloud cover) right before a
+  4-hour evening supply gap (17:30-21:30) colliding with evening peak. Uses 200 kWp
+  rooftop PV (100% of 200 kVA DT rating, UPERC RSPV Reg. 6.1-6.2 limit) and a 30 kWh /
+  15 kW LV-busbar BESS alongside DT-REF's 4 community pumps. Simulator note:
+  config/assumptions.yaml has no synthetic mid-day cloud-ramp override key
+  (days.synthetic tiles a clear-sky reference), so this scenario uses an actual
+  cloud-ramp ERA5 date via days.start/end. Causal evaluation (hide_future_outages=True)
+  is enforced by scripts/eval_intermittency.py (not a YAML key). Baseline DT-REF EV
+  yard stays at defaults for schema parity; this scenario centers PV intermittency,
+  community pumps, DT copper losses, and evening reserve coverage.

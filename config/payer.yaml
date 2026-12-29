@@ -1,0 +1,20 @@
+# Illustrative allocation for one transformer. No purchase or subsidy commitment.
+review_date: '2026-12-24'
+payer: prospective DISCOM
+# Annualise installed equipment over 10 years with no salvage or discount.
+# Blank source means unpriced, including installation when required.
+lines:
+  starters: {arms: BCDE, beneficiary: water operator, unit: pump, count: 4, life: 10, source: capex.smart_relay_inr}
+  level_stop: {arms: BCDE, beneficiary: water operator, unit: tank, count: 4}
+  stock_telemetry: {arms: CDE, beneficiary: water operator, unit: tank, count: 4}
+  gateway_with_modem: {arms: DE, beneficiary: DISCOM, unit: DT, life: 10, source: capex.edge_gateway_inr}
+  meter_access_or_retrofit: {arms: DE, beneficiary: DISCOM, unit: DT}
+  utility_integration: {arms: DE, beneficiary: DISCOM, unit: DT}
+  sim: {arms: DE, beneficiary: DISCOM, unit: month, count: 12, source: opex.sim_inr_month}
+  operator: {arms: BCDE, beneficiary: water operator, unit: month, count: 12, source: opex.operator_inr_month, factor: opex.operator_fte_per_dt}
+  maintenance: {arms: BCDE, beneficiary: water operator, unit: month, count: 12, source: opex.maintenance_inr_month_per_dt}
+  training: {arms: BCDE, beneficiary: water operator, unit: DT/year}
+  travel: {arms: BCDE, beneficiary: water operator, unit: DT/year}
+  substitute_cover: {arms: BCDE, beneficiary: water operator, unit: DT/year}
+  remote_support: {arms: DE, beneficiary: DISCOM, unit: DT/year}
+  forecast_support: {arms: E, beneficiary: DISCOM, unit: DT/year}

@@ -1,0 +1,21 @@
+# Declared Monte Carlo uncertainty set (#115). The harness draws ONLY the leaves listed here, uniform on each
+# leaf's `range` in config/assumptions.yaml. Every other leaf stays at its `value` in the Monte Carlo. A listed
+# leaf must exist and carry a non-null range; a listed leaf without one is an error (see montecarlo.py).
+# Each entry carries a reason, which is also written to the manifest.
+declared:
+  - path: loads.mc_load_multiplier
+    reason: "joint load-level uncertainty on the calibrated household scales (design choice; no Indian DT load-uncertainty source yet). Replaces independent draws of household_scale and dt_light_scale, which broke the 245 kVA calibration (#115)"
+  - path: events.outage_rate_per_day
+    reason: "outage frequency of the active profile (events.outage_profile = scaled_urban); ESMI-fitted, tier B"
+  - path: events.outage_median_min
+    reason: "lognormal outage-duration median of the active profile (scaled_urban); ESMI-fitted, tier B"
+  - path: events.outage_sigma
+    reason: "lognormal outage-duration sigma of the active profile (scaled_urban); ESMI-fitted, tier B. The rural, municipal and legacy profile leaves are not sampled"
+  - path: bess.soc_init
+    reason: "battery state of charge at the start of a run (outage readiness); wide placeholder range, no validated source (tier none)"
+  - path: thermal_profiles.is1180_eel2_200kva.r_loss_ratio
+    reason: "load-loss to no-load-loss ratio R, derived from the PSPCL loss caps (tier A-derived). Enters only the K^2 top-oil term, so its effect is small. The oil and winding exponents x and y have no range and are not sampled"
+  - path: dispatch.weights.unmet
+    reason: "controller weight on unmet essential load (tier A range); the draw is shared by every controller of a sample, so the comparison stays paired"
+  - path: weather.forecast_error_sd_c
+    reason: "ambient forecast error scale (placeholder range, tier none); no ambient offset leaf exists in the config"

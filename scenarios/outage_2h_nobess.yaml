@@ -1,0 +1,25 @@
+variant: DT-REF
+seed: 20261207
+days:
+  pick: design_hot
+  n: 3
+controller:
+  name: no_control
+  params: {}
+forecaster:
+  name: persistence
+  params:
+    spread_frac: 0.1
+bess_kwh: 0
+events:
+  overrides:
+    outages_local:
+    - - '22:00'
+      - '24:00'
+    disable:
+    - comms
+    - meter
+    - timeouts
+headroom_every_steps: 4
+description: 'Two-hour outage without battery: critical demand unserved.'
+name: outage_2h_nobess

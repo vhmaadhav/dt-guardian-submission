@@ -1,0 +1,149 @@
+# Written by scripts/calibrate_loads.py (make calibrate). Do not edit by hand.
+generated_by: scripts/calibrate_loads.py
+synthetic: true
+seed: 20261207
+design_days: 26
+design_hot_tmax_c: 43.0
+weather: observed Lucknow reanalysis (Open-Meteo / ERA5); loads are synthetic
+target:
+  dt_ref_calib_peak_p50_kva: 245.0
+  dt_light_uncontrolled_peak_pu: 0.65
+  target_decision: kept as the scenario stress level (#94); the measured eMARC level
+    implies a lower peak, reported below as measured_level_alternative
+parameters:
+- name: neighbourhood.household_scale
+  placeholder: 1.0
+  tuned: 0.7304
+  tuned_by_calibration: true
+  calibrated: false
+- name: neighbourhood.dt_light_scale
+  placeholder: 1.0
+  tuned: 0.8892
+  tuned_by_calibration: true
+  calibrated: false
+achieved:
+  dt_ref_mean_daily_peak_kva: 244.99
+  dt_ref_mean_daily_peak_pu: 1.225
+  dt_light_mean_daily_peak_pu: 0.65
+household_model:
+  measured_source: Prayas eMARC processed data, https://doi.org/10.7910/DVN/YJ5SP1,
+    CC0 1.0, accessed 2026-10-21
+  fitted_by: scripts/fit_household_shape.py
+  shape:
+    rmse_normalised: 0.0462
+    max_abs_error: 0.1346
+    correlation: 0.9438
+    measured_peak_block: 92
+    model_peak_block: 93
+  measured:
+    summer_night_kw: 0.2685
+    winter_night_kw: 0.1417
+    summer_winter_uplift_mean: 1.7145
+    summer_winter_uplift_night: 1.8941
+  implied:
+    night_kw_per_hh: 0.4394
+    peak_step_kw_per_hh: 0.4933
+    ratio_to_measured_night: 1.637
+  measured_level_alternative:
+    household_scale: 0.45
+    mean_daily_peak_kva: 177.99
+    mean_daily_peak_pu: 0.89
+    note: peak if the generator's household level is set to the measured eMARC UP
+      summer night mean
+  cooling_threshold:
+    point_value_c: 26.0
+    fitted_hinge_c: 21.9
+    fitted_slope_kw_per_c: 0.10787
+    fit_rmse_kw: 0.097507
+    days: 711
+    band_note: The point value stays inside the measured 22-28 °C transition band;
+      the generator has one ambient threshold, not a separate night threshold
+  appliance_shares:
+    ac_ownership_pct: 14.0
+    cooler_ownership_pct: 19.0
+    ac_households: 44
+    cooler_households: 37
+    households: 315
+    source: CLASP/BEE 2024 household survey, Composite climate zone
+dt_ref_peak:
+  mean_daily_peak_kva: 244.99
+  mean_daily_peak_pu: 1.225
+  pv_kw_at_peak: 0.0
+  peak_time_histogram:
+    '21:45': 26
+  classes:
+  - class: household_low_income
+    kw_at_peak: 68.47
+    share_pct: 31.18
+    kva_share: 76.38
+  - class: household_middle_income
+    kw_at_peak: 42.45
+    share_pct: 19.33
+    kva_share: 47.35
+  - class: shop
+    kw_at_peak: 25.73
+    share_pct: 11.72
+    kva_share: 28.71
+  - class: household_ac_opt_in
+    kw_at_peak: 25.03
+    share_pct: 11.4
+    kva_share: 27.92
+  - class: household_higher_use
+    kw_at_peak: 19.43
+    share_pct: 8.85
+    kva_share: 21.67
+  - class: ev_charger
+    kw_at_peak: 19.09
+    share_pct: 8.69
+    kva_share: 21.29
+  - class: critical
+    kw_at_peak: 8.02
+    share_pct: 3.65
+    kva_share: 8.94
+  - class: pump
+    kw_at_peak: 7.4
+    share_pct: 3.37
+    kva_share: 8.25
+  - class: street_lighting
+    kw_at_peak: 4.0
+    share_pct: 1.82
+    kva_share: 4.46
+dt_light_peak:
+  mean_daily_peak_kva: 130.0
+  mean_daily_peak_pu: 0.65
+  pv_kw_at_peak: 0.0
+  peak_time_histogram:
+    '21:45': 26
+  classes:
+  - class: household_low_income
+    kw_at_peak: 40.96
+    share_pct: 35.27
+    kva_share: 45.85
+  - class: shop
+    kw_at_peak: 21.34
+    share_pct: 18.38
+    kva_share: 23.89
+  - class: household_middle_income
+    kw_at_peak: 19.67
+    share_pct: 16.94
+    kva_share: 22.03
+  - class: household_ac_opt_in
+    kw_at_peak: 10.69
+    share_pct: 9.21
+    kva_share: 11.97
+  - class: critical
+    kw_at_peak: 8.02
+    share_pct: 6.9
+    kva_share: 8.98
+  - class: household_higher_use
+    kw_at_peak: 7.74
+    share_pct: 6.67
+    kva_share: 8.66
+  - class: street_lighting
+    kw_at_peak: 4.0
+    share_pct: 3.44
+    kva_share: 4.48
+  - class: pump
+    kw_at_peak: 3.7
+    share_pct: 3.19
+    kva_share: 4.14

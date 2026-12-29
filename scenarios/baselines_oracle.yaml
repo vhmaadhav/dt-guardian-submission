@@ -1,0 +1,24 @@
+variant: DT-REF
+seed: 20261207
+days:
+  pick: hottest_contiguous
+  n: 3
+controller:
+  name: oracle
+  params: {}
+forecaster:
+  name: oracle
+ambient_forecast:
+  bias_c: 0
+  sd_c: 0
+bess_kwh: 0
+events:
+  overrides:
+    disable:
+    - outages
+    - comms
+    - meter
+    - timeouts
+headroom_every_steps: 4
+description: 'Hot evening, DT Guardian with perfect foresight (upper bound, not a deployable policy).'
+name: baselines_oracle

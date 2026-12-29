@@ -1,0 +1,24 @@
+{
+  "dataset": "GEFCom2014 load track (Hong et al., International Journal of Forecasting 32(3), 2016)",
+  "doi": "10.1016/j.ijforecast.2016.02.001",
+  "source_url": "https://www.dropbox.com/s/pqenrr2mcvl0hk9/GEFCom2014.zip?dl=1",
+  "source_description": "Author-hosted package linked from https://blog.drhongtao.com/2017/03/gefcom2014-load-forecasting-data.html (Dropbox, no login)",
+  "archive_name": "GEFCom2014.zip",
+  "archive_bytes": 126360077,
+  "archive_sha256": "d68d957270edd93b26a37d0f9b5e901f942abdf34c75eacbe14e417beb16e154",
+  "key_files_sha256": {
+    "L_V2.zip": "40e7cf2f2eeef2520836fb3acb813534b6c783ce3df1afe876297bc808eb2b91",
+    "Provisional_Leaderboard_V2.xlsx": "aa5a866cefb75d737a1b00686022749569a986b9ea2f68b665df0bf906320310",
+    "READ ME_V2.txt": "e14487600c6514b61ee17f24e13a8d1fb30a3c15a356c99b9dcb8f77ac71d164",
+    "L/Load/Solution to Task 15/solution15_L.csv": "1761c64f0dbe66e725f9a4c081e9378e713271c8bfcebb818cce052fb818f241",
+    "L/Load/Solution to Task 15/solution15_L_temperature.csv": "122b06b9e02ab71d1e1184368b024f0c7f0b6508f85792a29e67e1f70b2e43b6"
+  },
+  "licence": {
+    "stated_by_publisher": false,
+    "status": "UNVERIFIED: no licence is stated in the package or on the publisher's page",
+    "terms": "The package README asks users to cite Hong et al. (2016). No other terms were found.",
+    "use_in_repo": "Local research use only. Raw files live in data/raw/ (gitignored) and are never committed or redistributed. Cite the paper in any output.",
+    "checked": "docs/research/benchmarks.md, section 2.4 and section 5 (verification pass 2026-10-21)"
+  },
+  "pinned_by": "scripts/fetch_gefcom2014.py (SHA256 and size pinned from a complete download)"
+}

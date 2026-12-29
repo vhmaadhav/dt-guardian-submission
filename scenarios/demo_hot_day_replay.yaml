@@ -1,0 +1,31 @@
+name: demo_hot_day_replay
+variant: DT-REF
+seed: 20261207
+days:
+  pick: hottest_contiguous
+  n: 1
+controller:
+  name: dt_guardian
+  params: {}
+forecaster:
+  name: persistence
+  params:
+    spread_frac: 0.1
+bess_kwh: 30
+bess_topology: lv_busbar
+overrides:
+  bess.p_max_kw: 15
+events:
+  overrides:
+    outages_local:
+    - - '20:00'
+      - '24:00'
+    disable:
+    - comms
+    - meter
+    - timeouts
+headroom_every_steps: 4
+description: >
+  One-day hot-summer replay for the prototype demo bundle and video script (3-5 min):
+  real Open-Meteo Lucknow reanalysis weather with SYNTHETIC loads, 30 kWh / 15 kW LV-busbar
+  BESS, and a 4 h evening outage (20:00-24:00 IST). Simulated only, not field data.

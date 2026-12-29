@@ -1,0 +1,27 @@
+variant: DT-REF
+seed: 20261207
+days:
+  pick: design_hot
+  n: 3
+controller:
+  name: no_control
+  params: {}
+forecaster:
+  name: persistence
+  params:
+    spread_frac: 0.1
+bess_kwh: 0
+events:
+  overrides:
+    disable:
+    - outages
+    - comms
+    - meter
+    - timeouts
+headroom_every_steps: 4
+description: '20% opt-in across classes: control availability sensitivity.'
+overrides:
+  neighbourhood.low_income_opt_in_share_pct: 20
+  neighbourhood.middle_income_opt_in_share_pct: 20
+  neighbourhood.higher_use_opt_in_share_pct: 20
+name: participation_20

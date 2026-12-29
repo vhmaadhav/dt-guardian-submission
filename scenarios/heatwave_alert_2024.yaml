@@ -1,0 +1,33 @@
+name: heatwave_alert_2024
+description: '2024 Lucknow heatwave window with manual heat-alert days: heat-resilience mode against its no-alert twin.'
+variant: DT-REF
+seed: 20261207
+days:
+  start: 2024-05-28
+  end: 2024-06-01
+controller:
+  name: dt_guardian
+  params: {}
+forecaster:
+  name: persistence
+  params:
+    spread_frac: 0.1
+bess_kwh: 100
+events:
+  overrides:
+    # Outages stay enabled (seeded, identical in the twin) so the BESS reserve policy is exercised.
+    disable:
+    - comms
+    - meter
+    - timeouts
+heat_alert:
+  dates:
+  - '2024-05-28'
+  - '2024-05-29'
+  - '2024-05-30'
+  - '2024-05-31'
+  level: red
+  source: "manual — Lucknow City Heat Action Plan 2025 (Table 6, May) red threshold 43.90 °C; the committed Lucknow ERA5 daily maxima for 28–31 May 2024 were 44.2, 46.0, 44.4 and 46.4 °C. Scenario input, not an archived IMD bulletin."
+overrides:
+  heat_resilience.cooling_centre_kw: 3
+headroom_every_steps: 4

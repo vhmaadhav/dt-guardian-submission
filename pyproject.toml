@@ -1,0 +1,67 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dtg"
+version = "1.0.0"
+description = "DT Guardian: transformer-constrained neighbourhood flexibility controller"
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "numpy",
+    "pandas",
+    "pyyaml",
+    "lightgbm==4.7.0",
+    "matplotlib",
+    "pulp==4.1.0",
+    "highspy==1.15.1",
+]
+
+[project.optional-dependencies]
+# Raw fleet preparation reads pinned Arrow data; no remote dataset code.
+fleet = ["pyarrow==26.0.0"]
+# Reinforcement-learning environment (src/dtg/rl). Pinned: the observation and step API are checked against it.
+rl = [
+    "gymnasium==1.4.0",
+]
+dev = [
+    "pytest",
+    "pytest-xdist==3.8.0",
+    "ruff",
+    "pre-commit",
+]
+# EV2Gym benchmark (task #116). ev2gym 2.0.0 imports pkg_resources (setuptools<81) and its runtime
+# dependencies (pandapower, multicopula, ...); its metadata also pulls gurobipy, used only by its MPC baselines.
+bench = [
+    "ev2gym==2.0.0",
+    "setuptools<81",
+    "gymnasium",
+    "pandapower",
+    "multicopula",
+    "numba",
+    "networkx",
+    "scipy",
+    "psutil",
+    "pillow",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+"dtg.interface" = ["*.schema.json"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["tests"]  # shared test helpers (tests/crafted_world.py)
+markers = [
+    "slow: timing-sensitive test; deselect with -m \"not slow\"",
+]

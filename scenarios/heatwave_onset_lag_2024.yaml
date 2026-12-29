@@ -1,0 +1,29 @@
+name: heatwave_onset_lag_2024
+description: 'E4 (P0): 2024 Lucknow heatwave onset, heat-alert declared on onset day 2 (IMD two-day rule). Real Open-Meteo ERA5 weather, 7-9 June 2024, the first days of the longest 2024 run at or above 42 C (7-19 June). Day 1 has no alert; day 2 onward is alerted, as in heat-alert mode. Dispatch: DT Guardian with persistence; the forecaster is not changed by the lag.'
+variant: DT-REF
+seed: 20261207
+days:
+  start: 2024-06-07
+  end: 2024-06-10
+controller:
+  name: dt_guardian
+  params: {}
+forecaster:
+  name: persistence
+  params:
+    spread_frac: 0.1
+bess_kwh: 100
+events:
+  overrides:
+    # Outages stay enabled (seeded, identical in the lag and no-lag twins) so the BESS reserve policy is exercised.
+    disable:
+    - comms
+    - meter
+    - timeouts
+heat_alert:
+  dates:
+  - '2024-06-08'
+  - '2024-06-09'
+  level: orange
+  source: "manual scenario input, heat declared on onset day 2 (IMD two-day rule, forecasting.heatwave_declaration_lag_days = 1; docs/p0-scenarios.md). Onset dates from committed Open-Meteo ERA5 Lucknow weather (data/weather/lucknow_summer.csv). Level orange is a scenario label; the controller reads only the alert days. Not an archived IMD bulletin."
+headroom_every_steps: 4

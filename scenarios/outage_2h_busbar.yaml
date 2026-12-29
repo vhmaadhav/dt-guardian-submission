@@ -1,0 +1,26 @@
+variant: DT-REF
+seed: 20261207
+days:
+  pick: hottest_contiguous
+  n: 3
+controller:
+  name: battery_only
+  params: {}
+forecaster:
+  name: persistence
+  params:
+    spread_frac: 0.1
+bess_kwh: 100
+bess_topology: lv_busbar
+events:
+  overrides:
+    outages_local:
+    - - '22:00'
+      - '24:00'
+    disable:
+    - comms
+    - meter
+    - timeouts
+headroom_every_steps: 4
+description: 'Two-hour daily outage with the 100 kWh battery on the LV busbar (battery_only peak shaving); outage islands the critical bus as in outage_2h.'
+name: outage_2h_busbar

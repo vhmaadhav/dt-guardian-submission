@@ -1,0 +1,24 @@
+variant: DT-REF
+seed: 20261207
+days:
+  pick: hottest_contiguous
+  n: 3
+controller:
+  name: battery_only
+  params:
+    peak_shave_pu: 1.0
+forecaster:
+  name: persistence
+  params:
+    spread_frac: 0.1
+bess_kwh: 100
+events:
+  overrides:
+    disable:
+    - outages
+    - comms
+    - meter
+    - timeouts
+headroom_every_steps: 4
+description: 'Hot evening, 100 kWh battery-only peak shave and reserve; no load control.'
+name: baselines_battery_only

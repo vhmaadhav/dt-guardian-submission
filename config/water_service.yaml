@@ -1,0 +1,9 @@
+# Exploratory assumptions only. One unit = one hour at full pump flow. No litre calibration.
+profiles: {short: 2, buffered: 6}
+initial_stock: 2
+draw_size: 2
+# Local 15-minute slot numbers. Each row is one lane, supplied by its own pump.
+collections: [[30, 70], [32, 72], [34, 74], [36, 76]]
+allowances: [0.8, 0.9, 1.0, null]
+seed: 20261224
+outage_profile: scaled_rural
