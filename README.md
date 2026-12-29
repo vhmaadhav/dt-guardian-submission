@@ -4,7 +4,7 @@
 
 DT Guardian is an offline decision aid for one neighbourhood distribution transformer (DT). Every 15 minutes it ranks shared pumps and EV charging by deadline and by the transformer's thermal headroom, keeps a battery reserve for a clinic and telecom tower, and gives the operator a reason and a veto.
 
-Prototype Round entry for the Schneider Electric Yuva Yodha Energy Tech Hackathon, Challenge 3: Grid Reliability & Renewable Intermittency. By **Maadhav V H** and **Sachin A S**.
+Prototype Round entry for the Schneider Electric Yuva Yodha Energy Tech Hackathon, Challenge 3: Grid Reliability & Renewable Intermittency. By **Maadhav V H** (lead), **Sachin A S**, **Nakul T** and **Nishanth R S**.
 
 [**Live demo**](https://sachin0496as-dt-guardian.static.hf.space/) · [Offline demo](review/demo/index.html) · [Reviewer guide](review/README.md) · [Every claim and its source](review/claims.csv)
 

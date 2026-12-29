@@ -21,4 +21,4 @@ def test_module_imports(name):
 def test_version():
     import dtg
 
-    assert dtg.__version__ == "1.0.0"
+    assert dtg.__version__ == "1.0.1"
