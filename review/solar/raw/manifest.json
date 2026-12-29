@@ -1,0 +1,33 @@
+{
+  "git_sha": "ddc757384c6f742aa8f5d1c6dadbaf25e2c5cc57",
+  "git_dirty": false,
+  "synthetic": true,
+  "hide_future_outages": true,
+  "scenarios": [
+    "re_cloud_ramp",
+    "re_monsoon_low_solar"
+  ],
+  "controllers": [
+    "battery_only",
+    "dt_guardian",
+    "no_control",
+    "reserve_flex",
+    "reserve_only",
+    "reserve_tariff"
+  ],
+  "n_runs": 12,
+  "python": "3.12.10",
+  "platform": "Windows",
+  "packages": {
+    "numpy": "2.5.4",
+    "pandas": "3.0.6",
+    "pyyaml": "6.0.3",
+    "scipy": "1.18.1",
+    "highspy": "1.15.1"
+  },
+  "csv_sha256": "134a9622efa24fea97ead36895cf22e89dcb07344a349e7500da4deecad555ee",
+  "sha256": {
+    "intermittency.csv": "134a9622efa24fea97ead36895cf22e89dcb07344a349e7500da4deecad555ee",
+    "intermittency.md": "b7fa29026af4b6a7367858f848fc45bb9fa853f473efd05a4bab80c9d577497c"
+  }
+}

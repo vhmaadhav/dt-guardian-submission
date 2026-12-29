@@ -1,0 +1,19 @@
+metric,label,unit,alert,no_alert,delta
+heat_alert_steps,Heat-alert steps,count,384,0,384
+heat_alert_hours,Heat-alert hours,h,96,0,96
+critical_unserved_kwh,Critical-bus unserved energy,kWh,0,0,0
+critical_bus_availability_pct,Critical-bus availability,%,100,100,0
+critical_protected_alert_h,Alert hours with critical bus fully protected,h,96,0,96
+vulnerable_cooling_curtailed_kwh,Vulnerable cooling curtailed,kWh,0,0,0
+vulnerable_cooling_curtailed_min,Vulnerable cooling curtailed,min,0,0,0
+vulnerable_cooling_circuits_n,Vulnerable cooling circuits,count,20,20,0
+bess_soc_floor,BESS SoC floor (run),SoC,0.44,0.318687,0.121313
+bess_soc_floor_alert,BESS SoC floor (alert steps),SoC,0.44,,
+headroom_mean_alert_kva,Thermal headroom on alert steps (mean),kVA,300,,
+headroom_applied_mean_alert_kva,Applied headroom on alert steps (mean),kVA,270,,
+headroom_factor_used,Applied / thermal headroom on alert steps,-,0.9,,
+actions_n,Applied action records,count,4619,4624,-5
+why_records_heat_alert_n,Why-records naming the heat alert,count,4619,0,4619
+insufficient_flex_events_n,INSUFFICIENT_FLEX escalations,count,0,0,0
+curtailed_kwh_total,All curtailed energy,kWh,0,0,0
+peak_kva,Peak DT apparent power,kVA,226.163,222.83,3.33291

@@ -1,0 +1,11 @@
+{
+  "banner": "SYNTHETIC: one synthetic 44 C day per case; measures dispatch on synthetic inputs, not field throughput.",
+  "bess_kwh": 30.0,
+  "controller": "dt_guardian",
+  "outputs": {
+    "secondlife_throughput.csv": "d813bf9bad8ae9c7a7602be0ad59b307bd48882b5dc20bd8c69a55807706c194"
+  },
+  "p_max_kw": 15,
+  "tctl_c_before_runs": "41.9",
+  "topology": "lv_busbar"
+}

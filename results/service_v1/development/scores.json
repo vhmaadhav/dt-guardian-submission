@@ -1,0 +1,194 @@
+{
+  "D_vs_B": {
+    "candidate": "D",
+    "checks": {
+      "enough_events": true,
+      "material": true,
+      "no_controlled_breach": true,
+      "paired_interval": true,
+      "terminal": false,
+      "volume": true,
+      "worst_lane": true
+    },
+    "ci_pp": [
+      6.524725274725275,
+      10.044642857142858
+    ],
+    "diff_pp": 8.224587912087912,
+    "leave_one_week_out_pp": [
+      8.333333333333334,
+      8.277529761904763,
+      8.370535714285714,
+      8.296130952380953,
+      8.798363095238095,
+      7.570684523809524,
+      7.924107142857143,
+      8.258928571428571,
+      8.128720238095237,
+      8.351934523809524,
+      8.240327380952381,
+      8.147321428571429,
+      8.22172619047619
+    ],
+    "misses": [
+      807,
+      328
+    ],
+    "passed": false,
+    "relative_pct": 59.355638166047086,
+    "rival": "B",
+    "terminal_failures": [
+      35,
+      56
+    ],
+    "windows": 5824,
+    "worst_lane": [
+      252,
+      84
+    ]
+  },
+  "D_vs_C": {
+    "candidate": "D",
+    "checks": {
+      "enough_events": false,
+      "material": false,
+      "no_controlled_breach": true,
+      "paired_interval": false,
+      "terminal": false,
+      "volume": true,
+      "worst_lane": true
+    },
+    "ci_pp": [
+      0.0,
+      0.0
+    ],
+    "diff_pp": 0.0,
+    "leave_one_week_out_pp": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "misses": [
+      328,
+      328
+    ],
+    "passed": false,
+    "relative_pct": 0.0,
+    "rival": "C",
+    "terminal_failures": [
+      45,
+      56
+    ],
+    "windows": 5824,
+    "worst_lane": [
+      84,
+      84
+    ]
+  },
+  "E_vs_D": {
+    "candidate": "E",
+    "checks": {
+      "enough_events": false,
+      "material": false,
+      "no_controlled_breach": true,
+      "paired_interval": false,
+      "terminal": false,
+      "volume": true,
+      "worst_lane": true
+    },
+    "ci_pp": [
+      0.0,
+      0.0
+    ],
+    "diff_pp": 0.0,
+    "leave_one_week_out_pp": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "misses": [
+      328,
+      328
+    ],
+    "passed": false,
+    "relative_pct": 0.0,
+    "rival": "D",
+    "terminal_failures": [
+      56,
+      56
+    ],
+    "windows": 5824,
+    "worst_lane": [
+      84,
+      84
+    ]
+  },
+  "actual": {
+    "candidate": "D",
+    "checks": {
+      "enough_events": false,
+      "material": false,
+      "no_controlled_breach": true,
+      "paired_interval": false,
+      "terminal": false,
+      "volume": true,
+      "worst_lane": true
+    },
+    "ci_pp": [
+      0.0,
+      0.0
+    ],
+    "diff_pp": 0.0,
+    "leave_one_week_out_pp": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "misses": [
+      328,
+      328
+    ],
+    "passed": false,
+    "relative_pct": 0.0,
+    "rival": "C",
+    "terminal_failures": [
+      45,
+      56
+    ],
+    "windows": 5824,
+    "worst_lane": [
+      84,
+      84
+    ]
+  }
+}

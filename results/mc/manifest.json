@@ -1,0 +1,1714 @@
+{
+  "cells": [
+    {
+      "controller": "no_control",
+      "index": 0,
+      "runtime_s": 2.034,
+      "sample": 0,
+      "scenario": "outage_6h_30kwh_busbar",
+      "seed": 1429313847,
+      "spec_sha256": "157bb0a8a37e64f5ed6493de9c3968286802bb1f61758cc7108c600f3b8d1a0e"
+    },
+    {
+      "controller": "tariff_dr",
+      "index": 1,
+      "runtime_s": 2.531,
+      "sample": 0,
+      "scenario": "outage_6h_30kwh_busbar",
+      "seed": 1429313847,
+      "spec_sha256": "f4dd9458ae0f6be9e465aba42f2540c1ceab367d1fb443f5744b47d3711f5bb2"
+    },
+    {
+      "controller": "battery_only",
+      "index": 2,
+      "runtime_s": 2.344,
+      "sample": 0,
+      "scenario": "outage_6h_30kwh_busbar",
+      "seed": 1429313847,
+      "spec_sha256": "2a0c9f8e0f122c32e7a2722890560a6a6522e45dc2b10b0d761f83739960237b"
+    },
+    {
+      "controller": "dt_guardian",
+      "index": 3,
+      "runtime_s": 90.101,
+      "sample": 0,
+      "scenario": "outage_6h_30kwh_busbar",
+      "seed": 1429313847,
+      "spec_sha256": "1ef521e7a7554e40bb9e5bf631fc0ef5f93131706cc1b34b87b22623a4ef315f"
+    },
+    {
+      "controller": "no_control",
+      "index": 4,
+      "runtime_s": 2.027,
+      "sample": 1,
+      "scenario": "outage_6h_30kwh_busbar",
+      "seed": 1522063887,
+      "spec_sha256": "f410dc9f609b20f8d148c1e3e5f702bfca3df1f4cc8f3b65b14ec927c73bf286"
+    },
+    {
+      "controller": "tariff_dr",
+      "index": 5,
+      "runtime_s": 2.547,
+      "sample": 1,
+      "scenario": "outage_6h_30kwh_busbar",
+      "seed": 1522063887,
+      "spec_sha256": "9fb2dfb84e6f0e4a3f38d2022a416ceab03d7da9171851854023cb221b7df985"
+    },
+    {
+      "controller": "battery_only",
+      "index": 6,
+      "runtime_s": 2.307,
+      "sample": 1,
+      "scenario": "outage_6h_30kwh_busbar",
+      "seed": 1522063887,
+      "spec_sha256": "0b26a9466531057d3e3a3ceb3c19f3d1699a1ab496a5c270488870077fb58321"
+    },
+    {
+      "controller": "dt_guardian",
+      "index": 7,
+      "runtime_s": 92.08,
+      "sample": 1,
+      "scenario": "outage_6h_30kwh_busbar",
+      "seed": 1522063887,
+      "spec_sha256": "8f844d0322e48041209ef7bb733be280c76fb252dea666f61a3c482df656b19b"
+    },
+    {
+      "controller": "no_control",
+      "index": 8,
+      "runtime_s": 2.002,
+      "sample": 2,
+      "scenario": "outage_6h_30kwh_busbar",
+      "seed": 1727022570,
+      "spec_sha256": "fb36911e666f4b21bc87841664c30ede891bb2aa5d7baa57de354dcebbb54698"
+    },
+    {
+      "controller": "tariff_dr",
+      "index": 9,
+      "runtime_s": 2.519,
+      "sample": 2,
+      "scenario": "outage_6h_30kwh_busbar",
+      "seed": 1727022570,
+      "spec_sha256": "d498fef51a824f9aca0437b1906d65590b2c227ffdb2ed41fc716264ad7335c7"
+    },
+    {
+      "controller": "battery_only",
+      "index": 10,
+      "runtime_s": 2.282,
+      "sample": 2,
+      "scenario": "outage_6h_30kwh_busbar",
+      "seed": 1727022570,
+      "spec_sha256": "b8167abbb61232b50ddf7634068d684baf7275acf84c8ab18aa700779dc8649e"
+    },
+    {
+      "controller": "dt_guardian",
+      "index": 11,
+      "runtime_s": 77.703,
+      "sample": 2,
+      "scenario": "outage_6h_30kwh_busbar",
+      "seed": 1727022570,
+      "spec_sha256": "403e93ade4f1e373be32c511267a99e3d088540e1f9a90c1f8d1adb34dc97457"
+    },
+    {
+      "controller": "no_control",
+      "index": 12,
+      "runtime_s": 2.084,
+      "sample": 3,
+      "scenario": "outage_6h_30kwh_busbar",
+      "seed": 1161418607,
+      "spec_sha256": "0ec3be834686bba3c222361daf15b67d70afdacaa84b321e3b2e73c0f0ea6f25"
+    },
+    {
+      "controller": "tariff_dr",
+      "index": 13,
+      "runtime_s": 2.534,
+      "sample": 3,
+      "scenario": "outage_6h_30kwh_busbar",
+      "seed": 1161418607,
+      "spec_sha256": "6c48ae39a5f3c713798711273e1319b7e759bd00b331dfdc6e4659f81d56bfca"
+    },
+    {
+      "controller": "battery_only",
+      "index": 14,
+      "runtime_s": 2.342,
+      "sample": 3,
+      "scenario": "outage_6h_30kwh_busbar",
+      "seed": 1161418607,
+      "spec_sha256": "4ad94c521076e52e94688a9abb2a13465ce5bf86a0795a3c827adec8928fa190"
+    },
+    {
+      "controller": "dt_guardian",
+      "index": 15,
+      "runtime_s": 76.206,
+      "sample": 3,
+      "scenario": "outage_6h_30kwh_busbar",
+      "seed": 1161418607,
+      "spec_sha256": "89ac52ccb9bd00297b432adad77006ac0a6c1a8c3113cc7ce1691f886ab795f6"
+    },
+    {
+      "controller": "no_control",
+      "index": 16,
+      "runtime_s": 2.162,
+      "sample": 4,
+      "scenario": "outage_6h_30kwh_busbar",
+      "seed": 1526115250,
+      "spec_sha256": "998e30144d0d1052859e5333acb73bd4547383c8c518f8f1745c9a592e1d1f22"
+    },
+    {
+      "controller": "tariff_dr",
+      "index": 17,
+      "runtime_s": 2.752,
+      "sample": 4,
+      "scenario": "outage_6h_30kwh_busbar",
+      "seed": 1526115250,
+      "spec_sha256": "f8565b647e32ae716f56198ff2b5d05d9b86fee185981824adc4f3eb8184186c"
+    },
+    {
+      "controller": "battery_only",
+      "index": 18,
+      "runtime_s": 2.29,
+      "sample": 4,
+      "scenario": "outage_6h_30kwh_busbar",
+      "seed": 1526115250,
+      "spec_sha256": "0e1256a2bd76a89422f07439b08ba755917f3fb7a9cfefe5c0b8dacd4258c991"
+    },
+    {
+      "controller": "dt_guardian",
+      "index": 19,
+      "runtime_s": 82.506,
+      "sample": 4,
+      "scenario": "outage_6h_30kwh_busbar",
+      "seed": 1526115250,
+      "spec_sha256": "4224601b224037da4ba586e069c975fbd4e8a34a7260af4b400c58d3db8a171a"
+    },
+    {
+      "controller": "no_control",
+      "index": 20,
+      "runtime_s": 2.183,
+      "sample": 5,
+      "scenario": "outage_6h_30kwh_busbar",
+      "seed": 1912520401,
+      "spec_sha256": "36d709cdaa177e1588123718562972c9f213bfb41e7c1283bb96c63b5b4bba61"
+    },
+    {
+      "controller": "tariff_dr",
+      "index": 21,
+      "runtime_s": 2.752,
+      "sample": 5,
+      "scenario": "outage_6h_30kwh_busbar",
+      "seed": 1912520401,
+      "spec_sha256": "9d17115716b0cb7e24e556a4d1835716b48c483f4f779a87bb4ca289ddc9a7fc"
+    },
+    {
+      "controller": "battery_only",
+      "index": 22,
+      "runtime_s": 2.308,
+      "sample": 5,
+      "scenario": "outage_6h_30kwh_busbar",
+      "seed": 1912520401,
+      "spec_sha256": "34bfa3c210fb4e20c56ed64fc1bda05394495620788a8ea5cd56d19e5406bb5d"
+    },
+    {
+      "controller": "dt_guardian",
+      "index": 23,
+      "runtime_s": 80.116,
+      "sample": 5,
+      "scenario": "outage_6h_30kwh_busbar",
+      "seed": 1912520401,
+      "spec_sha256": "2920e17965afaaf780d2cd3f23837b52b220151fec51b160c55a91ecd3a78364"
+    },
+    {
+      "controller": "no_control",
+      "index": 24,
+      "runtime_s": 2.207,
+      "sample": 6,
+      "scenario": "outage_6h_30kwh_busbar",
+      "seed": 1573057651,
+      "spec_sha256": "7a1f3ed2747c14d3913d146e2033329e3dfe2d2a263ad2941b2f2776b33b8711"
+    },
+    {
+      "controller": "tariff_dr",
+      "index": 25,
+      "runtime_s": 2.795,
+      "sample": 6,
+      "scenario": "outage_6h_30kwh_busbar",
+      "seed": 1573057651,
+      "spec_sha256": "2cc3401b8ef1099dbc3514e31174f4a1e8110b6a35d2dc0306113d73d19f8343"
+    },
+    {
+      "controller": "battery_only",
+      "index": 26,
+      "runtime_s": 2.268,
+      "sample": 6,
+      "scenario": "outage_6h_30kwh_busbar",
+      "seed": 1573057651,
+      "spec_sha256": "002548c178267e065362209b727981c2d681c1fa9325caad9097e3ff0fd8ab38"
+    },
+    {
+      "controller": "dt_guardian",
+      "index": 27,
+      "runtime_s": 91.739,
+      "sample": 6,
+      "scenario": "outage_6h_30kwh_busbar",
+      "seed": 1573057651,
+      "spec_sha256": "9677aa731dce5359a84137fb99b845d7d04eb44dd42fb77399544c82fcae7e63"
+    },
+    {
+      "controller": "no_control",
+      "index": 28,
+      "runtime_s": 2.267,
+      "sample": 7,
+      "scenario": "outage_6h_30kwh_busbar",
+      "seed": 1943456414,
+      "spec_sha256": "020351d548ad685121041cdfd382e2af43937236fa9f19457c770e3c11a14986"
+    },
+    {
+      "controller": "tariff_dr",
+      "index": 29,
+      "runtime_s": 2.827,
+      "sample": 7,
+      "scenario": "outage_6h_30kwh_busbar",
+      "seed": 1943456414,
+      "spec_sha256": "c5ea9599367f4395983d05aed44e0480862322e8892fa16fb3fd8ca91ecd8aef"
+    },
+    {
+      "controller": "battery_only",
+      "index": 30,
+      "runtime_s": 2.358,
+      "sample": 7,
+      "scenario": "outage_6h_30kwh_busbar",
+      "seed": 1943456414,
+      "spec_sha256": "df22b1a434f4ce2fe66414c1273b1a55271dcf8c49a7339c3f4e307ea3fe94d4"
+    },
+    {
+      "controller": "dt_guardian",
+      "index": 31,
+      "runtime_s": 78.29,
+      "sample": 7,
+      "scenario": "outage_6h_30kwh_busbar",
+      "seed": 1943456414,
+      "spec_sha256": "0f1f48b154415d36c828f46a036237406b350e60c7e3824ef8c359d6e40eacf4"
+    },
+    {
+      "controller": "no_control",
+      "index": 32,
+      "runtime_s": 2.23,
+      "sample": 8,
+      "scenario": "outage_6h_30kwh_busbar",
+      "seed": 747630084,
+      "spec_sha256": "3a1737a812b350ecf001c4429f8358efedf909c83c46ce81028d731855b8d94e"
+    },
+    {
+      "controller": "tariff_dr",
+      "index": 33,
+      "runtime_s": 2.655,
+      "sample": 8,
+      "scenario": "outage_6h_30kwh_busbar",
+      "seed": 747630084,
+      "spec_sha256": "d1630d1b8cf29790393b58d5695c1d0a6c587ca70c548eafdc141864d8ce8c91"
+    },
+    {
+      "controller": "battery_only",
+      "index": 34,
+      "runtime_s": 2.297,
+      "sample": 8,
+      "scenario": "outage_6h_30kwh_busbar",
+      "seed": 747630084,
+      "spec_sha256": "937b450c97a4cda001dd4b47aadcff92f1480513a09bccf68c4bc7a7c69aea7b"
+    },
+    {
+      "controller": "dt_guardian",
+      "index": 35,
+      "runtime_s": 75.561,
+      "sample": 8,
+      "scenario": "outage_6h_30kwh_busbar",
+      "seed": 747630084,
+      "spec_sha256": "6e59c100ca93ed5e1087bf62a1d958c3682eddfeff6a7c80247444dd0d5cad6f"
+    },
+    {
+      "controller": "no_control",
+      "index": 36,
+      "runtime_s": 2.226,
+      "sample": 9,
+      "scenario": "outage_6h_30kwh_busbar",
+      "seed": 2136815513,
+      "spec_sha256": "c4dcce37cc418ad0d1816612f0675344199143f028252d38c3ec69577922deb4"
+    },
+    {
+      "controller": "tariff_dr",
+      "index": 37,
+      "runtime_s": 2.629,
+      "sample": 9,
+      "scenario": "outage_6h_30kwh_busbar",
+      "seed": 2136815513,
+      "spec_sha256": "accc198a247b1746232a87d9ee814d68a0aa0dff82ae8b9deb023ba7f5d764d0"
+    },
+    {
+      "controller": "battery_only",
+      "index": 38,
+      "runtime_s": 2.267,
+      "sample": 9,
+      "scenario": "outage_6h_30kwh_busbar",
+      "seed": 2136815513,
+      "spec_sha256": "ea0f6269f5d4a6fa224fbdaf24c527679862952d8108d875eead520906346d51"
+    },
+    {
+      "controller": "dt_guardian",
+      "index": 39,
+      "runtime_s": 78.232,
+      "sample": 9,
+      "scenario": "outage_6h_30kwh_busbar",
+      "seed": 2136815513,
+      "spec_sha256": "3a41fce5945e97ba28d01d7a5f15c89a97687f6be3329112215a8f4315f263c5"
+    },
+    {
+      "controller": "no_control",
+      "index": 40,
+      "runtime_s": 2.079,
+      "sample": 10,
+      "scenario": "outage_6h_30kwh_busbar",
+      "seed": 1058768384,
+      "spec_sha256": "ba4e0cecfe3f01249849c26b1833fecaf587e9fe5b596235dcaaac3f18658605"
+    },
+    {
+      "controller": "tariff_dr",
+      "index": 41,
+      "runtime_s": 2.611,
+      "sample": 10,
+      "scenario": "outage_6h_30kwh_busbar",
+      "seed": 1058768384,
+      "spec_sha256": "8769c0b5bcfc2174df13dbd4216f75d8a05148709ec2689ee99713aa087e7056"
+    },
+    {
+      "controller": "battery_only",
+      "index": 42,
+      "runtime_s": 2.4,
+      "sample": 10,
+      "scenario": "outage_6h_30kwh_busbar",
+      "seed": 1058768384,
+      "spec_sha256": "5aec2d2eee5feacddb006e01955456ab86dfe62e6c4c2c1058a6ebd3ed4a4cce"
+    },
+    {
+      "controller": "dt_guardian",
+      "index": 43,
+      "runtime_s": 93.702,
+      "sample": 10,
+      "scenario": "outage_6h_30kwh_busbar",
+      "seed": 1058768384,
+      "spec_sha256": "006601680e3a977447b7c494d6912f69517d34fc4da8b9a63e44b8f7ef9743b6"
+    },
+    {
+      "controller": "no_control",
+      "index": 44,
+      "runtime_s": 2.172,
+      "sample": 11,
+      "scenario": "outage_6h_30kwh_busbar",
+      "seed": 37985772,
+      "spec_sha256": "32038d53d77a9be0d3dfcfa11c87bbe7c83694995b5c69277dab93d05e369fe3"
+    },
+    {
+      "controller": "tariff_dr",
+      "index": 45,
+      "runtime_s": 2.684,
+      "sample": 11,
+      "scenario": "outage_6h_30kwh_busbar",
+      "seed": 37985772,
+      "spec_sha256": "98cf5c986444920218dfc1f0271db0c0309e86f9998a1693ee7e5bba4a53ed04"
+    },
+    {
+      "controller": "battery_only",
+      "index": 46,
+      "runtime_s": 2.499,
+      "sample": 11,
+      "scenario": "outage_6h_30kwh_busbar",
+      "seed": 37985772,
+      "spec_sha256": "2c47d3c4890ac9bda19d13e09f64a527c4e7b2b8aafcdd28c90be65497b1c956"
+    },
+    {
+      "controller": "dt_guardian",
+      "index": 47,
+      "runtime_s": 100.26,
+      "sample": 11,
+      "scenario": "outage_6h_30kwh_busbar",
+      "seed": 37985772,
+      "spec_sha256": "34715771327cd8e119dd34f94634156b2787680c49e2fbbd76da781b23473361"
+    },
+    {
+      "controller": "no_control",
+      "index": 48,
+      "runtime_s": 2.13,
+      "sample": 12,
+      "scenario": "outage_6h_30kwh_busbar",
+      "seed": 422346807,
+      "spec_sha256": "023018b95a3b398635b71f47473c34ddc628047571b3b682c5dd3b216ae009cf"
+    },
+    {
+      "controller": "tariff_dr",
+      "index": 49,
+      "runtime_s": 2.62,
+      "sample": 12,
+      "scenario": "outage_6h_30kwh_busbar",
+      "seed": 422346807,
+      "spec_sha256": "5f929125701942dfb68560399b9de120df6b214480203a42fbdf05949718c4f9"
+    },
+    {
+      "controller": "battery_only",
+      "index": 50,
+      "runtime_s": 2.322,
+      "sample": 12,
+      "scenario": "outage_6h_30kwh_busbar",
+      "seed": 422346807,
+      "spec_sha256": "14300b1a04ed7f824cacc4f830e1003000c3a3f3b6bdbd54f2a843cf8fe91274"
+    },
+    {
+      "controller": "dt_guardian",
+      "index": 51,
+      "runtime_s": 86.851,
+      "sample": 12,
+      "scenario": "outage_6h_30kwh_busbar",
+      "seed": 422346807,
+      "spec_sha256": "66eba3ef5a0c3eb7e533608c7e46b361c75a7e668e2782500f88c7dc876a7f11"
+    },
+    {
+      "controller": "no_control",
+      "index": 52,
+      "runtime_s": 2.105,
+      "sample": 13,
+      "scenario": "outage_6h_30kwh_busbar",
+      "seed": 633086459,
+      "spec_sha256": "728d525abbb56519a32bf0fa05e0d980a9b008a57402031bb4d6040466725fbb"
+    },
+    {
+      "controller": "tariff_dr",
+      "index": 53,
+      "runtime_s": 2.586,
+      "sample": 13,
+      "scenario": "outage_6h_30kwh_busbar",
+      "seed": 633086459,
+      "spec_sha256": "74ba1747cd74181f50bbc3f9f28616c2e5a78d9cd3e0955395566860646b3bbb"
+    },
+    {
+      "controller": "battery_only",
+      "index": 54,
+      "runtime_s": 2.289,
+      "sample": 13,
+      "scenario": "outage_6h_30kwh_busbar",
+      "seed": 633086459,
+      "spec_sha256": "c8fd95069f68baec09783b24c7a7c8a7db262a1fc7ab29020c69c3bc8b200d8a"
+    },
+    {
+      "controller": "dt_guardian",
+      "index": 55,
+      "runtime_s": 82.344,
+      "sample": 13,
+      "scenario": "outage_6h_30kwh_busbar",
+      "seed": 633086459,
+      "spec_sha256": "0558172ec395b031966ebd4cfeddb171274c8ec9a3ffb37850835217ed33694e"
+    },
+    {
+      "controller": "no_control",
+      "index": 56,
+      "runtime_s": 2.099,
+      "sample": 14,
+      "scenario": "outage_6h_30kwh_busbar",
+      "seed": 1043325921,
+      "spec_sha256": "253acd08ae5bf9d3b0291021ee36710e6b5843a267a0433c4f0779e4937011e3"
+    },
+    {
+      "controller": "tariff_dr",
+      "index": 57,
+      "runtime_s": 2.558,
+      "sample": 14,
+      "scenario": "outage_6h_30kwh_busbar",
+      "seed": 1043325921,
+      "spec_sha256": "68e3b922fd4da63dc8226eca6570e04d6289b29ec6e508ddf551f625e636bce8"
+    },
+    {
+      "controller": "battery_only",
+      "index": 58,
+      "runtime_s": 2.3,
+      "sample": 14,
+      "scenario": "outage_6h_30kwh_busbar",
+      "seed": 1043325921,
+      "spec_sha256": "23ef9913bb497efe3f7b8dc38a39ca28c64519d162c7f906527d42bac5fbace2"
+    },
+    {
+      "controller": "dt_guardian",
+      "index": 59,
+      "runtime_s": 76.872,
+      "sample": 14,
+      "scenario": "outage_6h_30kwh_busbar",
+      "seed": 1043325921,
+      "spec_sha256": "999b33b0806e73a837724a1040005db645a9155899febe35ad7458ffbf2f4c0f"
+    },
+    {
+      "controller": "no_control",
+      "index": 60,
+      "runtime_s": 2.135,
+      "sample": 15,
+      "scenario": "outage_6h_30kwh_busbar",
+      "seed": 1519636798,
+      "spec_sha256": "6ba2ebe23e94d3b51a14cb39dba8149d56d5275abc944311e5176b1547801688"
+    },
+    {
+      "controller": "tariff_dr",
+      "index": 61,
+      "runtime_s": 2.602,
+      "sample": 15,
+      "scenario": "outage_6h_30kwh_busbar",
+      "seed": 1519636798,
+      "spec_sha256": "a3a2d6b9c04afffbae4654354fc7d43bf56909dadb0da284c205a02fb9957bd4"
+    },
+    {
+      "controller": "battery_only",
+      "index": 62,
+      "runtime_s": 2.227,
+      "sample": 15,
+      "scenario": "outage_6h_30kwh_busbar",
+      "seed": 1519636798,
+      "spec_sha256": "ed3d879825e7d676586d298ad45780874b989c268615a071d2a685e1c5d48709"
+    },
+    {
+      "controller": "dt_guardian",
+      "index": 63,
+      "runtime_s": 87.16,
+      "sample": 15,
+      "scenario": "outage_6h_30kwh_busbar",
+      "seed": 1519636798,
+      "spec_sha256": "5556fba6b72920dd6055ca8a9480b004193fe16f9cb2509d01a200dd5f2fa8e0"
+    },
+    {
+      "controller": "no_control",
+      "index": 64,
+      "runtime_s": 2.103,
+      "sample": 16,
+      "scenario": "outage_6h_30kwh_busbar",
+      "seed": 1006489794,
+      "spec_sha256": "b5f6ff1c1d1cec31bffb295ce8aad6af97aa2da793576ac95ee31d5308e9cb54"
+    },
+    {
+      "controller": "tariff_dr",
+      "index": 65,
+      "runtime_s": 2.552,
+      "sample": 16,
+      "scenario": "outage_6h_30kwh_busbar",
+      "seed": 1006489794,
+      "spec_sha256": "81833db201009571c1145b8602ea3035bf07ffafed9d667b10e0b6edb166234f"
+    },
+    {
+      "controller": "battery_only",
+      "index": 66,
+      "runtime_s": 2.333,
+      "sample": 16,
+      "scenario": "outage_6h_30kwh_busbar",
+      "seed": 1006489794,
+      "spec_sha256": "e25bf429f056cc33721b04b74148a028d237ad2974360961189f54e5a16243e8"
+    },
+    {
+      "controller": "dt_guardian",
+      "index": 67,
+      "runtime_s": 75.935,
+      "sample": 16,
+      "scenario": "outage_6h_30kwh_busbar",
+      "seed": 1006489794,
+      "spec_sha256": "31a45dcd9bb00765413efaf1971c8c42300e535a9ac6dff27a9c5cc56a37ce19"
+    },
+    {
+      "controller": "no_control",
+      "index": 68,
+      "runtime_s": 2.115,
+      "sample": 17,
+      "scenario": "outage_6h_30kwh_busbar",
+      "seed": 307603408,
+      "spec_sha256": "369ca36fed71d02f3e5e35aabcb22ced020db7e164d0a928c5816cb735aeb3b3"
+    },
+    {
+      "controller": "tariff_dr",
+      "index": 69,
+      "runtime_s": 2.665,
+      "sample": 17,
+      "scenario": "outage_6h_30kwh_busbar",
+      "seed": 307603408,
+      "spec_sha256": "2fa3c16fcf9db0db274a783663f10d669797791efd580a220bec6a6b9af2f1fa"
+    },
+    {
+      "controller": "battery_only",
+      "index": 70,
+      "runtime_s": 2.443,
+      "sample": 17,
+      "scenario": "outage_6h_30kwh_busbar",
+      "seed": 307603408,
+      "spec_sha256": "407d6c70e8fecbcaed7f03438f39ab59c0e371cc1f864b7b61170cba4769f021"
+    },
+    {
+      "controller": "dt_guardian",
+      "index": 71,
+      "runtime_s": 76.956,
+      "sample": 17,
+      "scenario": "outage_6h_30kwh_busbar",
+      "seed": 307603408,
+      "spec_sha256": "56a7c6cbe40c6e9c2cd5b7326eed7b8fe6cca64a974bf20b15c78fcf7edbc649"
+    },
+    {
+      "controller": "no_control",
+      "index": 72,
+      "runtime_s": 2.072,
+      "sample": 18,
+      "scenario": "outage_6h_30kwh_busbar",
+      "seed": 784409079,
+      "spec_sha256": "a887b8423f59dd84b06b70374dd701d5dd0b75fc01eabefa3e75a41ab691b75e"
+    },
+    {
+      "controller": "tariff_dr",
+      "index": 73,
+      "runtime_s": 2.61,
+      "sample": 18,
+      "scenario": "outage_6h_30kwh_busbar",
+      "seed": 784409079,
+      "spec_sha256": "4b96d0577182866bbc4f2d57917c770bf5084ea5e1444721173240545bd1d5a3"
+    },
+    {
+      "controller": "battery_only",
+      "index": 74,
+      "runtime_s": 2.412,
+      "sample": 18,
+      "scenario": "outage_6h_30kwh_busbar",
+      "seed": 784409079,
+      "spec_sha256": "9e0d9d6cad7973bb476790fa33553dacacbb929d78df38e54fc149ccf8439b73"
+    },
+    {
+      "controller": "dt_guardian",
+      "index": 75,
+      "runtime_s": 75.536,
+      "sample": 18,
+      "scenario": "outage_6h_30kwh_busbar",
+      "seed": 784409079,
+      "spec_sha256": "49b6d66d919040ae6d20245a7a3aa6eac5110bcb74b2f87a9d07c892aabb3c5c"
+    },
+    {
+      "controller": "no_control",
+      "index": 76,
+      "runtime_s": 2.102,
+      "sample": 19,
+      "scenario": "outage_6h_30kwh_busbar",
+      "seed": 1978949693,
+      "spec_sha256": "7a48175c8346ed1b814ae2887d2a6c9c0045a17fd07d324744cfc731050e7805"
+    },
+    {
+      "controller": "tariff_dr",
+      "index": 77,
+      "runtime_s": 2.63,
+      "sample": 19,
+      "scenario": "outage_6h_30kwh_busbar",
+      "seed": 1978949693,
+      "spec_sha256": "bd29cf8d58a1d4a285ed0abc2a351f14e542ae24e8c711a99b4e3b2393585d13"
+    },
+    {
+      "controller": "battery_only",
+      "index": 78,
+      "runtime_s": 2.393,
+      "sample": 19,
+      "scenario": "outage_6h_30kwh_busbar",
+      "seed": 1978949693,
+      "spec_sha256": "a439617cbf55a020d75eeb9e7b92a808fa3abc1c617cf0a397b66db400c147f0"
+    },
+    {
+      "controller": "dt_guardian",
+      "index": 79,
+      "runtime_s": 78.63,
+      "sample": 19,
+      "scenario": "outage_6h_30kwh_busbar",
+      "seed": 1978949693,
+      "spec_sha256": "702250b38fd89cac92b16a88100fbd094d9e4ea1f4eec6318d46a63164973b6b"
+    },
+    {
+      "controller": "no_control",
+      "index": 80,
+      "runtime_s": 2.06,
+      "sample": 20,
+      "scenario": "outage_6h_30kwh_busbar",
+      "seed": 2097030795,
+      "spec_sha256": "69143ade4902a5d6713a508c152c577eea34efd54424573f5c84e486c4f864c2"
+    },
+    {
+      "controller": "tariff_dr",
+      "index": 81,
+      "runtime_s": 2.634,
+      "sample": 20,
+      "scenario": "outage_6h_30kwh_busbar",
+      "seed": 2097030795,
+      "spec_sha256": "77a6a220bac4edd63359409048cfc9b3b2935b2af51f58a749aed48c14516ecf"
+    },
+    {
+      "controller": "battery_only",
+      "index": 82,
+      "runtime_s": 2.32,
+      "sample": 20,
+      "scenario": "outage_6h_30kwh_busbar",
+      "seed": 2097030795,
+      "spec_sha256": "372caf044d843615a3e2263ffef0fbda35b018ee9289fbcfe6cfb7e0c56df56a"
+    },
+    {
+      "controller": "dt_guardian",
+      "index": 83,
+      "runtime_s": 80.966,
+      "sample": 20,
+      "scenario": "outage_6h_30kwh_busbar",
+      "seed": 2097030795,
+      "spec_sha256": "7a4107b98e64ce58511102d1a0fd957c06a34b53a7656dc78f14e48ccf54da8f"
+    },
+    {
+      "controller": "no_control",
+      "index": 84,
+      "runtime_s": 2.124,
+      "sample": 21,
+      "scenario": "outage_6h_30kwh_busbar",
+      "seed": 1545209114,
+      "spec_sha256": "d2b790ce382350beae98288b33dcbaade35eaf1f3142f4cf7db069b083db16d1"
+    },
+    {
+      "controller": "tariff_dr",
+      "index": 85,
+      "runtime_s": 2.63,
+      "sample": 21,
+      "scenario": "outage_6h_30kwh_busbar",
+      "seed": 1545209114,
+      "spec_sha256": "808393f41f714aeebb40c13e055eadbae8f17136624bb802469885e4272b5b23"
+    },
+    {
+      "controller": "battery_only",
+      "index": 86,
+      "runtime_s": 2.345,
+      "sample": 21,
+      "scenario": "outage_6h_30kwh_busbar",
+      "seed": 1545209114,
+      "spec_sha256": "b49e5b3da73cd37d562665e93bf404a42233948f6605ecf1c21d1268f61d2329"
+    },
+    {
+      "controller": "dt_guardian",
+      "index": 87,
+      "runtime_s": 77.262,
+      "sample": 21,
+      "scenario": "outage_6h_30kwh_busbar",
+      "seed": 1545209114,
+      "spec_sha256": "7ff74f1520dfeec3b0c718e3e4edc1b22822e00df42fbf86ee83c9a51e31ec6c"
+    },
+    {
+      "controller": "no_control",
+      "index": 88,
+      "runtime_s": 2.158,
+      "sample": 22,
+      "scenario": "outage_6h_30kwh_busbar",
+      "seed": 1479584081,
+      "spec_sha256": "a005c8ea52af1cb9fe93a515ba0c9a5b805fba0f9ae779cac6b71e492634193f"
+    },
+    {
+      "controller": "tariff_dr",
+      "index": 89,
+      "runtime_s": 2.499,
+      "sample": 22,
+      "scenario": "outage_6h_30kwh_busbar",
+      "seed": 1479584081,
+      "spec_sha256": "902227762729b450287c3cc785cd90dbab19ff2dc388bcde364ec5b262fc74a6"
+    },
+    {
+      "controller": "battery_only",
+      "index": 90,
+      "runtime_s": 2.3,
+      "sample": 22,
+      "scenario": "outage_6h_30kwh_busbar",
+      "seed": 1479584081,
+      "spec_sha256": "49f12ffb761404d0c428a5c8ea55422414a673494141e77229520f9359f0a9f6"
+    },
+    {
+      "controller": "dt_guardian",
+      "index": 91,
+      "runtime_s": 79.312,
+      "sample": 22,
+      "scenario": "outage_6h_30kwh_busbar",
+      "seed": 1479584081,
+      "spec_sha256": "300d5f1370e56aeef1b4a8cc35d7d7857569a006ea9365b759a7577fea9db289"
+    },
+    {
+      "controller": "no_control",
+      "index": 92,
+      "runtime_s": 2.096,
+      "sample": 23,
+      "scenario": "outage_6h_30kwh_busbar",
+      "seed": 212239464,
+      "spec_sha256": "9098cae8882fd2b56986ee73876baf42b6cfca74e6f29d418cbaad4d567cfb7d"
+    },
+    {
+      "controller": "tariff_dr",
+      "index": 93,
+      "runtime_s": 2.571,
+      "sample": 23,
+      "scenario": "outage_6h_30kwh_busbar",
+      "seed": 212239464,
+      "spec_sha256": "0552f007161ef43a9e29a1d4298a22d40b7dfe57f6115b0d9668bfa6f66080c7"
+    },
+    {
+      "controller": "battery_only",
+      "index": 94,
+      "runtime_s": 2.344,
+      "sample": 23,
+      "scenario": "outage_6h_30kwh_busbar",
+      "seed": 212239464,
+      "spec_sha256": "e9a90805e7a957f832e0c5386edb61589e58040e52acde205ba79d71bb3b6e30"
+    },
+    {
+      "controller": "dt_guardian",
+      "index": 95,
+      "runtime_s": 84.265,
+      "sample": 23,
+      "scenario": "outage_6h_30kwh_busbar",
+      "seed": 212239464,
+      "spec_sha256": "edfa7bb0d240bf6141b35158a29a4f08df01bfe2fbba614e365840feeb1593fe"
+    },
+    {
+      "controller": "no_control",
+      "index": 96,
+      "runtime_s": 2.2,
+      "sample": 24,
+      "scenario": "outage_6h_30kwh_busbar",
+      "seed": 215434816,
+      "spec_sha256": "38a570344a11548d33dbd5db6e14fc11d82b7de9df16080a0731cddf674645ef"
+    },
+    {
+      "controller": "tariff_dr",
+      "index": 97,
+      "runtime_s": 2.622,
+      "sample": 24,
+      "scenario": "outage_6h_30kwh_busbar",
+      "seed": 215434816,
+      "spec_sha256": "94dd6e0cfe4b1881d060d820542fe77f35c69841a0a467fece101a4957318449"
+    },
+    {
+      "controller": "battery_only",
+      "index": 98,
+      "runtime_s": 2.359,
+      "sample": 24,
+      "scenario": "outage_6h_30kwh_busbar",
+      "seed": 215434816,
+      "spec_sha256": "915e1d749a934218737d69265d3ef0786a2e1ef2c4b6db4423be63d958dc476c"
+    },
+    {
+      "controller": "dt_guardian",
+      "index": 99,
+      "runtime_s": 78.336,
+      "sample": 24,
+      "scenario": "outage_6h_30kwh_busbar",
+      "seed": 215434816,
+      "spec_sha256": "10b3a2f44977520f1ce0b502d21c3426022acab1ef8cdf380c3ec40ac4f0686f"
+    },
+    {
+      "controller": "no_control",
+      "index": 100,
+      "runtime_s": 2.278,
+      "sample": 25,
+      "scenario": "outage_6h_30kwh_busbar",
+      "seed": 2062173844,
+      "spec_sha256": "2d0eb03c0d359a0a1c09c1c66ea7474998719af8c116cd48c5c5c07aefefd331"
+    },
+    {
+      "controller": "tariff_dr",
+      "index": 101,
+      "runtime_s": 2.671,
+      "sample": 25,
+      "scenario": "outage_6h_30kwh_busbar",
+      "seed": 2062173844,
+      "spec_sha256": "1e79d45e6cf47aac8f06952a087ed5a14fafc9df9e70340edd59111e7cd13925"
+    },
+    {
+      "controller": "battery_only",
+      "index": 102,
+      "runtime_s": 2.351,
+      "sample": 25,
+      "scenario": "outage_6h_30kwh_busbar",
+      "seed": 2062173844,
+      "spec_sha256": "4a7b43bc36b2043ef5d44cdf1ff59b4e68a9e001a00f763df2136ba557c455dd"
+    },
+    {
+      "controller": "dt_guardian",
+      "index": 103,
+      "runtime_s": 80.054,
+      "sample": 25,
+      "scenario": "outage_6h_30kwh_busbar",
+      "seed": 2062173844,
+      "spec_sha256": "e70951e509f8708518042fd8e3955fc995a03b71e51e702fd597bc4b789420a6"
+    },
+    {
+      "controller": "no_control",
+      "index": 104,
+      "runtime_s": 2.07,
+      "sample": 26,
+      "scenario": "outage_6h_30kwh_busbar",
+      "seed": 236192996,
+      "spec_sha256": "7019196ff64b5e74af279412dce8b8131679fb5caeffb4e351ac258e330113f9"
+    },
+    {
+      "controller": "tariff_dr",
+      "index": 105,
+      "runtime_s": 2.502,
+      "sample": 26,
+      "scenario": "outage_6h_30kwh_busbar",
+      "seed": 236192996,
+      "spec_sha256": "bac742d939c9829fa7dbb2d6b898e1f747a6c7eae61810475da2e7f35d09b165"
+    },
+    {
+      "controller": "battery_only",
+      "index": 106,
+      "runtime_s": 2.284,
+      "sample": 26,
+      "scenario": "outage_6h_30kwh_busbar",
+      "seed": 236192996,
+      "spec_sha256": "18bcef8529f6a9eddc14fd0afc054c1a2834c25e628875458c72d97241367a8d"
+    },
+    {
+      "controller": "dt_guardian",
+      "index": 107,
+      "runtime_s": 77.017,
+      "sample": 26,
+      "scenario": "outage_6h_30kwh_busbar",
+      "seed": 236192996,
+      "spec_sha256": "2a553206cf8882cf8b846feff1e44dae16a96c49bedd3c5c4ea031b0f2d5a889"
+    },
+    {
+      "controller": "no_control",
+      "index": 108,
+      "runtime_s": 2.049,
+      "sample": 27,
+      "scenario": "outage_6h_30kwh_busbar",
+      "seed": 303294181,
+      "spec_sha256": "4eaeb05962c6b5fa21c429e22fe55286081bfaddb3735d85ed12716981bab5a2"
+    },
+    {
+      "controller": "tariff_dr",
+      "index": 109,
+      "runtime_s": 2.565,
+      "sample": 27,
+      "scenario": "outage_6h_30kwh_busbar",
+      "seed": 303294181,
+      "spec_sha256": "6637d1bc685e5cc8840ea6bea2682b2288e181cf44df68641b2877fa7b66d905"
+    },
+    {
+      "controller": "battery_only",
+      "index": 110,
+      "runtime_s": 2.289,
+      "sample": 27,
+      "scenario": "outage_6h_30kwh_busbar",
+      "seed": 303294181,
+      "spec_sha256": "eff5431d63fbc34f8e3a87e22d4c8f69cdc1924379b9229f3fe0ea3a5ca89255"
+    },
+    {
+      "controller": "dt_guardian",
+      "index": 111,
+      "runtime_s": 81.662,
+      "sample": 27,
+      "scenario": "outage_6h_30kwh_busbar",
+      "seed": 303294181,
+      "spec_sha256": "ce338166aab82a71c4da1218c6a9c6d1e9cbabd4f3ebd636016f7dce76c9c57e"
+    },
+    {
+      "controller": "no_control",
+      "index": 112,
+      "runtime_s": 2.055,
+      "sample": 28,
+      "scenario": "outage_6h_30kwh_busbar",
+      "seed": 1622689720,
+      "spec_sha256": "fa7446b08d580fa93a668e858e91cf5e452c135912749f889cd5f6caeb1ebea0"
+    },
+    {
+      "controller": "tariff_dr",
+      "index": 113,
+      "runtime_s": 2.736,
+      "sample": 28,
+      "scenario": "outage_6h_30kwh_busbar",
+      "seed": 1622689720,
+      "spec_sha256": "94f9ca270938f13c0f7eb548a5b56812acbfdb7e702da45e94b650090fd412e9"
+    },
+    {
+      "controller": "battery_only",
+      "index": 114,
+      "runtime_s": 2.348,
+      "sample": 28,
+      "scenario": "outage_6h_30kwh_busbar",
+      "seed": 1622689720,
+      "spec_sha256": "c1132f1d548f78622d1622e60aadc99dcf971e98d5a7276d98e31e0a7b18b15a"
+    },
+    {
+      "controller": "dt_guardian",
+      "index": 115,
+      "runtime_s": 78.32,
+      "sample": 28,
+      "scenario": "outage_6h_30kwh_busbar",
+      "seed": 1622689720,
+      "spec_sha256": "0dccef1f0ee91f977ad8c8d491a42e1a0ad8428cde0a4e3d6c7df829a137d4a5"
+    },
+    {
+      "controller": "no_control",
+      "index": 116,
+      "runtime_s": 2.086,
+      "sample": 29,
+      "scenario": "outage_6h_30kwh_busbar",
+      "seed": 764270018,
+      "spec_sha256": "bfacf2032c9d9a47fecc2643531a6dc4164257ac587b9f117ab3310b5182de8e"
+    },
+    {
+      "controller": "tariff_dr",
+      "index": 117,
+      "runtime_s": 2.742,
+      "sample": 29,
+      "scenario": "outage_6h_30kwh_busbar",
+      "seed": 764270018,
+      "spec_sha256": "d48e4fbf3fd865be357765e21364e8545cf779743e967a3fd292707fe03da3e1"
+    },
+    {
+      "controller": "battery_only",
+      "index": 118,
+      "runtime_s": 2.364,
+      "sample": 29,
+      "scenario": "outage_6h_30kwh_busbar",
+      "seed": 764270018,
+      "spec_sha256": "df54d185099e26a64532a057b76b27e65bb305a9f3b9dff9dda70e1298e2cb4f"
+    },
+    {
+      "controller": "dt_guardian",
+      "index": 119,
+      "runtime_s": 80.415,
+      "sample": 29,
+      "scenario": "outage_6h_30kwh_busbar",
+      "seed": 764270018,
+      "spec_sha256": "42886dcb059ecd7921c54e21cbf59bd1c2a6a63f9f0a78652a4cde2afe2fe295"
+    },
+    {
+      "controller": "no_control",
+      "index": 120,
+      "runtime_s": 2.053,
+      "sample": 30,
+      "scenario": "outage_6h_30kwh_busbar",
+      "seed": 592512335,
+      "spec_sha256": "ce9128bb07c60067a04c0df02f3e8f9dc052e24ae75be1bf63b337e9bf9a30d9"
+    },
+    {
+      "controller": "tariff_dr",
+      "index": 121,
+      "runtime_s": 2.677,
+      "sample": 30,
+      "scenario": "outage_6h_30kwh_busbar",
+      "seed": 592512335,
+      "spec_sha256": "ba79841800fef4313ff8222a904aaaa19a146b73dbe269619f2f0ed80177ebb5"
+    },
+    {
+      "controller": "battery_only",
+      "index": 122,
+      "runtime_s": 2.296,
+      "sample": 30,
+      "scenario": "outage_6h_30kwh_busbar",
+      "seed": 592512335,
+      "spec_sha256": "0449477f02f6f6149d9bb853542870ce5f7b9fddbfbb879d36eee1e93b3995ac"
+    },
+    {
+      "controller": "dt_guardian",
+      "index": 123,
+      "runtime_s": 78.641,
+      "sample": 30,
+      "scenario": "outage_6h_30kwh_busbar",
+      "seed": 592512335,
+      "spec_sha256": "51148058a5c370e900d67d00c08747d63e4c0e054c105d3e0ab514afd7355793"
+    },
+    {
+      "controller": "no_control",
+      "index": 124,
+      "runtime_s": 2.1,
+      "sample": 31,
+      "scenario": "outage_6h_30kwh_busbar",
+      "seed": 562480933,
+      "spec_sha256": "f3367e4bc93881a6b6ced87553e3c2e2102f5667279fec010bd427613c68fade"
+    },
+    {
+      "controller": "tariff_dr",
+      "index": 125,
+      "runtime_s": 2.649,
+      "sample": 31,
+      "scenario": "outage_6h_30kwh_busbar",
+      "seed": 562480933,
+      "spec_sha256": "f32cf9a5e3abe8f5a17f33196edb455528c20653918250f9942eacfbb80e4948"
+    },
+    {
+      "controller": "battery_only",
+      "index": 126,
+      "runtime_s": 2.312,
+      "sample": 31,
+      "scenario": "outage_6h_30kwh_busbar",
+      "seed": 562480933,
+      "spec_sha256": "8ba987a1de9f358388e6cc4fcfb846347ae76991299eafbd603dc5d191e60d5c"
+    },
+    {
+      "controller": "dt_guardian",
+      "index": 127,
+      "runtime_s": 112.032,
+      "sample": 31,
+      "scenario": "outage_6h_30kwh_busbar",
+      "seed": 562480933,
+      "spec_sha256": "7330d114d717e46aae51087a41530e804ccb0f4cdeedf5e4a81bc359d2764051"
+    },
+    {
+      "controller": "no_control",
+      "index": 128,
+      "runtime_s": 2.076,
+      "sample": 32,
+      "scenario": "outage_6h_30kwh_busbar",
+      "seed": 457604092,
+      "spec_sha256": "64507c2c088dd4106ae766f594508018a0dcf3a1b484636308c26bf04d691825"
+    },
+    {
+      "controller": "tariff_dr",
+      "index": 129,
+      "runtime_s": 1.986,
+      "sample": 32,
+      "scenario": "outage_6h_30kwh_busbar",
+      "seed": 457604092,
+      "spec_sha256": "a5613390c36009a87cd388643551da0c55babac4b227b8efca550c6fbd7b07c4"
+    },
+    {
+      "controller": "battery_only",
+      "index": 130,
+      "runtime_s": 2.294,
+      "sample": 32,
+      "scenario": "outage_6h_30kwh_busbar",
+      "seed": 457604092,
+      "spec_sha256": "a07e889f8b7609fc5dd4f392563332130bd3c5421c336d24ea35fd0763e95240"
+    },
+    {
+      "controller": "dt_guardian",
+      "index": 131,
+      "runtime_s": 77.254,
+      "sample": 32,
+      "scenario": "outage_6h_30kwh_busbar",
+      "seed": 457604092,
+      "spec_sha256": "2cd688dc359f5b08026f9ee4b845b493cb3c936152729ea3fa51eeef67ce4433"
+    },
+    {
+      "controller": "no_control",
+      "index": 132,
+      "runtime_s": 2.068,
+      "sample": 33,
+      "scenario": "outage_6h_30kwh_busbar",
+      "seed": 1200811039,
+      "spec_sha256": "4f7d6a5a16bf76dd487f02e748e133d69a559da7155d200ea28267e3a7c325af"
+    },
+    {
+      "controller": "tariff_dr",
+      "index": 133,
+      "runtime_s": 1.896,
+      "sample": 33,
+      "scenario": "outage_6h_30kwh_busbar",
+      "seed": 1200811039,
+      "spec_sha256": "74cd8be3be089aed51953559bf925ce6c1abbe93b7a442ba3a074c70922b961d"
+    },
+    {
+      "controller": "battery_only",
+      "index": 134,
+      "runtime_s": 2.285,
+      "sample": 33,
+      "scenario": "outage_6h_30kwh_busbar",
+      "seed": 1200811039,
+      "spec_sha256": "832a2492af115c6de4607fbf5f86da4edc530558be805bfbe9084ef2ae3c81d7"
+    },
+    {
+      "controller": "dt_guardian",
+      "index": 135,
+      "runtime_s": 78.49,
+      "sample": 33,
+      "scenario": "outage_6h_30kwh_busbar",
+      "seed": 1200811039,
+      "spec_sha256": "9d56b9cce2972fa8c04768b5bdad881d628506d78eabb406f09808db0b51aaa3"
+    },
+    {
+      "controller": "no_control",
+      "index": 136,
+      "runtime_s": 2.186,
+      "sample": 34,
+      "scenario": "outage_6h_30kwh_busbar",
+      "seed": 1235584303,
+      "spec_sha256": "65ae633bccec744b28f2c83bb01c44ecb1eb40399e98b2e341ebacf4fc45cd41"
+    },
+    {
+      "controller": "tariff_dr",
+      "index": 137,
+      "runtime_s": 1.858,
+      "sample": 34,
+      "scenario": "outage_6h_30kwh_busbar",
+      "seed": 1235584303,
+      "spec_sha256": "f263b5380cadf88638542dcec4c0b1528bc3d97924001d1bbc9dfb2b654d0fb0"
+    },
+    {
+      "controller": "battery_only",
+      "index": 138,
+      "runtime_s": 2.263,
+      "sample": 34,
+      "scenario": "outage_6h_30kwh_busbar",
+      "seed": 1235584303,
+      "spec_sha256": "7f2618fc164fee60d4579de0a412ce11ad1fb393a584ae4ac7d209dd5f4670f9"
+    },
+    {
+      "controller": "dt_guardian",
+      "index": 139,
+      "runtime_s": 78.338,
+      "sample": 34,
+      "scenario": "outage_6h_30kwh_busbar",
+      "seed": 1235584303,
+      "spec_sha256": "3e1d788a563b8ceac78fb0586f10294257e7a35c5a294e5e38450c7dd90d3576"
+    },
+    {
+      "controller": "no_control",
+      "index": 140,
+      "runtime_s": 2.231,
+      "sample": 35,
+      "scenario": "outage_6h_30kwh_busbar",
+      "seed": 365638915,
+      "spec_sha256": "6dba76d5681370271e2f29892c0f11234c3a93af1a729e091ef9781f8979fda9"
+    },
+    {
+      "controller": "tariff_dr",
+      "index": 141,
+      "runtime_s": 1.816,
+      "sample": 35,
+      "scenario": "outage_6h_30kwh_busbar",
+      "seed": 365638915,
+      "spec_sha256": "3bcdf14f0b474ef3b261aa3dacf543c3f916e41e259b11ffe6a1fbe7283e2b60"
+    },
+    {
+      "controller": "battery_only",
+      "index": 142,
+      "runtime_s": 2.28,
+      "sample": 35,
+      "scenario": "outage_6h_30kwh_busbar",
+      "seed": 365638915,
+      "spec_sha256": "4f6258a2093bba3e82c06908c6c84776a1f8c01ec954986d6b73579e933f46c0"
+    },
+    {
+      "controller": "dt_guardian",
+      "index": 143,
+      "runtime_s": 79.089,
+      "sample": 35,
+      "scenario": "outage_6h_30kwh_busbar",
+      "seed": 365638915,
+      "spec_sha256": "6cf3fed4370c09d353826e81ce15672c285494c06680dec67197645dcab32f12"
+    },
+    {
+      "controller": "no_control",
+      "index": 144,
+      "runtime_s": 2.155,
+      "sample": 36,
+      "scenario": "outage_6h_30kwh_busbar",
+      "seed": 2110600023,
+      "spec_sha256": "a36e5e1829fcea1a1a082429ff1809aec1a5051b17e3e46e302c216938286b0a"
+    },
+    {
+      "controller": "tariff_dr",
+      "index": 145,
+      "runtime_s": 1.801,
+      "sample": 36,
+      "scenario": "outage_6h_30kwh_busbar",
+      "seed": 2110600023,
+      "spec_sha256": "12b010ff9d555172a07b0ded4de626b3248314102de0de9704a3677d3b6c6617"
+    },
+    {
+      "controller": "battery_only",
+      "index": 146,
+      "runtime_s": 2.355,
+      "sample": 36,
+      "scenario": "outage_6h_30kwh_busbar",
+      "seed": 2110600023,
+      "spec_sha256": "1fb4b6ee80373fc60c711e72b837d7f8d4efc5de2fcb1eab773236efe15ba2da"
+    },
+    {
+      "controller": "dt_guardian",
+      "index": 147,
+      "runtime_s": 76.808,
+      "sample": 36,
+      "scenario": "outage_6h_30kwh_busbar",
+      "seed": 2110600023,
+      "spec_sha256": "3390ff65a9ede5dece993a41ffe5d85e76f872cb8b94f1514c1f71af55c5aca4"
+    },
+    {
+      "controller": "no_control",
+      "index": 148,
+      "runtime_s": 2.194,
+      "sample": 37,
+      "scenario": "outage_6h_30kwh_busbar",
+      "seed": 1202955648,
+      "spec_sha256": "ee3d934d88275de7db3456b35b4ee3cf337b339b7546638a311c474b9a96a5a9"
+    },
+    {
+      "controller": "tariff_dr",
+      "index": 149,
+      "runtime_s": 1.8,
+      "sample": 37,
+      "scenario": "outage_6h_30kwh_busbar",
+      "seed": 1202955648,
+      "spec_sha256": "c315ade26f58dd6eed2a1a668b5e81c88991d5047e274dc0171e3c20d804c3fd"
+    },
+    {
+      "controller": "battery_only",
+      "index": 150,
+      "runtime_s": 2.255,
+      "sample": 37,
+      "scenario": "outage_6h_30kwh_busbar",
+      "seed": 1202955648,
+      "spec_sha256": "c8fe1ab6556a60d59b3907addc84821050ed6a7f27b0a1b08fcb7cc03d93d4c1"
+    },
+    {
+      "controller": "dt_guardian",
+      "index": 151,
+      "runtime_s": 78.449,
+      "sample": 37,
+      "scenario": "outage_6h_30kwh_busbar",
+      "seed": 1202955648,
+      "spec_sha256": "a7d3e76f02d3e13f2401e3534cf482cff131a858cd83c72aec1cc637b9046c55"
+    },
+    {
+      "controller": "no_control",
+      "index": 152,
+      "runtime_s": 2.099,
+      "sample": 38,
+      "scenario": "outage_6h_30kwh_busbar",
+      "seed": 610496575,
+      "spec_sha256": "080663fc0148fc0defdd7d669f26f99df90b8611a536161c4c6f0ebd0a45deba"
+    },
+    {
+      "controller": "tariff_dr",
+      "index": 153,
+      "runtime_s": 1.839,
+      "sample": 38,
+      "scenario": "outage_6h_30kwh_busbar",
+      "seed": 610496575,
+      "spec_sha256": "dc4673768e32d796e919696298ce279a2d729a4cdb9b949cea4e03f8a18394da"
+    },
+    {
+      "controller": "battery_only",
+      "index": 154,
+      "runtime_s": 2.304,
+      "sample": 38,
+      "scenario": "outage_6h_30kwh_busbar",
+      "seed": 610496575,
+      "spec_sha256": "664d5c4216a78e8e00f4d52993def4572ff5a88e7adcf58fb205ac3309636c03"
+    },
+    {
+      "controller": "dt_guardian",
+      "index": 155,
+      "runtime_s": 78.753,
+      "sample": 38,
+      "scenario": "outage_6h_30kwh_busbar",
+      "seed": 610496575,
+      "spec_sha256": "59e18e91619f46520fc559ca7da6b4816cea84ad63d36cf0eac302f330ebf609"
+    },
+    {
+      "controller": "no_control",
+      "index": 156,
+      "runtime_s": 1.988,
+      "sample": 39,
+      "scenario": "outage_6h_30kwh_busbar",
+      "seed": 1128906812,
+      "spec_sha256": "e53e0eefd3525139ba4de65e6b3e215bfa03c26e8ffc3dcc4d5b222baedbf897"
+    },
+    {
+      "controller": "tariff_dr",
+      "index": 157,
+      "runtime_s": 1.832,
+      "sample": 39,
+      "scenario": "outage_6h_30kwh_busbar",
+      "seed": 1128906812,
+      "spec_sha256": "fb80a12893b7811474e9a12081f4dec84131ddaaad5b570ffe839dc2363a2cc2"
+    },
+    {
+      "controller": "battery_only",
+      "index": 158,
+      "runtime_s": 2.24,
+      "sample": 39,
+      "scenario": "outage_6h_30kwh_busbar",
+      "seed": 1128906812,
+      "spec_sha256": "a1345bb035815cfa9df248ff395eb4e92c49265619d0388951e4ffdd6250aeb0"
+    },
+    {
+      "controller": "dt_guardian",
+      "index": 159,
+      "runtime_s": 83.925,
+      "sample": 39,
+      "scenario": "outage_6h_30kwh_busbar",
+      "seed": 1128906812,
+      "spec_sha256": "e8542b9b4fa9d0f0b349cb6eff62474b9301bd1e308263b450af232a4567c100"
+    }
+  ],
+  "cpu_count": 10,
+  "dtg": "0.0.1",
+  "excluded": {
+    "bess.energy_kwh": "not in the declared uncertainty set (config/mc_uncertainty.yaml); held at its value",
+    "bess.eta_charge": "not in the declared uncertainty set (config/mc_uncertainty.yaml); held at its value",
+    "bess.eta_discharge": "not in the declared uncertainty set (config/mc_uncertainty.yaml); held at its value",
+    "bess.p_max_kw": "not in the declared uncertainty set (config/mc_uncertainty.yaml); held at its value",
+    "bess.soc_max": "not in the declared uncertainty set (config/mc_uncertainty.yaml); held at its value",
+    "bess.soc_min": "not in the declared uncertainty set (config/mc_uncertainty.yaml); held at its value",
+    "bess_secondlife.capacity_fade_pp_per_yr": "not in the declared uncertainty set (config/mc_uncertainty.yaml); held at its value",
+    "bess_secondlife.cycle_life_new": "not in the declared uncertainty set (config/mc_uncertainty.yaml); held at its value",
+    "bess_secondlife.cycles_per_day": "not in the declared uncertainty set (config/mc_uncertainty.yaml); held at its value",
+    "bess_secondlife.discount_rate": "not in the declared uncertainty set (config/mc_uncertainty.yaml); held at its value",
+    "bess_secondlife.eol_soh_secondlife": "not in the declared uncertainty set (config/mc_uncertainty.yaml); held at its value",
+    "bess_secondlife.new_pack_usd_kwh": "not in the declared uncertainty set (config/mc_uncertainty.yaml); held at its value",
+    "bess_secondlife.om_frac_per_yr": "not in the declared uncertainty set (config/mc_uncertainty.yaml); held at its value",
+    "bess_secondlife.repurposing_usd_kwh": "not in the declared uncertainty set (config/mc_uncertainty.yaml); held at its value",
+    "bess_secondlife.secondlife_life_cap_years": "not in the declared uncertainty set (config/mc_uncertainty.yaml); held at its value",
+    "bess_secondlife.secondlife_price_ratio": "not in the declared uncertainty set (config/mc_uncertainty.yaml); held at its value",
+    "bess_secondlife.soh_start": "not in the declared uncertainty set (config/mc_uncertainty.yaml); held at its value",
+    "critical.clinic_load_kw": "not in the declared uncertainty set (config/mc_uncertainty.yaml); held at its value",
+    "critical.clinic_noise_sd_kw": "not in the declared uncertainty set (config/mc_uncertainty.yaml); held at its value",
+    "critical.clinic_pf": "not in the declared uncertainty set (config/mc_uncertainty.yaml); held at its value",
+    "critical.telecom_load_kw": "not in the declared uncertainty set (config/mc_uncertainty.yaml); held at its value",
+    "critical.telecom_pf": "not in the declared uncertainty set (config/mc_uncertainty.yaml); held at its value",
+    "dispatch.ageing.dt_replacement_cost_inr": "not in the declared uncertainty set (config/mc_uncertainty.yaml); held at its value",
+    "dispatch.headroom_hold_steps": "not in the declared uncertainty set (config/mc_uncertainty.yaml); held at its value",
+    "dispatch.pf_default": "not in the declared uncertainty set (config/mc_uncertainty.yaml); held at its value",
+    "dispatch.replan_every_steps": "not in the declared uncertainty set (config/mc_uncertainty.yaml); held at its value",
+    "dispatch.reserve_base": "not in the declared uncertainty set (config/mc_uncertainty.yaml); held at its value",
+    "dispatch.reserve_risk_gain": "not in the declared uncertainty set (config/mc_uncertainty.yaml); held at its value",
+    "dispatch.reserve_width_gain": "not in the declared uncertainty set (config/mc_uncertainty.yaml); held at its value",
+    "dispatch.stochastic.recourse_steps": "not in the declared uncertainty set (config/mc_uncertainty.yaml); held at its value",
+    "dispatch.stochastic.scenarios": "not in the declared uncertainty set (config/mc_uncertainty.yaml); held at its value",
+    "dispatch.weights.discomfort": "not in the declared uncertainty set (config/mc_uncertainty.yaml); held at its value",
+    "economics.bess.energy_inr_kwh": "not in the declared uncertainty set (config/mc_uncertainty.yaml); held at its value",
+    "economics.bess.installation_frac": "not in the declared uncertainty set (config/mc_uncertainty.yaml); held at its value",
+    "economics.bess.pcs_inr_kw": "not in the declared uncertainty set (config/mc_uncertainty.yaml); held at its value",
+    "economics.capex.bess_isolation_inr": "not in the declared uncertainty set (config/mc_uncertainty.yaml); held at its value",
+    "economics.capex.comms_modem_inr": "not in the declared uncertainty set (config/mc_uncertainty.yaml); held at its value",
+    "economics.capex.edge_gateway_inr": "not in the declared uncertainty set (config/mc_uncertainty.yaml); held at its value",
+    "economics.capex.evse_controller_inr": "not in the declared uncertainty set (config/mc_uncertainty.yaml); held at its value",
+    "economics.capex.smart_relay_inr": "not in the declared uncertainty set (config/mc_uncertainty.yaml); held at its value",
+    "economics.opex.maintenance_inr_month_per_dt": "not in the declared uncertainty set (config/mc_uncertainty.yaml); held at its value",
+    "economics.opex.operator_fte_per_dt": "not in the declared uncertainty set (config/mc_uncertainty.yaml); held at its value",
+    "economics.opex.operator_inr_month": "not in the declared uncertainty set (config/mc_uncertainty.yaml); held at its value",
+    "economics.opex.sim_inr_month": "not in the declared uncertainty set (config/mc_uncertainty.yaml); held at its value",
+    "ev_yard.battery_usable_kwh": "not in the declared uncertainty set (config/mc_uncertainty.yaml); held at its value",
+    "ev_yard.charger_kw": "not in the declared uncertainty set (config/mc_uncertainty.yaml); held at its value",
+    "ev_yard.charger_kw_hi": "not in the declared uncertainty set (config/mc_uncertainty.yaml); held at its value",
+    "ev_yard.charger_kw_lo": "not in the declared uncertainty set (config/mc_uncertainty.yaml); held at its value",
+    "ev_yard.daily_need_kwh": "not in the declared uncertainty set (config/mc_uncertainty.yaml); held at its value",
+    "ev_yard.daily_need_kwh_hi": "not in the declared uncertainty set (config/mc_uncertainty.yaml); held at its value",
+    "ev_yard.daily_need_kwh_lo": "not in the declared uncertainty set (config/mc_uncertainty.yaml); held at its value",
+    "ev_yard.midday_dwell_share": "not in the declared uncertainty set (config/mc_uncertainty.yaml); held at its value",
+    "ev_yard.pf": "not in the declared uncertainty set (config/mc_uncertainty.yaml); held at its value",
+    "events.comms_endpoint_median_min": "not in the declared uncertainty set (config/mc_uncertainty.yaml); held at its value",
+    "events.comms_endpoint_rate_per_day": "not in the declared uncertainty set (config/mc_uncertainty.yaml); held at its value",
+    "events.comms_sigma": "not in the declared uncertainty set (config/mc_uncertainty.yaml); held at its value",
+    "events.comms_uplink_median_min": "not in the declared uncertainty set (config/mc_uncertainty.yaml); held at its value",
+    "events.comms_uplink_rate_per_day": "not in the declared uncertainty set (config/mc_uncertainty.yaml); held at its value",
+    "events.meter_burst_mean_steps": "not in the declared uncertainty set (config/mc_uncertainty.yaml); held at its value",
+    "events.meter_missing_prob": "not in the declared uncertainty set (config/mc_uncertainty.yaml); held at its value",
+    "events.meter_noise_sd_frac": "not in the declared uncertainty set (config/mc_uncertainty.yaml); held at its value",
+    "events.outage_municipal_median_min": "not in the declared uncertainty set (config/mc_uncertainty.yaml); held at its value",
+    "events.outage_municipal_rate_per_day": "not in the declared uncertainty set (config/mc_uncertainty.yaml); held at its value",
+    "events.outage_municipal_sigma": "not in the declared uncertainty set (config/mc_uncertainty.yaml); held at its value",
+    "events.outage_rural_median_min": "not in the declared uncertainty set (config/mc_uncertainty.yaml); held at its value",
+    "events.outage_rural_rate_per_day": "not in the declared uncertainty set (config/mc_uncertainty.yaml); held at its value",
+    "events.outage_rural_sigma": "not in the declared uncertainty set (config/mc_uncertainty.yaml); held at its value",
+    "events.roster_max_stretch_h": "not in the declared uncertainty set (config/mc_uncertainty.yaml); held at its value",
+    "forecasting.calibration_fraction": "not in the declared uncertainty set (config/mc_uncertainty.yaml); held at its value",
+    "forecasting.calibration_window_steps": "not in the declared uncertainty set (config/mc_uncertainty.yaml); held at its value",
+    "forecasting.heatwave_declaration_lag_days": "not in the declared uncertainty set (config/mc_uncertainty.yaml); held at its value",
+    "forecasting.learning_rate": "not in the declared uncertainty set (config/mc_uncertainty.yaml); held at its value",
+    "forecasting.num_boost_round": "not in the declared uncertainty set (config/mc_uncertainty.yaml); held at its value",
+    "forecasting.num_leaves": "not in the declared uncertainty set (config/mc_uncertainty.yaml); held at its value",
+    "forecasting.origin_stride": "not in the declared uncertainty set (config/mc_uncertainty.yaml); held at its value",
+    "forecasting.train_fraction": "not in the declared uncertainty set (config/mc_uncertainty.yaml); held at its value",
+    "heat_resilience.bess_reserve_extra": "not in the declared uncertainty set (config/mc_uncertainty.yaml); held at its value",
+    "heat_resilience.cooling_centre_kw": "not in the declared uncertainty set (config/mc_uncertainty.yaml); held at its value",
+    "heat_resilience.cooling_centre_pf": "not in the declared uncertainty set (config/mc_uncertainty.yaml); held at its value",
+    "heat_resilience.headroom_factor": "not in the declared uncertainty set (config/mc_uncertainty.yaml); held at its value",
+    "load_model.cooling_t_saturation_c": "not in the declared uncertainty set (config/mc_uncertainty.yaml); held at its value",
+    "load_model.cooling_t_threshold_c": "not in the declared uncertainty set (config/mc_uncertainty.yaml); held at its value",
+    "load_model.cooling_unit_on_probability": "not in the declared uncertainty set (config/mc_uncertainty.yaml); held at its value",
+    "load_model.cooling_usage_high": "not in the declared uncertainty set (config/mc_uncertainty.yaml); held at its value",
+    "load_model.cooling_usage_low": "not in the declared uncertainty set (config/mc_uncertainty.yaml); held at its value",
+    "load_model.cooling_usage_medium": "not in the declared uncertainty set (config/mc_uncertainty.yaml); held at its value",
+    "load_model.cooling_usage_smoothing_h": "not in the declared uncertainty set (config/mc_uncertainty.yaml); held at its value",
+    "load_model.diurnal_base": "not in the declared uncertainty set (config/mc_uncertainty.yaml); held at its value",
+    "load_model.diurnal_evening_amp": "not in the declared uncertainty set (config/mc_uncertainty.yaml); held at its value",
+    "load_model.diurnal_evening_centre_h": "not in the declared uncertainty set (config/mc_uncertainty.yaml); held at its value",
+    "load_model.diurnal_evening_sd_h": "not in the declared uncertainty set (config/mc_uncertainty.yaml); held at its value",
+    "load_model.diurnal_morning_amp": "not in the declared uncertainty set (config/mc_uncertainty.yaml); held at its value",
+    "load_model.diurnal_morning_centre_h": "not in the declared uncertainty set (config/mc_uncertainty.yaml); held at its value",
+    "load_model.diurnal_morning_sd_h": "not in the declared uncertainty set (config/mc_uncertainty.yaml); held at its value",
+    "load_model.household_summer_night_kw": "not in the declared uncertainty set (config/mc_uncertainty.yaml); held at its value",
+    "load_model.household_summer_winter_uplift": "not in the declared uncertainty set (config/mc_uncertainty.yaml); held at its value",
+    "neighbourhood.ac_ownership_pct": "not in the declared uncertainty set (config/mc_uncertainty.yaml); held at its value",
+    "neighbourhood.calib_peak_p50_kva": "not in the declared uncertainty set (config/mc_uncertainty.yaml); held at its value",
+    "neighbourhood.calib_peak_pu": "not in the declared uncertainty set (config/mc_uncertainty.yaml); held at its value",
+    "neighbourhood.cooler_ownership_pct": "not in the declared uncertainty set (config/mc_uncertainty.yaml); held at its value",
+    "neighbourhood.dt_light_uncontrolled_peak_pu": "not in the declared uncertainty set (config/mc_uncertainty.yaml); held at its value",
+    "neighbourhood.higher_use_ac_kw": "not in the declared uncertainty set (config/mc_uncertainty.yaml); held at its value",
+    "neighbourhood.higher_use_ac_pf": "not in the declared uncertainty set (config/mc_uncertainty.yaml); held at its value",
+    "neighbourhood.higher_use_base_kw": "not in the declared uncertainty set (config/mc_uncertainty.yaml); held at its value",
+    "neighbourhood.higher_use_opt_in_share_pct": "not in the declared uncertainty set (config/mc_uncertainty.yaml); held at its value",
+    "neighbourhood.higher_use_pf": "not in the declared uncertainty set (config/mc_uncertainty.yaml); held at its value",
+    "neighbourhood.lighting_load_kw": "not in the declared uncertainty set (config/mc_uncertainty.yaml); held at its value",
+    "neighbourhood.lighting_pf": "not in the declared uncertainty set (config/mc_uncertainty.yaml); held at its value",
+    "neighbourhood.low_income_cooling_kw": "not in the declared uncertainty set (config/mc_uncertainty.yaml); held at its value",
+    "neighbourhood.low_income_load_kw": "not in the declared uncertainty set (config/mc_uncertainty.yaml); held at its value",
+    "neighbourhood.low_income_opt_in_share_pct": "not in the declared uncertainty set (config/mc_uncertainty.yaml); held at its value",
+    "neighbourhood.low_income_pf": "not in the declared uncertainty set (config/mc_uncertainty.yaml); held at its value",
+    "neighbourhood.middle_income_ac_kw": "not in the declared uncertainty set (config/mc_uncertainty.yaml); held at its value",
+    "neighbourhood.middle_income_ac_pf": "not in the declared uncertainty set (config/mc_uncertainty.yaml); held at its value",
+    "neighbourhood.middle_income_base_kw": "not in the declared uncertainty set (config/mc_uncertainty.yaml); held at its value",
+    "neighbourhood.middle_income_opt_in_share_pct": "not in the declared uncertainty set (config/mc_uncertainty.yaml); held at its value",
+    "neighbourhood.middle_income_pf": "not in the declared uncertainty set (config/mc_uncertainty.yaml); held at its value",
+    "neighbourhood.per_customer_scale_sd": "not in the declared uncertainty set (config/mc_uncertainty.yaml); held at its value",
+    "neighbourhood.shops_load_kw": "not in the declared uncertainty set (config/mc_uncertainty.yaml); held at its value",
+    "neighbourhood.shops_pf": "not in the declared uncertainty set (config/mc_uncertainty.yaml); held at its value",
+    "neighbourhood.shops_refrigeration_kw": "not in the declared uncertainty set (config/mc_uncertainty.yaml); held at its value",
+    "neighbourhood.shops_refrigeration_share_pct": "not in the declared uncertainty set (config/mc_uncertainty.yaml); held at its value",
+    "network.voltage.feeder_length_km_f1": "not in the declared uncertainty set (config/mc_uncertainty.yaml); held at its value",
+    "network.voltage.feeder_length_km_f2": "not in the declared uncertainty set (config/mc_uncertainty.yaml); held at its value",
+    "network.voltage.feeder_length_km_f3": "not in the declared uncertainty set (config/mc_uncertainty.yaml); held at its value",
+    "network.voltage.r_ohm_per_km": "not in the declared uncertainty set (config/mc_uncertainty.yaml); held at its value",
+    "network.voltage.x_ohm_per_km": "not in the declared uncertainty set (config/mc_uncertainty.yaml); held at its value",
+    "pumps.daily_run_h": "not in the declared uncertainty set (config/mc_uncertainty.yaml); held at its value",
+    "pumps.pf": "not in the declared uncertainty set (config/mc_uncertainty.yaml); held at its value",
+    "pumps.rating_kw": "not in the declared uncertainty set (config/mc_uncertainty.yaml); held at its value",
+    "pv.cell_temp_coeff": "not in the declared uncertainty set (config/mc_uncertainty.yaml); held at its value",
+    "pv.derate": "not in the declared uncertainty set (config/mc_uncertainty.yaml); held at its value",
+    "pv.temp_coeff_per_c": "not in the declared uncertainty set (config/mc_uncertainty.yaml); held at its value",
+    "weather.ar1_phi": "not in the declared uncertainty set (config/mc_uncertainty.yaml); held at its value",
+    "weather.synth_noise_sd_c": "not in the declared uncertainty set (config/mc_uncertainty.yaml); held at its value"
+  },
+  "generator": "dtg.experiments.montecarlo",
+  "git_dirty": false,
+  "git_dirty_allowed": false,
+  "git_sha": "d7223d484c537f44ff9b2c152b121397cf081e0b",
+  "grid": {
+    "controllers": [
+      "no_control",
+      "tariff_dr",
+      "battery_only",
+      "dt_guardian"
+    ],
+    "families": [
+      "outage_6h_30kwh_busbar"
+    ],
+    "fast": false,
+    "master_seed": 20261207,
+    "samples": 40,
+    "sampling": "uniform-v1"
+  },
+  "merged_from": [
+    {
+      "cpu_count": 10,
+      "dir": "outage_6h_30kwh_busbar_shard_0",
+      "shard": {
+        "count": 4,
+        "index": 0
+      },
+      "total_runtime_s": 43.439,
+      "workers": 2
+    },
+    {
+      "cpu_count": 10,
+      "dir": "outage_6h_30kwh_busbar_shard_1",
+      "shard": {
+        "count": 4,
+        "index": 1
+      },
+      "total_runtime_s": 50.42,
+      "workers": 2
+    },
+    {
+      "cpu_count": 10,
+      "dir": "outage_6h_30kwh_busbar_shard_2",
+      "shard": {
+        "count": 4,
+        "index": 2
+      },
+      "total_runtime_s": 47.376,
+      "workers": 2
+    },
+    {
+      "cpu_count": 10,
+      "dir": "outage_6h_30kwh_busbar_shard_3",
+      "shard": {
+        "count": 4,
+        "index": 3
+      },
+      "total_runtime_s": 1680.226,
+      "workers": 2
+    }
+  ],
+  "mode": "full",
+  "outputs": {
+    "draws.csv": "c7d4f6bc5b8680af40e2e051b963c5b7e212c4a881efea652e4f8be9e3a394dd",
+    "samples.csv": "a3e9d1a3c2b1885ef3a63df34ab7f3b8bb6b7140c14f46d3559abc27be7c6636",
+    "summary.md": "15431fa30fd49cc22a7ae328eec618ed8ec62999cdf6615bba9e93d80089a0f3"
+  },
+  "packages": {
+    "PuLP": "4.1.0",
+    "PyYAML": "6.0.3",
+    "highspy": "1.15.1",
+    "numpy": "2.5.4",
+    "pandas": "3.0.6"
+  },
+  "parameters": [
+    "loads.mc_load_multiplier",
+    "events.outage_rate_per_day",
+    "events.outage_median_min",
+    "events.outage_sigma",
+    "bess.soc_init",
+    "thermal_profiles.is1180_eel2_200kva.r_loss_ratio",
+    "dispatch.weights.unmet",
+    "weather.forecast_error_sd_c"
+  ],
+  "pip_freeze": [
+    "annotated-types==0.8.0",
+    "cfgv==3.5.0",
+    "contourpy==1.4.0",
+    "cpsat-logutils==1.0.0",
+    "cycler==0.12.1",
+    "distlib==0.4.4",
+    "dtg==0.0.1",
+    "filelock==4.2.4",
+    "fonttools==4.67.0",
+    "highspy==1.15.1",
+    "identify==2.6.20",
+    "iniconfig==2.3.1",
+    "kiwisolver==1.5.1",
+    "lightgbm==4.7.0",
+    "matplotlib==3.11.2",
+    "narwhals==2.27.1",
+    "nodeenv==1.11.0",
+    "numpy==2.5.4",
+    "orloge==1.0.0",
+    "packaging==26.3",
+    "pandas==3.0.6",
+    "pillow==13.0.0",
+    "pip==26.2.2",
+    "platformdirs==4.13.5",
+    "pluggy==1.7.0",
+    "pre_commit==4.7.0",
+    "PuLP==4.1.0",
+    "pydantic==2.14.1",
+    "pydantic_core==2.50.1",
+    "Pygments==2.21.0",
+    "pyparsing==3.3.3",
+    "pytest==9.1.1",
+    "python-dateutil==2.9.0.post0",
+    "python-discovery==1.6.4",
+    "PyYAML==6.0.3",
+    "ruff==0.17.1",
+    "scipy==1.18.1",
+    "six==1.17.0",
+    "typing-inspection==0.4.4",
+    "typing_extensions==4.16.0",
+    "virtualenv==21.14.12"
+  ],
+  "python": "3.12.12",
+  "results_version": "results-v2",
+  "total_runtime_s": 1821.461,
+  "workers": 2
+}

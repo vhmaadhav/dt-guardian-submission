@@ -1,0 +1,77 @@
+{
+  "git_sha": "83d8c3030ce434f7bb5900e39869c5aa620ecc65",
+  "git_dirty": false,
+  "generator": "dtg.experiments.reserve_replay",
+  "historical_git_sha": "d7223d484c537f44ff9b2c152b121397cf081e0b",
+  "historical_files_sha256": {
+    "manifest.json": "7b7fbd102bc7d4691c2b58650ed7cdc865abdeff45ba29f3a30587cf70b39741",
+    "draws.csv": "c7d4f6bc5b8680af40e2e051b963c5b7e212c4a881efea652e4f8be9e3a394dd",
+    "samples.csv": "a3e9d1a3c2b1885ef3a63df34ab7f3b8bb6b7140c14f46d3559abc27be7c6636"
+  },
+  "historical_policies": [
+    "dt_guardian",
+    "battery_only"
+  ],
+  "replayed_policy": "reserve_only",
+  "synthetic": true,
+  "scenario": "outage_6h_30kwh_busbar",
+  "worlds": 40,
+  "workers": 1,
+  "python": "3.12.15",
+  "packages": {
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "pyyaml": "6.0.5"
+  },
+  "replay_inputs_sha256_by_sample": {
+    "0": "5c3c7f938059da7062e69b2742e5603f8cb8b95c49e66d19e015ce633036acde",
+    "1": "d03a7293a4868678fe679ec8714e198ff48cc34b1d0393c055445ccdf182723c",
+    "2": "78d16d5c4baaa6271d524e769132588c2213f436a70e99824977a8054bbc8f7a",
+    "3": "d3637b4ba22ae83f6cce92212ed52e81e568888e31e14e80445c33ce8701a391",
+    "4": "b5f65cc968f1a18332f3b65ac5b581d6c6860b5aaffd31ed99d259fb12783fbc",
+    "5": "35691581d37706aed88c0e7cc57b6f93aa614e22087895840a865608357e22bf",
+    "6": "323b4fab721b660520c0bef61f8c3e44be639e47378185b33e7ca38a181a764f",
+    "7": "23354c33c12c16afd639b471f747784d7b6396c7b29171893afdb26de55994c2",
+    "8": "4adbdc35290efcf67d7d9166a08c90dacde07c71b2140c0a4b6b1b3739fdb86e",
+    "9": "4ab2d2e4f7bfaf553b5376f40c8042b5332cc8a86205cd57260781fc938e9556",
+    "10": "701a5a353bdd59619e03c1d3376f61b09cb4841c3762ab76e3a6d18ad337e6f2",
+    "11": "850b0fa09abaf62174708cdb15ec55d03841c9d0e42804e92cb484152b2e7423",
+    "12": "cd743d09a3e58b30828381775dc0d80f3398a5d1b15ffd98ce3e4c7334682b0b",
+    "13": "05ecb8f82b5e95d0c142cbe4939b7a0b6e9a77fef80554608d3a9564f4516280",
+    "14": "690b8c1806c003af65a2740b07663f5cee5ffeb6714a17bd38be4e5ffc39fd2a",
+    "15": "bbb5c271c7cb817ac3a4c075c0736acb0d1448f36e680f3634a45dc0e28c631e",
+    "16": "a9e58f79b9d3e03056f8e6a131f89f173f88533cec0c42c0b7fe02314ee59533",
+    "17": "3486f5ec852e3f8352c5f0a1e9497b698315d024d4245ea7a4b5c08e2aa6d309",
+    "18": "df60fdedf5780b02402e0651abdafbf4651790a3f44b09f4eb0569a0f64e2ffc",
+    "19": "69763e31aa48132b3a37fa3a592035af0a26b2ce61bec479b86b274be4aeb76a",
+    "20": "02941d57be6e01bf06a878ac3db0bc07f19c19d62c5e0f1a1e7aa0ade3947282",
+    "21": "72717762fb91f5a36e77c0ff880bc8b3c311a1005568c57cb7dc9e97a5fc6831",
+    "22": "a9c2b824b2f1e25a61ac19e60526724d72eae3ad89699a847b0c0c200852dfbd",
+    "23": "7e77115473b45edf7130f145b50d1c5fb7193b5bf4576f392fc5db44a0eba97b",
+    "24": "bd5a5a472fed063fe4b310905659617a0616741e98f935ef3e4aaaf0686a3aef",
+    "25": "5fab2393fe36f6b7afd2f3e1b12f0406ffe49593cef88cbb757c1d9b15325f7e",
+    "26": "69e6043351208d3670628cf9d8ad17dbfc4bf05777280c4c87a10c28a3eb6ac9",
+    "27": "b63f4eed03c2630349a54ad3bf5ec632cd0372b765e5d518ac445dd27722f698",
+    "28": "ae599399ecd1b064196b9bb02c3b76b5668eabcb2bd37f8d0293fbe551b41415",
+    "29": "7e35bfb8c74f3fbcc69e822550c4e7c815f881e36182720af2c06db30fe2ba0b",
+    "30": "5a0518ab20de545f6963de5c5ee69ce80ed6b708fe1c6a1db348c41a29b0fcae",
+    "31": "801a348c2290afed5b7a63894668c19ce3217ba9eab6f4857018fcbb4615c4e3",
+    "32": "4481b1631b215beb2b0cadb840900b6bfea5f8882fe022370fd1d93aaa84b562",
+    "33": "6ae53c37d91fc686db1fd9f920fba394cb9443fa05b88745cc7343b085c4d4fc",
+    "34": "4c85c73ec1d875dde91da1c76554bb04df512e7d1e3b41f4840dd40ded91370c",
+    "35": "ea46f0b9746adfd4ea2fcc0594e2f4fb29e76f262bf156b3502ec05f7830ac38",
+    "36": "60455f0e37c76de14bf3d78313922dadeb3423f120995bdbd2fb8e14869754f2",
+    "37": "6d699413707947afd9618a21dcbea37d79719fe4367e93d28cc39bac8e8127c6",
+    "38": "469252a781dff3a1cbd38467536a64bbffae6541a7da13ecb8309c9e5a5212f1",
+    "39": "14ec5ed247f964ff8c32de099cf17eff43150f8dc2d87db41a2dc1372fa8174e"
+  },
+  "gap_tolerance_kwh": 1e-07,
+  "at_minimum": {
+    "dt_guardian": 40,
+    "battery_only": 0,
+    "reserve_only": 40
+  },
+  "sha256": {
+    "replay.csv": "ff94a232994aca5a134792903d2d00ab7e96f2eeae8a945d674c7b3ed3079bbe"
+  }
+}

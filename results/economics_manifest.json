@@ -1,0 +1,681 @@
+{
+  "annualisation": {
+    "caveat": "the committed run is 3 days, not an annual measurement",
+    "days_per_year": 365.0,
+    "method": "scale the committed run to 365 days; stress-case for EENS",
+    "step_hours": 0.25
+  },
+  "assumptions": {
+    "dispatch.weights.discomfort": {
+      "range": [
+        10.0,
+        20.0
+      ],
+      "source": "UPERC (Standards of Performance) Regulations 2019, Schedule-III, printed p.26 of 37: 'If Consumer gets lesser supply than scheduled supply on monthly basis ... Urban: Rs. 20/kW/hr; Rural: Rs. 10/kW/hr' (Rs/kW/hr = Rs/kWh); https://cer.iitk.ac.in/cer_docs_uploaded/UP_OTH_REG_GZT-FIN_2019-12-16_Original_3006.pdf accessed 2026-10-22",
+      "tier": "A",
+      "unit": "INR-equivalent per curtailed kWh",
+      "value": 20.0
+    },
+    "dispatch.weights.unmet": {
+      "range": [
+        20.0,
+        280.0
+      ],
+      "source": "Ministry of Power, Guidelines for Resource Adequacy Planning Framework for India, 28 June 2023, Annexure D, printed p.18 of 23 (PDF p.22): 'Assuming a Value of Lost Load (VoLL) of INR 140/kWh, the optimal PRM would be around 8%'; https://static.pib.gov.in/WriteReadData/specificdocs/documents/2023/jun/doc2023628218801.pdf accessed 2026-10-22",
+      "tier": "A",
+      "unit": "INR-equivalent per missing kWh",
+      "value": 140.0
+    },
+    "economics.bess.energy_inr_kwh": {
+      "range": [
+        6200.0,
+        19000.0
+      ],
+      "source": "derived from CLN Energy 2026 turnkey bands and component shares: industrial 64-480 kWh \u20b910,000-20,000/kWh, commercial 20-60 kWh \u20b913,000-26,000/kWh; DC-side share (battery+BMS 50-55 %, thermal 7-10 %, fire 5-8 %) = 62-73 % https://storage.clnenergy.in/how-much-does-a-bess-cost-in-india/ accessed 2026-10-21; cross-checks: CTUIL benchmark \u20b90.80 crore/MWh https://www.ctuil.in/uploads/assets/178843860888Advisory%20related%20to%20Benchmark%20Project%20Cost%20and%20Land%20Requirement%20for%20RE%20Projects.pdf and NTPC Solapur EPC \u20b911,904/kWh https://www.business-standard.com/markets/capital-market-news/solarworld-energy-solutions-bags-rs-314-cr-bess-epc-order-from-ntpc-126033000359_1.html",
+      "tier": "B",
+      "unit": "INR per kWh of storage energy, DC block installed",
+      "value": 13000.0
+    },
+    "economics.bess.installation_frac": {
+      "range": [
+        0.1,
+        0.15
+      ],
+      "source": "civil foundations, interconnection and commissioning are 10-15 % of turnkey BESS capex (CLN Energy 2026 component shares) https://storage.clnenergy.in/how-much-does-a-bess-cost-in-india/ accessed 2026-10-21",
+      "tier": "B",
+      "unit": "fraction of (energy + PCS) hardware",
+      "value": 0.125
+    },
+    "economics.bess.pcs_inr_kw": {
+      "range": [
+        3600.0,
+        11440.0
+      ],
+      "source": "derived: PCS is 18-22 % of turnkey BESS capex (CLN Energy 2026 component shares) and a 2-hour system costs 2 h x \u20b910,000-26,000/kWh https://storage.clnenergy.in/how-much-does-a-bess-cost-in-india/ accessed 2026-10-21; the 2018 LBNL/Prayas India bottom-up put the inverter at $70/kW https://energy.prayaspune.org/images/pdf/lbnl-2001314.pdf",
+      "tier": "B",
+      "unit": "INR per kW of PCS",
+      "value": 7800.0
+    },
+    "economics.capex.bess_isolation_inr": {
+      "range": [
+        4180.0,
+        15500.0
+      ],
+      "source": "marketplace list prices, greenfield: 63 A three-phase automatic changeover \u20b94,180 https://www.indiamart.com/proddetail/63-amp-3-phase-automatic-changeover-20566594012.html and 63 A three-phase ATS panel \u20b915,500 https://www.indiamart.com/proddetail/63-amp-ats-panel-2859247105891.html accessed 2026-10-21",
+      "tier": "C",
+      "unit": "INR per BESS, installed",
+      "value": 10000.0
+    },
+    "economics.capex.comms_modem_inr": {
+      "range": [
+        7850.0,
+        21000.0
+      ],
+      "source": "marketplace list prices: 4G LTE IIoT gateway with dual-SIM cellular modem \u20b97,850 (Technode) to an industrial cellular router \u20b921,000 (Smanex SR402) https://www.indiamart.com/proddetail/iot-data-logger-2853160837112.html https://www.indiamart.com/proddetail/smanex-sr402-industrial-4g-lte-router-2858972783788.html accessed 2026-10-21",
+      "tier": "C",
+      "unit": "INR per DT, installed",
+      "value": 10000.0
+    },
+    "economics.capex.edge_gateway_inr": {
+      "range": [
+        8000.0,
+        30000.0
+      ],
+      "source": "marketplace list prices, greenfield: headless 4G LTE IIoT gateway \u20b97,850 (Technode, IndiaMART) with enclosure, PSU, antenna and commissioning added; upper envelope an industrial dual-SIM cellular router \u20b921,000 (Smanex SR402) https://www.indiamart.com/proddetail/iot-data-logger-2853160837112.html https://www.indiamart.com/proddetail/smanex-sr402-industrial-4g-lte-router-2858972783788.html accessed 2026-10-21",
+      "tier": "C",
+      "unit": "INR per DT, installed",
+      "value": 16000.0
+    },
+    "economics.capex.evse_controller_inr": {
+      "range": [
+        16100.0,
+        28000.0
+      ],
+      "source": "manufacturer list price: OCPP 1.6J/2.0.1 AC charge controller OEM board \u20b916,100 single-phase and \u20b923,000 three-phase, + GST, MOQ 50 https://www.techovn.com/ev-charger-manufacturer-india/ev-charger-controller-oem accessed 2026-10-21",
+      "tier": "B",
+      "unit": "INR per charger, installed",
+      "value": 19000.0
+    },
+    "economics.capex.smart_relay_inr": {
+      "range": [
+        3150.0,
+        7560.0
+      ],
+      "source": "marketplace list prices, retrofit: Schneider Zelio SR3 programmable relay \u20b92,550 https://www.indiamart.com/proddetail/schneider-zelio-logic-sr3-compact-smart-relay-programmable-controller-2856513802962.html and 63 A three-pole contactor \u20b9600 https://www.indiamart.com/proddetail/schneider-triple-pole-contactor-23910899291.html; high anchor a complete 5-7.5 HP GSM DOL pump starter panel \u20b97,560 https://www.indiamart.com/proddetail/dol-starter-control-panel-5hp-7-5hp-20666371755.html accessed 2026-10-21",
+      "tier": "C",
+      "unit": "INR per controllable circuit, installed",
+      "value": 6000.0
+    },
+    "economics.opex.maintenance_inr_month_per_dt": {
+      "range": [
+        300.0,
+        3000.0
+      ],
+      "source": "assumption - labour-time proxy from the UP skilled wage \u20b9522.30/day https://www.sgcms.com/regulatory-updates/minimum-rate-of-wages-uttar-pradesh-october-2025/ at 0.5-2 person-days per DT per month plus consumables; no public AMC rate for DT-level controllers was found, see docs/economics-inputs.md",
+      "tier": "none",
+      "unit": "INR per month per DT",
+      "value": 1000.0
+    },
+    "economics.opex.operator_fte_per_dt": {
+      "range": [
+        0.025,
+        0.1
+      ],
+      "source": "assumption - no public source; one field operator for about 20 DTs (range 40 to 10 DTs per operator). Staffing ratio for field O&M is a project decision, see docs/economics-inputs.md",
+      "tier": "none",
+      "unit": "operator FTE per DT",
+      "value": 0.05
+    },
+    "economics.opex.operator_inr_month": {
+      "range": [
+        13580.0,
+        17780.0
+      ],
+      "source": "statutory floor: Uttar Pradesh skilled minimum wage \u20b913,580/month, notification dated 26.09.2025, w.e.f. 01.10.2025 https://www.sgcms.com/regulatory-updates/minimum-rate-of-wages-uttar-pradesh-october-2025/; market check: Indeed India electrician average \u20b917,780/month https://in.indeed.com/career/electrician/salaries accessed 2026-10-21",
+      "tier": "B",
+      "unit": "INR per month per operator FTE",
+      "value": 15000.0
+    },
+    "economics.opex.sim_inr_month": {
+      "range": [
+        29.0,
+        199.0
+      ],
+      "source": "reseller round-up of Indian M2M/IoT data plans: Airtel from \u20b929/month, plan bands \u20b915-199/month by operator https://zbotic.in/gsm-sim-card-for-iot-projects-best-operators-plans-india-2025/ accessed 2026-10-21",
+      "tier": "C",
+      "unit": "INR per month per SIM",
+      "value": 99.0
+    },
+    "tariff.grid_base_inr_kwh": {
+      "range": null,
+      "source": "UPERC FY2025-26 order, 22 Nov 2025, p.501 (LMV-1 urban, metered, energy above 300 kWh/month)",
+      "tier": "A",
+      "unit": "INR/kWh",
+      "value": 6.5
+    }
+  },
+  "banner": "SYNTHETIC \u2014 simulated benefit/cost model. The loads, outages and forecast errors are scenario inputs, not field measurements. No payback, IRR, market-size or observed-reliability claim is made.",
+  "command": "make economics",
+  "counts": {
+    "approaching": {
+      "include_modem": false,
+      "n_evse": 20,
+      "n_opt_in_relays": 54,
+      "n_pump_starters": 4
+    },
+    "below_watchlist": {
+      "include_modem": false,
+      "n_evse": 0,
+      "n_opt_in_relays": 27,
+      "n_pump_starters": 2
+    },
+    "bridge": {
+      "include_modem": false,
+      "n_evse": 20,
+      "n_opt_in_relays": 54,
+      "n_pump_starters": 4
+    },
+    "post_reinforcement": {
+      "include_modem": false,
+      "n_evse": 20,
+      "n_opt_in_relays": 54,
+      "n_pump_starters": 4
+    }
+  },
+  "exclusions": [
+    "Software/SaaS licence, DISCOM/HES integration, cyber approval and project management: no leaf.",
+    "BESS O&M, fire-safety inspection, insurance and replacement reserve: no leaf; not zero.",
+    "Critical-bus wiring and the approved electrical design: no leaf; not zero.",
+    "Technical-loss reduction: the committed results carry no loss measurement; returned as NaN.",
+    "Avoided failure/maintenance: no sourced avoided-failure rate; only a user-supplied tier-none scenario parameter, with no default claim.",
+    "Deferral below the augmentation threshold: no validated 200 kVA installed cost and no deferral horizon; only a user-supplied tier-none parameter.",
+    "GST, customs duty, financing, insurance, training and the transformer itself: outside the leaves.",
+    "Resident compensation or bill credit: not modelled and not agreed."
+  ],
+  "finance": [
+    {
+      "item": "Core asset life",
+      "source": "scenario parameter; no finance leaf in config/assumptions.yaml",
+      "value": "10 years"
+    },
+    {
+      "item": "BESS asset life",
+      "source": "scenario parameter; no finance leaf in config/assumptions.yaml",
+      "value": "10 years"
+    },
+    {
+      "item": "Annualisation method",
+      "source": "scenario convention, not a sourced cost",
+      "value": "straight-line, no discount rate"
+    },
+    {
+      "item": "Committed BESS size",
+      "source": "scenarios/outage_6h_30kwh_busbar.yaml: bess_kwh and overrides.bess.p_max_kw",
+      "value": "30 kWh / 15 kW"
+    },
+    {
+      "item": "Core endpoints (below watchlist / DT-REF)",
+      "source": "sweep loading rows for opt-in circuits; neighbourhood.dt_light_pumps_count, pumps.count and ev_yard.vehicles for the endpoint counts",
+      "value": "27 opt-in + 2 pump starters + 0 EVSE / 54 opt-in + 4 pump starters + 20 EVSE"
+    },
+    {
+      "item": "Verified-flex valuation",
+      "source": "largest positive band in tariff.grid_tod_summer_bands; energy-only memo, not additive with the ToD delta",
+      "value": "15% of the grid base price"
+    },
+    {
+      "item": "Essential / non-essential VoLL",
+      "source": "dispatch.weights.unmet (CEA illustrative VoLL) and dispatch.weights.discomfort (UPERC SoP shortfall compensation); the two-tier reading is a team decision",
+      "value": "INR 140 / INR 20 per kWh"
+    },
+    {
+      "item": "Failure value",
+      "source": "user-supplied only; tier none; no default claim",
+      "value": "not supplied (n/a)"
+    },
+    {
+      "item": "Deferral value",
+      "source": "user-supplied only below 0.90 pu; tier none; no default claim",
+      "value": "0 above the augmentation threshold; below it: not supplied (n/a)"
+    }
+  ],
+  "formulas": {
+    "break_even_flex": "(core_annual - other known core benefits) / verified_flex_kwh_year; the verified-flex price that would close the Core gap",
+    "break_even_outage_days": "resilience_annual / (resilience_value_per_run / run_days); the number of committed 6-hour outage days per year at which the floor pays back",
+    "core_annual": "core_capex / core_life_years + 12 * (sim_inr_month + maintenance_inr_month_per_dt + operator_inr_month * operator_fte_per_dt)",
+    "core_capex": "edge_gateway + (n_opt_in_relays + n_pump_starters) * smart_relay + n_evse * evse_controller + (comms_modem if include_modem else 0)",
+    "core_net": "known core benefits - core_annual; excluded lines stay NaN",
+    "deferral": "user-supplied INR/year below the augmentation threshold; exactly 0 above it",
+    "failure_value": "user-supplied INR/year (tier none); NaN when not supplied",
+    "loss_reduction": "(loss_kwh_no_control - loss_kwh_run) * (365 / run_days) * grid_base_inr_kwh; NaN when the committed results carry no loss column",
+    "resilience_annual": "resilience_capex / bess_life_years + bess_om_inr_year (NaN when no OM leaf); the reported annual figure is a floor",
+    "resilience_capex": "bess_kwh * energy_inr_kwh + pcs_kw * pcs_inr_kw + bess_isolation_inr + installation_frac * (energy + pcs)",
+    "resilience_net": "resilience_value - resilience_annual (a cost floor: BESS OM excluded)",
+    "resilience_value": "(essential_EENS_avoided * weights.unmet + nonessential_EENS_avoided * weights.discomfort) * (365 / run_days)",
+    "tod_saving": "(tod_energy_cost_inr_no_control - tod_energy_cost_inr_run) * (365 / run_days); positive is a saving",
+    "total_net": "core_net + resilience_net",
+    "verified_flex": "(verified_flex_kwh_run - verified_flex_kwh_no_control) * (365 / run_days) * grid_base_inr_kwh * positive_ToD_band_fraction"
+  },
+  "generated_at": "2026-11-26T16:06:05Z",
+  "generator": "dtg.experiments.economics",
+  "git_dirty": false,
+  "git_sha": "afa9e2d9201ca4061ab4f6696bd219478bc0a40c",
+  "issue": 68,
+  "not_a_quote": "Costs are public list/tender prices and project assumptions from config/assumptions.yaml (#67), not quotations for this project.",
+  "outputs": {
+    "economics.csv": "b45e44de16eac8978cd878ccb24af9d9a1f3160ec5bbc76b965128ea6cdee60e",
+    "economics.md": "3c4501c170283f546ecbab8fb05f4b353045e79fcb214502fd26a56216790c2b"
+  },
+  "packages": {
+    "PyYAML": "6.0.4",
+    "dtg": "0.0.1",
+    "numpy": "2.5.5",
+    "pandas": "3.1.1"
+  },
+  "premium": {
+    "fraction": 0.15,
+    "leaf": "tariff.grid_tod_summer_bands",
+    "source": "UPERC FY2025-26 order, 22 Nov 2025, p.513 (LMV-6 ToD, summer)",
+    "tier": "A",
+    "value": [
+      [
+        "05:00",
+        "10:00",
+        -15
+      ],
+      [
+        "19:00",
+        "03:00",
+        15
+      ]
+    ]
+  },
+  "python": "3.12.16",
+  "questions": [
+    "Is any of these value streams actually purchasable? There is no tariff, market or settlement rule for distribution-level flexibility in the committed evidence.",
+    "What is the settlement-grade baseline? `verified_flex_kwh` is a BAU-minus-actual research proxy, not a settlement metric.",
+    "What is the annual outage frequency? The committed outage pair is a 6-hour daily stress case; the report annualises it as a stress bound and gives a break-even outage frequency instead.",
+    "What are BESS O&M, insurance and replacement costs? No public rate was found; the Resilience cost is a floor.",
+    "What is the loss reduction and the avoided-failure rate? Neither is measured or sourced.",
+    "What is the willingness to pay, the resident bill impact, or the cost of the software and DISCOM integration? None is in the register.",
+    "What is the payback, IRR or benefit-cost ratio? Not computed: no discount rate, no benefit certainty, and the lifetime is a scenario parameter.",
+    "What is the market size? The model is per DT; it makes no market-size or scale claim."
+  ],
+  "results_version": "results-v2",
+  "rows": [
+    {
+      "anchor_peak_pu": 0.6784685305205549,
+      "anchor_scenario": "lightly_loaded",
+      "break_even_flex_inr_kwh": 16.710588670862652,
+      "break_even_flex_reason": "verified-flex price that closes the Core gap",
+      "break_even_outage_days_per_year": 18.59856175020057,
+      "break_even_outage_days_reason": "six-hour outage days per year needed to cover the Resilience floor",
+      "core_anchor_reason": "results/participation_sweep.csv: lightly_loaded",
+      "core_annual_inr_high": 84648.0,
+      "core_annual_inr_low": 17957.0,
+      "core_annual_inr_point": 41188.0,
+      "core_capex_annual_inr": 19000.0,
+      "core_capex_inr": 190000.0,
+      "core_cost_excludes": "software/SaaS licence and DISCOM/HES integration (no leaf); insurance, financing, training and project management (no leaf)",
+      "core_include_modem": false,
+      "core_life_years": 10.0,
+      "core_net_inr_year_high": -8739.837500000034,
+      "core_net_inr_year_low": -75430.83750000004,
+      "core_net_inr_year_point": -31970.837500000034,
+      "core_opex_annual_inr": 22188.0,
+      "deferral_inr_year": null,
+      "deferral_reason": "n/a \u2014 no validated augmentation cost or deferral horizon (dispatch.ageing.dt_replacement_cost_inr is tier none)",
+      "essential_eens_avoided_kwh_year": 7844.680914761957,
+      "failure_reason": "n/a \u2014 no sourced avoided-failure rate (tier none; no default claim)",
+      "failure_value_inr_year": null,
+      "label": "Below watchlist",
+      "loss_reason": "n/a \u2014 no committed loss measurement",
+      "loss_reduction_inr_year": null,
+      "n_evse": 0,
+      "n_opt_in_relays": 27,
+      "n_pump_starters": 2,
+      "nonessential_eens_avoided_kwh_year": 2037.0337600352568,
+      "peak_band_pu": "peak < 0.80 pu",
+      "resilience_annual_inr_high": 86834.0,
+      "resilience_annual_inr_low": 26818.0,
+      "resilience_annual_inr_point": 58037.5,
+      "resilience_bess_kwh": 30.0,
+      "resilience_capex_annual_inr": 58037.5,
+      "resilience_capex_inr": 580375.0,
+      "resilience_cost_complete": false,
+      "resilience_cost_excludes": "BESS O&M, fire-safety inspection, insurance and replacement reserve (no leaf); critical-bus wiring and approved electrical design (no leaf)",
+      "resilience_life_years": 10.0,
+      "resilience_net_inr_year_high": 2210433.331334053,
+      "resilience_net_inr_year_low": 90429.95589559167,
+      "resilience_net_inr_year_point": 1080958.503267379,
+      "resilience_pcs_kw": 15.0,
+      "resilience_value_inr_year_high": 2237251.331334053,
+      "resilience_value_inr_year_low": 177263.95589559167,
+      "resilience_value_inr_year_point": 1138996.003267379,
+      "role": "Analytics only; the sweep's rule says do not deploy.",
+      "segment": "below_watchlist",
+      "tod_saving_inr_year_high": 9217.162499999966,
+      "tod_saving_inr_year_low": 9217.162499999966,
+      "tod_saving_inr_year_point": 9217.162499999966,
+      "total_net_inr_year_high": 2201693.493834053,
+      "total_net_inr_year_low": 14999.118395591635,
+      "total_net_inr_year_point": 1048987.6657673789,
+      "verified_flex_kwh_year": 1913.2083333333344,
+      "verified_flex_value_inr_year_high": 1865.378125000001,
+      "verified_flex_value_inr_year_low": 1865.378125000001,
+      "verified_flex_value_inr_year_point": 1865.378125000001
+    },
+    {
+      "anchor_peak_pu": null,
+      "anchor_scenario": "",
+      "break_even_flex_inr_kwh": null,
+      "break_even_flex_reason": "no committed core scenario",
+      "break_even_outage_days_per_year": 18.59856175020057,
+      "break_even_outage_days_reason": "six-hour outage days per year needed to cover the Resilience floor",
+      "core_anchor_reason": "n/a \u2014 no committed scenario in this band",
+      "core_annual_inr_high": 162572.0,
+      "core_annual_inr_low": 59292.0,
+      "core_annual_inr_point": 96588.0,
+      "core_capex_annual_inr": 74400.0,
+      "core_capex_inr": 744000.0,
+      "core_cost_excludes": "software/SaaS licence and DISCOM/HES integration (no leaf); insurance, financing, training and project management (no leaf)",
+      "core_include_modem": false,
+      "core_life_years": 10.0,
+      "core_net_inr_year_high": null,
+      "core_net_inr_year_low": null,
+      "core_net_inr_year_point": null,
+      "core_opex_annual_inr": 22188.0,
+      "deferral_inr_year": null,
+      "deferral_reason": "n/a \u2014 no validated augmentation cost or deferral horizon (dispatch.ageing.dt_replacement_cost_inr is tier none)",
+      "essential_eens_avoided_kwh_year": 7844.680914761957,
+      "failure_reason": "n/a \u2014 no sourced avoided-failure rate (tier none; no default claim)",
+      "failure_value_inr_year": null,
+      "label": "Approaching",
+      "loss_reason": "n/a \u2014 no committed loss measurement",
+      "loss_reduction_inr_year": null,
+      "n_evse": 20,
+      "n_opt_in_relays": 54,
+      "n_pump_starters": 4,
+      "nonessential_eens_avoided_kwh_year": 2037.0337600352568,
+      "peak_band_pu": "0.80 <= peak <= 0.90 pu",
+      "resilience_annual_inr_high": 86834.0,
+      "resilience_annual_inr_low": 26818.0,
+      "resilience_annual_inr_point": 58037.5,
+      "resilience_bess_kwh": 30.0,
+      "resilience_capex_annual_inr": 58037.5,
+      "resilience_capex_inr": 580375.0,
+      "resilience_cost_complete": false,
+      "resilience_cost_excludes": "BESS O&M, fire-safety inspection, insurance and replacement reserve (no leaf); critical-bus wiring and approved electrical design (no leaf)",
+      "resilience_life_years": 10.0,
+      "resilience_net_inr_year_high": 2210433.331334053,
+      "resilience_net_inr_year_low": 90429.95589559167,
+      "resilience_net_inr_year_point": 1080958.503267379,
+      "resilience_pcs_kw": 15.0,
+      "resilience_value_inr_year_high": 2237251.331334053,
+      "resilience_value_inr_year_low": 177263.95589559167,
+      "resilience_value_inr_year_point": 1138996.003267379,
+      "role": "Prime territory: forecasting, managed flexibility and better augmentation timing.",
+      "segment": "approaching",
+      "tod_saving_inr_year_high": null,
+      "tod_saving_inr_year_low": null,
+      "tod_saving_inr_year_point": null,
+      "total_net_inr_year_high": null,
+      "total_net_inr_year_low": null,
+      "total_net_inr_year_point": null,
+      "verified_flex_kwh_year": null,
+      "verified_flex_value_inr_year_high": null,
+      "verified_flex_value_inr_year_low": null,
+      "verified_flex_value_inr_year_point": null
+    },
+    {
+      "anchor_peak_pu": 1.5484763244565511,
+      "anchor_scenario": "overloaded_1p5",
+      "break_even_flex_inr_kwh": 1.1384696971854242,
+      "break_even_flex_reason": "verified-flex price that closes the Core gap",
+      "break_even_outage_days_per_year": 18.59856175020057,
+      "break_even_outage_days_reason": "six-hour outage days per year needed to cover the Resilience floor",
+      "core_anchor_reason": "results/participation_sweep.csv: overloaded_1p5",
+      "core_annual_inr_high": 162572.0,
+      "core_annual_inr_low": 59292.0,
+      "core_annual_inr_point": 96588.0,
+      "core_capex_annual_inr": 74400.0,
+      "core_capex_inr": 744000.0,
+      "core_cost_excludes": "software/SaaS licence and DISCOM/HES integration (no leaf); insurance, financing, training and project management (no leaf)",
+      "core_include_modem": false,
+      "core_life_years": 10.0,
+      "core_net_inr_year_high": 10203.469335121335,
+      "core_net_inr_year_low": -93076.53066487866,
+      "core_net_inr_year_point": -27092.530664878665,
+      "core_opex_annual_inr": 22188.0,
+      "deferral_inr_year": 0.0,
+      "deferral_reason": "0 by rule: peak > 0.90 pu is above the augmentation threshold",
+      "essential_eens_avoided_kwh_year": 7844.680914761957,
+      "failure_reason": "n/a \u2014 no sourced avoided-failure rate (tier none; no default claim)",
+      "failure_value_inr_year": null,
+      "label": "> 90 % bridge",
+      "loss_reason": "n/a \u2014 no committed loss measurement",
+      "loss_reduction_inr_year": null,
+      "n_evse": 20,
+      "n_opt_in_relays": 54,
+      "n_pump_starters": 4,
+      "nonessential_eens_avoided_kwh_year": 2037.0337600352568,
+      "peak_band_pu": "peak > 0.90 pu",
+      "resilience_annual_inr_high": 86834.0,
+      "resilience_annual_inr_low": 26818.0,
+      "resilience_annual_inr_point": 58037.5,
+      "resilience_bess_kwh": 30.0,
+      "resilience_capex_annual_inr": 58037.5,
+      "resilience_capex_inr": 580375.0,
+      "resilience_cost_complete": false,
+      "resilience_cost_excludes": "BESS O&M, fire-safety inspection, insurance and replacement reserve (no leaf); critical-bus wiring and approved electrical design (no leaf)",
+      "resilience_life_years": 10.0,
+      "resilience_net_inr_year_high": 2210433.331334053,
+      "resilience_net_inr_year_low": 90429.95589559167,
+      "resilience_net_inr_year_point": 1080958.503267379,
+      "resilience_pcs_kw": 15.0,
+      "resilience_value_inr_year_high": 2237251.331334053,
+      "resilience_value_inr_year_low": 177263.95589559167,
+      "resilience_value_inr_year_point": 1138996.003267379,
+      "role": "Interim risk-reduction bridge while reinforcement proceeds.",
+      "segment": "bridge",
+      "tod_saving_inr_year_high": 69495.46933512134,
+      "tod_saving_inr_year_low": 69495.46933512134,
+      "tod_saving_inr_year_point": 69495.46933512134,
+      "total_net_inr_year_high": 2220636.8006691746,
+      "total_net_inr_year_low": -2646.574769286992,
+      "total_net_inr_year_point": 1053865.9726025003,
+      "verified_flex_kwh_year": 23797.322609339564,
+      "verified_flex_value_inr_year_high": 23202.389544106074,
+      "verified_flex_value_inr_year_low": 23202.389544106074,
+      "verified_flex_value_inr_year_point": 23202.389544106074
+    },
+    {
+      "anchor_peak_pu": null,
+      "anchor_scenario": "",
+      "break_even_flex_inr_kwh": null,
+      "break_even_flex_reason": "no committed core scenario",
+      "break_even_outage_days_per_year": 18.59856175020057,
+      "break_even_outage_days_reason": "six-hour outage days per year needed to cover the Resilience floor",
+      "core_anchor_reason": "n/a \u2014 no committed scenario in this band",
+      "core_annual_inr_high": 162572.0,
+      "core_annual_inr_low": 59292.0,
+      "core_annual_inr_point": 96588.0,
+      "core_capex_annual_inr": 74400.0,
+      "core_capex_inr": 744000.0,
+      "core_cost_excludes": "software/SaaS licence and DISCOM/HES integration (no leaf); insurance, financing, training and project management (no leaf)",
+      "core_include_modem": false,
+      "core_life_years": 10.0,
+      "core_net_inr_year_high": null,
+      "core_net_inr_year_low": null,
+      "core_net_inr_year_point": null,
+      "core_opex_annual_inr": 22188.0,
+      "deferral_inr_year": 0.0,
+      "deferral_reason": "0 by rule: the DT is already reinforced; no augmentation remains to defer",
+      "essential_eens_avoided_kwh_year": 7844.680914761957,
+      "failure_reason": "n/a \u2014 no sourced avoided-failure rate (tier none; no default claim)",
+      "failure_value_inr_year": null,
+      "label": "Post-reinforcement",
+      "loss_reason": "n/a \u2014 no committed loss measurement",
+      "loss_reduction_inr_year": null,
+      "n_evse": 20,
+      "n_opt_in_relays": 54,
+      "n_pump_starters": 4,
+      "nonessential_eens_avoided_kwh_year": 2037.0337600352568,
+      "peak_band_pu": "peak < 0.80 pu after reinforcement",
+      "resilience_annual_inr_high": 86834.0,
+      "resilience_annual_inr_low": 26818.0,
+      "resilience_annual_inr_point": 58037.5,
+      "resilience_bess_kwh": 30.0,
+      "resilience_capex_annual_inr": 58037.5,
+      "resilience_capex_inr": 580375.0,
+      "resilience_cost_complete": false,
+      "resilience_cost_excludes": "BESS O&M, fire-safety inspection, insurance and replacement reserve (no leaf); critical-bus wiring and approved electrical design (no leaf)",
+      "resilience_life_years": 10.0,
+      "resilience_net_inr_year_high": 2210433.331334053,
+      "resilience_net_inr_year_low": 90429.95589559167,
+      "resilience_net_inr_year_point": 1080958.503267379,
+      "resilience_pcs_kw": 15.0,
+      "resilience_value_inr_year_high": 2237251.331334053,
+      "resilience_value_inr_year_low": 177263.95589559167,
+      "resilience_value_inr_year_point": 1138996.003267379,
+      "role": "The same node keeps EV/pump scheduling, DER flexibility and verified DR after augmentation.",
+      "segment": "post_reinforcement",
+      "tod_saving_inr_year_high": null,
+      "tod_saving_inr_year_low": null,
+      "tod_saving_inr_year_point": null,
+      "total_net_inr_year_high": null,
+      "total_net_inr_year_low": null,
+      "total_net_inr_year_point": null,
+      "verified_flex_kwh_year": null,
+      "verified_flex_value_inr_year_high": null,
+      "verified_flex_value_inr_year_low": null,
+      "verified_flex_value_inr_year_point": null
+    }
+  ],
+  "runtime_s": 0.168,
+  "segments": [
+    {
+      "band": "peak < 0.80 pu",
+      "key": "below_watchlist",
+      "label": "Below watchlist",
+      "note": "Core value is too low; a battery is a separate reliability decision.",
+      "role": "Analytics only; the sweep's rule says do not deploy."
+    },
+    {
+      "band": "0.80 <= peak <= 0.90 pu",
+      "key": "approaching",
+      "label": "Approaching",
+      "note": "No committed scenario in this band; benefits are n/a.",
+      "role": "Prime territory: forecasting, managed flexibility and better augmentation timing."
+    },
+    {
+      "band": "peak > 0.90 pu",
+      "key": "bridge",
+      "label": "> 90 % bridge",
+      "note": "The DT is at or beyond the augmentation threshold; deferral value is 0 by rule.",
+      "role": "Interim risk-reduction bridge while reinforcement proceeds."
+    },
+    {
+      "band": "peak < 0.80 pu after reinforcement",
+      "key": "post_reinforcement",
+      "label": "Post-reinforcement",
+      "note": "A state, not a band; no committed reinforced scenario exists, so benefits are n/a.",
+      "role": "The same node keeps EV/pump scheduling, DER flexibility and verified DR after augmentation."
+    }
+  ],
+  "source_results": {
+    "results/headline.csv": {
+      "hash_checked": true,
+      "manifest": "results/manifest.json",
+      "manifest_git_sha": "afa9e2d9201ca4061ab4f6696bd219478bc0a40c",
+      "manifest_results_version": "results-v2",
+      "manifest_sha256": "b02b5ac4c2e9852ed6291501fecd319d6bd7fc9c8860906bc5bfff7abad0a09d",
+      "outputs_match": true,
+      "sha256": "bd22566fccc33ae76cdfed552e05a0668576ab9751a28af46e7adb42ca704395",
+      "used_for": "Resilience anchor: outage_6h_30kwh_busbar"
+    },
+    "results/heat_resilience.csv": {
+      "hash_checked": true,
+      "manifest": "results/heat_resilience_manifest.json",
+      "manifest_git_sha": "afa9e2d9201ca4061ab4f6696bd219478bc0a40c",
+      "manifest_results_version": "results-v2",
+      "manifest_sha256": "dd408d92e49f0db1c86b6d9b54b089a83f2faa9c7817bd75306b9997082be4ba",
+      "outputs_match": true,
+      "sha256": "46471b4041bd85f0e0634df599930478de15e9d2f241bac9b66efc64d23cd545",
+      "used_for": "Reviewed, not used: both arms have 0 critical unserved kWh"
+    },
+    "results/participation_sweep.csv": {
+      "hash_checked": true,
+      "manifest": "results/participation_sweep_manifest.json",
+      "manifest_git_sha": "afa9e2d9201ca4061ab4f6696bd219478bc0a40c",
+      "manifest_results_version": "results-v2",
+      "manifest_sha256": "3b2f8976913b9ee0515414c17201733990d24b423a9013e18a9a3913d2867f9a",
+      "outputs_match": true,
+      "sha256": "1e762bf1e589b3b03a27c0abfad0c765ac2c752611e0bc0d35a10fed7908cdcf",
+      "used_for": "Core anchors: loading group, lightly_loaded and overloaded_1p5"
+    }
+  },
+  "source_rows": [
+    {
+      "benefit": "Core: verified flexibility + ToD delta",
+      "controllers": "no_control, dt_guardian",
+      "csv_lines": "14, 15",
+      "file": "results/participation_sweep.csv",
+      "scenario": "lightly_loaded",
+      "segment": "Below watchlist",
+      "values": "peak 0.678 / 0.656 pu; verified flex 0 / 15.73 kWh; ToD INR 35,290 / 35,214; essential EENS 0 / 0 kWh; total unserved 0 / 0 kWh"
+    },
+    {
+      "benefit": "Core: verified flexibility + ToD delta",
+      "controllers": "no_control, dt_guardian",
+      "csv_lines": "18, 19",
+      "file": "results/participation_sweep.csv",
+      "scenario": "overloaded_1p5",
+      "segment": "> 90 % bridge",
+      "values": "peak 1.55 / 1.35 pu; verified flex 0 / 195.6 kWh; ToD INR 82,238 / 81,667; essential EENS 0 / 0 kWh; total unserved 0 / 0 kWh"
+    },
+    {
+      "benefit": "Resilience: essential/non-essential EENS difference",
+      "controllers": "no_control, dt_guardian",
+      "csv_lines": "83, 87",
+      "file": "results/headline.csv",
+      "scenario": "outage_6h_30kwh_busbar",
+      "segment": "> 90 % bridge",
+      "values": "peak 1.29 / 1.16 pu; verified flex 0 / 94.91 kWh; ToD INR 44,792 / 45,183; essential EENS 121.1 / 56.67 kWh; total unserved 3,184 / 3,103 kWh"
+    },
+    {
+      "benefit": "none",
+      "controllers": "\u2014",
+      "csv_lines": "\u2014",
+      "file": "\u2014",
+      "scenario": "\u2014",
+      "segment": "Approaching",
+      "values": "no committed scenario in 0.80-0.90 pu; benefits are n/a"
+    },
+    {
+      "benefit": "none",
+      "controllers": "\u2014",
+      "csv_lines": "\u2014",
+      "file": "\u2014",
+      "scenario": "\u2014",
+      "segment": "Post-reinforcement",
+      "values": "no committed reinforced scenario; benefits are n/a"
+    }
+  ],
+  "synthetic": true,
+  "team_decisions": [
+    "Non-essential unserved energy is valued at `dispatch.weights.discomfort` (UPERC SoP shortfall compensation, \u20b920/kWh) while essential energy uses `dispatch.weights.unmet` (CEA VoLL, \u20b9140/kWh). The repo has one explicit VoLL leaf; confirm this two-tier reading.",
+    "Core includes EVSE retrofit controllers for the 20 e-rickshaw chargers in the DT-REF scenario (`ev_yard.vehicles`) and pump starters from `pumps.count` / `dt_light_pumps_count`. Confirm the endpoint scope; setting `n_evse=0` shows the narrower controller-plus-relays scope.",
+    "Capex is straight-lined over 10 years with no discount rate; the asset life is a scenario parameter, not a config leaf. Confirm the life and the no-discount convention.",
+    "The 0.80/0.90 bands are press-reported CEA thresholds, not verified regulation. Confirm they may be shown as scenario labels on the deck.",
+    "No committed scenario sits in 0.80-0.90 pu or represents a reinforced DT. Confirm whether to fund new scenarios or keep those rows as n/a.",
+    "The committed resilience pair uses an LV-busbar 30 kWh battery, while the Resilience product specification is a critical-bus island. The outage behaviour is common, but confirm the topology.",
+    "Deferral and avoided-failure value remain user-supplied only. Confirm they stay out of the default deck until a source exists."
+  ],
+  "thresholds": {
+    "augmentation_pu": 0.9,
+    "boundary_rule": "0.80 -> approaching; 0.90 -> approaching; > 0.90 -> bridge",
+    "source": "press-reported CEA advisory, 6 Jul 2026; primary PDF not retrievable",
+    "watchlist_pu": 0.8
+  }
+}

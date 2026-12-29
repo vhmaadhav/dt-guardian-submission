@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="theme-color" content="#113f35">
+<link rel="icon" href="data:,">
+<title>DT Guardian • Neighbourhood replay</title><meta name="description" content="Replay a transformer operator’s decision during solar fluctuations and power cuts. Compare pump service, vehicle charging and critical backup across matched simulations.">@@PRIVACY@@
+<style>@@STYLE@@</style>
+</head>
+<body>
+<header><div class="wrap top">
+<a class="brand" href="#overview" aria-label="DT Guardian overview">
+<svg viewBox="0 0 46 46" width="39" height="39" aria-hidden="true">
+<rect x="1" y="1" width="44" height="44" rx="11" fill="#103e34"/>
+<path d="M10 13l13 -4 13 4v10q0 9 -13 15q-13 -6 -13 -15Z" fill="none" stroke="#e2ffad" stroke-width="2.2"/>
+<path d="M8 23H18L22 16L25 29L28 23H38" fill="none" stroke="#e2ffad" stroke-width="2.4" stroke-linejoin="round"/>
+</svg>DT Guardian</a>
+<nav aria-label="Main">
+<a href="#overview">Overview</a><a href="#decision">Replay</a><a href="#compare">Results</a>
+<a href="#solar">Solar test</a><a href="#pilot">Pilot &amp; cost</a>
+</nav>
+<span class="badge">Synthetic simulation</span>
+</div></header>
+<main class="wrap">
+<noscript><p><a class="btn" href="fallback.html">Open the no-script comparison</a></p></noscript>
+<section id="overview">
+<div class="hero">
+<div>
+<div class="label">Grid reliability &nbsp; / &nbsp; Lucknow weather</div>
+<h1>@@QUESTION@@</h1>
+<div class="stack"><a class="btn" href="#decision">Replay a decision</a>
+<a href="#solar" class="textlink">Explore the solar drop</a></div>
+</div>
+<figure>@@SCENE@@</figure>
+</div>
+<div class="board">
+<div class="row"><h2>Same backup, different schedules</h2><div>12 matched cases · 3-day averages · clustered outages</div></div>
+<div id="headline"></div>
+<div class="row takeaway"><div id="headlineText"></div><a href="#compare">Check the trade-offs</a></div>
+</div>
+<p class="source">Archived simulations · results/reserve/samples.csv · Each run used the same 30 kWh battery within a case. Future interruptions were hidden. Pump runtime cannot establish water delivery.</p>
+</section>
+
+<section id="decision" hidden>
+<div class="title row">
+<div><div class="label">Reconstructed run &nbsp; / &nbsp; clustered_06 &nbsp; / &nbsp; 20–22 Jun 2025</div><h1>One 15-minute decision</h1></div>
+<div class="stack"><button id="pumpEvent">Day 1 · Pumps</button><button id="restoreEvent">Day 3 · Restoration</button>
+<button class="warning" id="failure">Inspect a failure ↗</button></div>
+</div>
+<div class="transport">
+<button id="play" class="primary">▶ Play</button>
+<button id="previous" aria-label="Previous 15 minutes">−15 min</button>
+<span id="clock" aria-live="off"></span>
+<button id="next" aria-label="Next 15 minutes">+15 min</button>
+<input type="range" id="scrub" min="0" max="287" value="40" aria-label="Replay step, 15-minute intervals">
+<button id="reset">↺ Reset</button>
+</div>
+<div class="replay">
+<article class="card">
+<div class="row"><h2>At the transformer</h2><span id="supply"></span></div>
+<div id="inputs"></div>
+<div id="daychart"></div>
+<div class="row source"><span id="daynote"></span><span class="shading">Imposed outage</span></div>
+</article>
+<article class="card">
+<div class="row"><h2>Dispatch</h2><label>vs <select id="baseline" aria-label="Comparison policy">
+<option value="reserve_only">Simple recharge</option>
+<option value="reserve_tariff">Tariff timing</option>
+</select></label></div>
+<div id="actions"></div>
+<div class="stack"><button id="why" class="primary">Why this action?</button><button id="override">Try override</button><button id="resident">Resident · हिन्दी</button></div>
+</article>
+</div>
+<div id="outcome" class="note"></div>
+<p class="source">review/reserve/trace.json · All three policies see the same inputs and no future outages. The local replay reproduces archived metrics within 10⁻⁷, but its input hash differs. Cause unresolved. No live switching.</p>
+</section>
+
+<section id="compare" hidden>
+<div class="title row">
+<div><div class="label">Archived comparison &nbsp; / &nbsp; three days per case</div><h1>What did scheduling change?</h1></div>
+<label>Case family <select id="family"><option value="clustered">Clustered outages</option><option value="long">Long outages</option>
+<option value="sampled">Sampled outages</option><option value="legacy">Legacy transformer</option></select></label></div>
+<div class="board"><div class="row"><h2 id="familyTitle"></h2><div>12 pairs per baseline · lower values are better</div></div>
+<div id="chart"></div><div id="chartnote" class="takeaway"></div></div>
+<div class="split">
+<article class="card"><h2>How large is the difference?</h2><div id="delta"></div>
+<p class="source">Local minus baseline · 95% bootstrap intervals over paired cases.<br>The fixed schedules stop at set times. A timer that resumes after a cut also met all pump targets in the clustered cases.</p></article>
+<article class="card"><h2>What else changed?</h2><div id="checks"></div></article>
+</div>
+<article class="card" id="timerTest"><div class="label">Exploratory test · same 12 clustered cases · means per three days</div>
+<h2>What if a cheap timer resumes after each cut?</h2>
+<p>Count four powered hours per pump between 05:00 and 22:00. Keep the same battery reserve. Both timers finish every pump shift.</p>
+<div id="timerRows"></div>
+<p id="timerDelta" class="takeaway"></p>
+<p class="source">Source · review/catchup/results.csv and unmanaged.csv. Differences use unrounded rows. Energy charges depend on delivered service. Check the site before paying for charger control.</p></article>
+<details><summary>Methods, limits and sources</summary><div id="limits"></div></details>
+</section>
+
+<section id="solar" hidden>
+<div class="title row">
+<div><div class="label">Separate simulations &nbsp; / &nbsp; one day &nbsp; / &nbsp; 15-minute steps</div><h1>When solar output falls</h1></div>
+<div class="stack"><select id="scenario" aria-label="Solar scenario"><option value="re_cloud_ramp">Cloud ramp · 7 May 2024</option><option value="re_monsoon_low_solar">Low solar · 29 Jun 2024</option></select><select id="solarPolicy" aria-label="Policy for solar replay"></select></div></div>
+<div id="solarMain">
+<div class="replay solar">
+<article class="card"><div class="row"><h2 id="solarClock"></h2><span class="shading">Imposed outage</span></div>
+<div id="solarChart"></div><div class="stack"><input type="range" id="solarScrub" aria-label="Solar replay step" min="0" max="95" value="64"></div>
+<p class="source" id="solarPlant"></p></article>
+<article class="card"><h2>Did variable solar help?</h2><div id="solarResult"></div></article>
+</div>
+<div class="note" id="solarNote"></div>
+<details><summary>Controlled test · all paired outcomes</summary><div id="solarTable"></div></details>
+</div>
+</section>
+
+<section id="pilot" hidden>
+<div class="title row">
+<div><div class="label">Proposed trial &nbsp; / &nbsp; no partner or agreement</div><h1>Start with one transformer</h1></div>
+<div class="stack"><button id="meter">Test absent metering</button><button id="pilotResident" class="primary">Resident · हिन्दी</button></div>
+</div>
+<div class="replay">
+<article class="card"><div class="row"><h2>Who would pay?</h2>
+<select id="cost" aria-label="Cost assumption"><option value="_low">Low</option><option value="" selected>Central</option><option value="_high">High</option></select></div>
+<div id="costs"></div></article>
+<article class="card"><h2>Eight weeks, read-only</h2>
+<div class="step"><b>01</b><div><h3>Weeks 1–2 · instrument</h3>Get written utility access and consent. Name the DISCOM contact and pump operator. Log 15-minute phase readings. Physically disconnect all switching outputs.</div></div>
+<div class="step"><b>02</b><div><h3>Weeks 3–8 · compare</h3>Compare advice with the existing timer and local sensing. Log collections, missed commitments by lane, overrides, battery reserve if fitted, meter gaps and peak loading.</div></div>
+<div class="step"><b>03</b><div><h3>Review with the community</h3>Stop on loss of consent, data misuse or attempted switching. Require ≥95% usable readings, acceptable errors and utility sign-off to consider a controlled trial. Keep the cheaper option if it meets service needs.</div></div>
+</article>
+</div>
+<details><summary>Funding gap, responsibilities and price basis</summary><div id="funding"></div></details>
+</section>
+</main>
+<footer class="wrap">
+<div class="row"><div>DT Guardian &nbsp; / &nbsp; AI-assisted simulation · No connection to live equipment</div>
+<div class="stack"><a href="water-replay.html">Separate water study</a><a href="fallback.html">Offline table</a></div></div>
+<div class="source">Lucknow reanalysis · Weather data by Open-Meteo.com (CC BY 4.0) · Generated using Copernicus Climate Change Service information.</div>
+</footer>
+<dialog id="panel" aria-labelledby="panelTitle"><div class="row"><h2 id="panelTitle"></h2><button id="close" aria-label="Close panel">Close ×</button></div><div id="body"></div></dialog>
+<script id="data" type="application/json">@@DATA@@</script>
+<script>@@APP@@</script>
+</body>
+</html>

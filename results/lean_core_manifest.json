@@ -1,0 +1,43 @@
+{
+  "banner": "SYNTHETIC: the benefit columns come from simulated paired runs, not field data. Costs are public list or tender prices and project assumptions, not quotations. No payback or bankability claim is made.",
+  "command": "make lean-core",
+  "core_life_years": 10.0,
+  "full_relays_source": "results/lean_core_runs.csv, full_core / dt_guardian",
+  "generated_at": "2026-12-23T05:04:44Z",
+  "generator": "scripts/lean_core_report.py",
+  "git_dirty": false,
+  "git_sha": "80cb859bf4005174143c39bf49afe9ff5083e428",
+  "inputs": {
+    "config/assumptions.yaml": "1445e4c7fa765b23650226695a6022b6411832176d15efbaa7f125de5f7b210e",
+    "results/lean_core_runs.csv": "5dd5b1df92f5c9956218246ceba7a286629df56c591a145873a21a3597f1995c"
+  },
+  "issue": "#181",
+  "outputs": {
+    "lean_core.csv": "9362dbc16b899e2ccf6fd870acdc6e72a27d3cacf8aaa07ed02bd7863c3bd563",
+    "lean_core.md": "250b29fa952936117ef14d711e26df0ea0290d03836db340377e32cf92fab5f4"
+  },
+  "packages": {
+    "PyYAML": "6.0.3",
+    "pandas": "3.0.6"
+  },
+  "python": "3.12.12",
+  "runtime_s": 0.212,
+  "synthetic": "SYNTHETIC: the benefit columns come from simulated paired runs, not field data. Costs are public list or tender prices and project assumptions, not quotations. No payback or bankability claim is made.",
+  "tiers": {
+    "full_core": {
+      "n_evse": 20,
+      "n_opt_in_relays": 54,
+      "n_pump_starters": 4
+    },
+    "lean_core_pumps": {
+      "n_evse": 0,
+      "n_opt_in_relays": 0,
+      "n_pump_starters": 4
+    },
+    "lean_core_yard": {
+      "n_evse": 20,
+      "n_opt_in_relays": 0,
+      "n_pump_starters": 4
+    }
+  }
+}

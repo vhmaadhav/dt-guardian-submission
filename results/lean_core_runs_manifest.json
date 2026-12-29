@@ -1,0 +1,71 @@
+{
+  "banner": "SYNTHETIC: the benefit columns come from simulated paired runs, not field data. Costs are public list or tender prices and project assumptions, not quotations. No payback or bankability claim is made.",
+  "base": "hot_evening",
+  "cells": [
+    {
+      "config_sha256": "b6cf6854b265334354d1609ecdd36fb598526f73a3e33643ab85b7175ecdd6b8",
+      "controller": "no_control",
+      "n_steps": 96,
+      "name": "full_core",
+      "runtime_s": 1.618,
+      "spec_sha256": "b47a5fe01e8202bf4f8e55a5a6965d000650c172fa66f940d97cc7d24a11331a"
+    },
+    {
+      "config_sha256": "b6cf6854b265334354d1609ecdd36fb598526f73a3e33643ab85b7175ecdd6b8",
+      "controller": "dt_guardian",
+      "n_steps": 96,
+      "name": "full_core",
+      "runtime_s": 79.613,
+      "spec_sha256": "fb9feb38ee4c9e7e30a001ef91374668277ca5ed7af852d4c9b4ccba9e9ad97e"
+    },
+    {
+      "config_sha256": "b5dd6d7cb80069afd24a8c892d5d34736e057272ec6f3c27b3dc8ce8ed4c67fe",
+      "controller": "no_control",
+      "n_steps": 96,
+      "name": "lean_core_yard",
+      "runtime_s": 1.504,
+      "spec_sha256": "2b9f345851e26fd692904a47fd71b9422d06ba8ffcd7e8a78efa515992affcf6"
+    },
+    {
+      "config_sha256": "b5dd6d7cb80069afd24a8c892d5d34736e057272ec6f3c27b3dc8ce8ed4c67fe",
+      "controller": "dt_guardian",
+      "n_steps": 96,
+      "name": "lean_core_yard",
+      "runtime_s": 28.422,
+      "spec_sha256": "3324c1488bc89b84655865fd0b93286a973b8fc6bba8c56b3cd9b2cf6ece3f37"
+    },
+    {
+      "config_sha256": "1be214ae0fda56ad39aa6bc481c02d0f203a4d1c32ec91131ee2793f0df2c8f8",
+      "controller": "no_control",
+      "n_steps": 96,
+      "name": "lean_core_pumps",
+      "runtime_s": 1.489,
+      "spec_sha256": "8cc4d20312e26f6178b7aab70d48fbe036a465136401d7e038d483ba8b8041cf"
+    },
+    {
+      "config_sha256": "1be214ae0fda56ad39aa6bc481c02d0f203a4d1c32ec91131ee2793f0df2c8f8",
+      "controller": "dt_guardian",
+      "n_steps": 96,
+      "name": "lean_core_pumps",
+      "runtime_s": 12.954,
+      "spec_sha256": "c67b6d9b9d596d755d9a8344f93a77cfb6ad3d7c1205624ae933ef0626432de1"
+    }
+  ],
+  "command": "PYTHONPATH=src .venv/bin/python scripts/lean_core_runs.py --days 1",
+  "days": 1,
+  "generator": "scripts/lean_core_runs.py",
+  "git_dirty": false,
+  "git_sha": "488e8054667f46d79b434029186d7de983541130",
+  "issue": "#181",
+  "outputs": {
+    "lean_core_runs.csv": "5dd5b1df92f5c9956218246ceba7a286629df56c591a145873a21a3597f1995c"
+  },
+  "packages": {
+    "numpy": "2.5.4",
+    "pandas": "3.0.6"
+  },
+  "platform": "Linux-6.18.67+-x86_64-with-glibc2.39",
+  "python": "3.12.16",
+  "runtime_s": 125.631,
+  "synthetic": "SYNTHETIC: the benefit columns come from simulated paired runs, not field data. Costs are public list or tender prices and project assumptions, not quotations. No payback or bankability claim is made."
+}

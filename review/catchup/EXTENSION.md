@@ -1,0 +1,3 @@
+# Second counter test
+
+Added during the first counter run, prior to inspecting its numeric outcomes. The first test uses tariff EVs. Remove every EV setpoint from that same counter to test the cheaper option of leaving chargers alone, as in reserve_only. Retain the same energy reserve and pump counter. In all 12 worlds check peak and EV shortfall alongside the primary runtime score, thermal criterion and energy proxy. No optimisation, parameter search or new hardware assumptions. Compare on the same Windows host with the same input hashes. This is an exploratory extension using the same cases.

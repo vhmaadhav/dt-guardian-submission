@@ -1,0 +1,24 @@
+{
+  "candidate": "D",
+  "evidence": "synthetic",
+  "git_dirty": false,
+  "git_sha": "8e039afddd1207be838f54e646aea9d37c5d3dbd",
+  "inputs_sha256": {
+    "config/assumptions.yaml": "1445e4c7fa765b23650226695a6022b6411832176d15efbaa7f125de5f7b210e",
+    "config/payer.yaml": "562ecb820c3dea260df3910f9e769da4492a0c0c2a41e0de5c681e4e3e35e782",
+    "data/weather/lucknow_summer.csv": "7129e5b5f4220f0731d0abcdca2318b24498c629d35ad0cd15923322c1ae25eb",
+    "pairs.csv": "0632aa62b44df57f0819c673e1b1233022593dbda01f6fc22fc762e7cbcfc8bb",
+    "results/lean_core.csv": "9362dbc16b899e2ccf6fd870acdc6e72a27d3cacf8aaa07ed02bd7863c3bd563",
+    "scenarios/outage_6h_30kwh_busbar.yaml": "d67e3f9e80360483bbdeaefd8b560fed2c020589e9096823d10f3da14cb2c020",
+    "scripts/payer_report.py": "cfece900b02ada1bc64d1d983ed9b7eb172779e3cd46ad65c5617de20e895c98",
+    "src/dtg/experiments/payer.py": "86297521a3afb6ba67399670791ca198e7956fe8cb368f626e4a988bb261f838"
+  },
+  "python": "3.12.12",
+  "rival": "C",
+  "storage_replay": true,
+  "versions": {
+    "numpy": "2.5.4",
+    "pandas": "3.0.6",
+    "pyyaml": "6.0.3"
+  }
+}

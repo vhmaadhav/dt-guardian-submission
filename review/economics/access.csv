@@ -1,0 +1,6 @@
+synthetic_input,eligible,withheld,coverage_pct,coverage_pass,writes_allowed
+one_interval_lag,4032,0,100.0,True,False
+no_access,0,4032,0.0,False,False
+two_interval_lag,0,4032,0.0,False,False
+one_week_missing,3360,672,83.333333,False,False
+six_restorations,4026,6,99.85119,True,False

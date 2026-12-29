@@ -1,0 +1,36 @@
+{
+  "means_and_count": {
+    "curtailed_kwh": 0.0,
+    "essential_eens_kwh": 47.79735515464711,
+    "ev_completion_pct": 94.58333333333333,
+    "ev_eligible_sessions_n": 40.0,
+    "ev_truncated_delivered_kwh": 74.13467864292018,
+    "ev_truncated_requested_kwh": 100.50688810660024,
+    "ev_truncated_sessions": 20.0,
+    "ev_unmet_kwh": 2.7552559312014395,
+    "final_battery_kwh": 28.5,
+    "flex_kwh_solar_window_kwh": 224.16097768687504,
+    "insufficient_flex_events_n": 0.0,
+    "loss_of_life_h": 4.445506235465302,
+    "max_hot_spot_c": 88.46376820592495,
+    "max_reverse_flow_kw": 0.0,
+    "max_top_oil_c": 65.68208549475834,
+    "minimum_eens_kwh": 47.79735515464711,
+    "minutes_over_normal_criterion_min": 0.0,
+    "outage_min": 1082.5,
+    "over_nameplate_cases": 12,
+    "peak_kva": 232.15903361746007,
+    "pump_excess_h": 0.0,
+    "pump_shortfall_h": 0.0,
+    "pv_self_consumption_kwh": 339.907653715,
+    "steps": 288.0,
+    "tod_energy_cost_inr": 51993.89316245608,
+    "voltage_violation_minutes": 0.0
+  },
+  "sha256": {
+    "EXTENSION.md": "0ae26d807d8e336535d56cea75c06911052d687a96abf4112dc22496ddb14723",
+    "manifest.json": "f3e3e26b15191b117b8af6ed8a70549e9fce6a5c80f947a72826353bb31a3ca2",
+    "review_unmanaged.py": "9e05e24b3477d0063bb321b1e6f756f585d86f6d7ed886e029bd8ee5b0846649",
+    "unmanaged.csv": "ed025f14301660e2fe4323c7ed4dfb5f05c6620963a15a90ba17516fa2e46a9b"
+  }
+}

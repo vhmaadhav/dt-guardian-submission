@@ -1,0 +1,93 @@
+{
+  "git_sha": "6660effe7b3630dd66f45a35a232a6d2b035dac2",
+  "git_dirty": false,
+  "synthetic": true,
+  "scenario": "demo_hot_day_replay",
+  "affinity_cpus": 1,
+  "machine": "x86_64",
+  "python": "3.12.15",
+  "packages": {
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "highspy": "1.15.1",
+    "pulp": "4.1.0"
+  },
+  "scope": "one run per native policy, begin_step and plan_with, including outages",
+  "runs": [
+    {
+      "policy": "dt_guardian",
+      "inputs_sha256": "fb4d6fee32ba4c30823e582769dd290f4a94dab7ce5427484898b8157182c8bd",
+      "steps": 96,
+      "status": {
+        "optimal": 80,
+        "no_supply": 16
+      },
+      "wall_ms": {
+        "median": 282.052873,
+        "p95": 312.76271175,
+        "max": 460.223383
+      },
+      "cpu_ms": {
+        "median": 279.015619,
+        "p95": 299.7074465,
+        "max": 316.284223
+      },
+      "peak_kva": 207.24000655196855,
+      "max_hot_spot_c": 93.93258804259366,
+      "critical_unserved_kwh": 7.751417630884145,
+      "ev_eligible_sessions": 0,
+      "ev_truncated_delivered_kwh": 30.929121099144886,
+      "curtailed_kwh": 0.0
+    },
+    {
+      "policy": "reserve_flex",
+      "inputs_sha256": "fb4d6fee32ba4c30823e582769dd290f4a94dab7ce5427484898b8157182c8bd",
+      "steps": 96,
+      "status": {
+        "rule_based": 80,
+        "no_supply": 16
+      },
+      "wall_ms": {
+        "median": 2.159275,
+        "p95": 2.38865225,
+        "max": 6.54935
+      },
+      "cpu_ms": {
+        "median": 2.1533569999999997,
+        "p95": 2.2964885,
+        "max": 2.489062
+      },
+      "peak_kva": 212.88670791814596,
+      "max_hot_spot_c": 94.85623759923075,
+      "critical_unserved_kwh": 7.751417630884141,
+      "ev_eligible_sessions": 0,
+      "ev_truncated_delivered_kwh": 34.4696081110753,
+      "curtailed_kwh": 0.0
+    },
+    {
+      "policy": "reserve_only",
+      "inputs_sha256": "fb4d6fee32ba4c30823e582769dd290f4a94dab7ce5427484898b8157182c8bd",
+      "steps": 96,
+      "status": {
+        "rule_based": 80,
+        "no_supply": 16
+      },
+      "wall_ms": {
+        "median": 1.9480849999999998,
+        "p95": 2.032005,
+        "max": 2.14985
+      },
+      "cpu_ms": {
+        "median": 1.938371,
+        "p95": 2.0115695000000002,
+        "max": 2.145101
+      },
+      "peak_kva": 212.88670791814596,
+      "max_hot_spot_c": 94.85623759923075,
+      "critical_unserved_kwh": 7.751417630884141,
+      "ev_eligible_sessions": 0,
+      "ev_truncated_delivered_kwh": 3.540487011930416,
+      "curtailed_kwh": 0.0
+    }
+  ]
+}

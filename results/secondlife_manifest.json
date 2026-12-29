@@ -1,0 +1,42 @@
+{
+  "banner": "SYNTHETIC sensitivity, not field data. Costs are sourced ranges and assumptions from config/assumptions.yaml (block bess_secondlife); no supplier quote, no measured fade, no field outage record. No payback, bankability or market claim is made.",
+  "breakeven_acquisition_ratio": {
+    "central": 0.2761951990614072,
+    "high": 0.05189383563633604,
+    "low": 0.7757469353898805
+  },
+  "command": "make secondlife",
+  "generated_at": "2026-11-29T03:22:27Z",
+  "git_dirty": false,
+  "git_sha": "90ec48f950e593073c19ea6c288aefa0f1662444",
+  "horizon_years": 10,
+  "inputs": {
+    "config/assumptions.yaml": "69d005362a85948bbdf83911f47c12a981ec56d05afc395049b3729a17400d94",
+    "results/headline.csv": "e674c649cbd6c6b6746484f76a16bf7903d35dc2ebc7a4e6f3f68fd8c0d4ac82",
+    "results/secondlife_throughput.csv": "d813bf9bad8ae9c7a7602be0ad59b307bd48882b5dc20bd8c69a55807706c194"
+  },
+  "outage_value": {
+    "annual_inr": 1138996.0032673783,
+    "essential_eens_avoided_kwh": 64.47682943639965,
+    "nonessential_eens_avoided_kwh": 16.74274323316604,
+    "run_days": 3.0
+  },
+  "outputs": {
+    "secondlife.csv": "5071e1e71778af5efc179687465de03743bd0cbfd74e85352047647ed1aa2146",
+    "secondlife.md": "e30f485e6bcb82d772e8f7508877b7110322d935ca81f2ec3bcc783731dea439"
+  },
+  "packages": {
+    "PyYAML": "6.0.3",
+    "numpy": "2.5.4",
+    "pandas": "3.1.1"
+  },
+  "pcs_kw": 15.0,
+  "python": "3.12.15",
+  "runtime_s": 0.232,
+  "scenario": "outage_6h_30kwh_busbar",
+  "throughput_cycles_per_day": {
+    "central_outage_day": 1.293689,
+    "normal_day": 0.230257
+  },
+  "usable_kwh": 30.0
+}

@@ -1,0 +1,100 @@
+{
+  "status": "Internal simulation only. Scientific and organiser review pending.",
+  "original": {
+    "git_sha": "ddc757384c6f742aa8f5d1c6dadbaf25e2c5cc57",
+    "git_dirty": false,
+    "synthetic": true,
+    "hide_future_outages": true,
+    "scenarios": [
+      "re_cloud_ramp",
+      "re_monsoon_low_solar"
+    ],
+    "controllers": [
+      "battery_only",
+      "dt_guardian",
+      "no_control",
+      "reserve_flex",
+      "reserve_only",
+      "reserve_tariff"
+    ],
+    "n_runs": 12,
+    "python": "3.12.10",
+    "platform": "Windows",
+    "packages": {
+      "numpy": "2.5.4",
+      "pandas": "3.0.6",
+      "pyyaml": "6.0.3",
+      "scipy": "1.18.1",
+      "highspy": "1.15.1"
+    },
+    "csv_sha256": "134a9622efa24fea97ead36895cf22e89dcb07344a349e7500da4deecad555ee",
+    "sha256": {
+      "intermittency.csv": "134a9622efa24fea97ead36895cf22e89dcb07344a349e7500da4deecad555ee",
+      "intermittency.md": "b7fa29026af4b6a7367858f848fc45bb9fa853f473efd05a4bab80c9d577497c"
+    }
+  },
+  "source_crosswalk": {
+    "temporary_windows_git_sha": "ddc757384c6f742aa8f5d1c6dadbaf25e2c5cc57",
+    "source_archive": "1a3e314318314340ccc0f1ada46f28f367654251",
+    "lf_only_eval_intermittency_from": "b243785e100ee3ce030410e0061bdbd8d81b9499",
+    "scripts/review_solar.py": "review/solar/raw/capture-v1.py.txt",
+    "wrapper_sha256": "1db6fed0746fd5189a6ee5a3350d2ba5cafbcacc52096d6f9a4088db198f43ad"
+  },
+  "paired": {
+    "git_sha": "b243785e100ee3ce030410e0061bdbd8d81b9499",
+    "git_dirty": true,
+    "script_sha256": "c482c51973163de05e55fd5c6e4acead49b7a4106556c692e37557c18a5549ef",
+    "python": "3.12.12",
+    "platform": "Darwin",
+    "packages": {
+      "numpy": "2.5.4",
+      "pandas": "3.0.6",
+      "pyyaml": "6.0.3",
+      "matplotlib": "3.11.2"
+    },
+    "seed": 20261207,
+    "n_runs": 8,
+    "fixed_inputs_sha256": "ef3f42ebe11163061e3372250c2c6ab51c4f939ac075432d5c7ae908d1c27570",
+    "protocol_sha256": "55b69413ca2b257715b4a4dbf7ba1ac9fcfc863d468f2ddd865fd8c843d5a5c1"
+  },
+  "checks": {
+    "paired": {
+      "supply_checks": 768,
+      "fallback_n": 0
+    },
+    "original": {
+      "supply_checks": 1152,
+      "fallback_n": 0
+    }
+  },
+  "sha256": {
+    "config/assumptions.yaml": "1445e4c7fa765b23650226695a6022b6411832176d15efbaa7f125de5f7b210e",
+    "data/weather/lucknow_summer.csv": "7129e5b5f4220f0731d0abcdca2318b24498c629d35ad0cd15923322c1ae25eb",
+    "review/solar/PROTOCOL.md": "55b69413ca2b257715b4a4dbf7ba1ac9fcfc863d468f2ddd865fd8c843d5a5c1",
+    "review/solar/README.md": "6fca8d405ce0d59af5536de51220a9ae75523b769b504122fae20efbe0184488",
+    "review/solar/raw/capture-v1.py.txt": "1db6fed0746fd5189a6ee5a3350d2ba5cafbcacc52096d6f9a4088db198f43ad",
+    "review/solar/raw/captured.json": "20e7350f34edf3b325daaab7a489345c83ab328263b8409d31d1d8fe0bcf3ca1",
+    "review/solar/raw/intermittency.csv": "134a9622efa24fea97ead36895cf22e89dcb07344a349e7500da4deecad555ee",
+    "review/solar/raw/intermittency.md": "b7fa29026af4b6a7367858f848fc45bb9fa853f473efd05a4bab80c9d577497c",
+    "review/solar/raw/manifest.json": "2afad24bac7d7f5a7719efe0bc7e3bc2d6b10c579967fd6ce121c34e155f630e",
+    "review/solar/raw/paired.json": "c9798c194a4930cfe1989f24a9c697ad1f98b7dd0e36464e636e0bc597dc39e4",
+    "review/solar/re_cloud_ramp.png": "be3235eb9b05bce9d6142e0925a44ffd2282e4d2a27f81ef4d3cdc44271c3381",
+    "review/solar/re_monsoon_low_solar.png": "a79acd40fc2d6b156ecec2e10886027534b691af111e04dbd71ee15dd9cba7af",
+    "review/solar/results.md": "042b6188d41f6e4cc1ac40f8345eba217fb6971f92f6c9c26c1f04eaa19e0292",
+    "review/solar/smoothing.png": "dbeafeaa541abac926354e6b139ba956f87befb18fbea7deaae620b70ada122a",
+    "review/solar/summary.json": "c8dbed1cccf56c661896200fc6428d5a0757afe4cc5bf1852170e2301ce547d2",
+    "review/solar/traces.json": "3cb9163182ac99650056f1aa522b6a48aed4de2904775d6b56728bf88e8e7dc6",
+    "scenarios/re_cloud_ramp.yaml": "f29d8382fc311cd39a0fa0c003752fab478d32342bb39a6350ecd7630e0856dd",
+    "scenarios/re_monsoon_low_solar.yaml": "f78122cfddfeb3bd9921006499edd741ff279bc4f003c0e41e817361c019e8d0",
+    "scripts/eval_intermittency.py": "cd1250b94479f4507731e75310704a15ce353c7f45da6e22a1b77f042d16d4b1",
+    "scripts/review_solar.py": "c482c51973163de05e55fd5c6e4acead49b7a4106556c692e37557c18a5549ef",
+    "src/dtg/dispatch/baselines.py": "73cfb8565409ab2249592c4b03343f3ab55a02c50962073fb416cdd439bf465f",
+    "src/dtg/dispatch/reserve.py": "5dfd376df93de4b358d754cf4a9c81d4d76f8ac0f883dd35d4ab1aea6c194e9a",
+    "src/dtg/experiments/metrics.py": "3e461f66b561e80142eeed1f0d201f533ed73a8a24b82bd07335122b6ccdcec8",
+    "src/dtg/simulator/loads.py": "9b2a9647e74888a4c68ed52e2fed98cb0c86504eeb692cf9ffc7aeb5759f29c5",
+    "src/dtg/simulator/outages.py": "e2aa8c43cfa87736fb917f325c375fd097fed4b5c90636341272f974f7f1ddba",
+    "src/dtg/simulator/plant.py": "6824f1724b428c0812739e8d78d0ddb12cf3783a7cad368a4cbae0a472f582f1",
+    "src/dtg/simulator/renewable.py": "bc9ce8154e69cc813705a0c9300fcca484eaaa1c38f870571bf87a27adad25f0",
+    "src/dtg/simulator/run.py": "bd6d8cddc6fa0faa47bcbf07436beebcbdfef8e5b370725d1adebcb9afbcb13a"
+  }
+}

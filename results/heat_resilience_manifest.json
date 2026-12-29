@@ -1,0 +1,56 @@
+{
+  "alert_input": {
+    "bess_reserve_extra": 0.15,
+    "configured": true,
+    "cooling_centre_kw": 3.0,
+    "dates": [
+      "2024-05-28",
+      "2024-05-29",
+      "2024-05-30",
+      "2024-05-31"
+    ],
+    "dates_outside_run": [],
+    "days": 4,
+    "file": null,
+    "headroom_factor": 0.9,
+    "levels": {
+      "2024-05-28": "red",
+      "2024-05-29": "red",
+      "2024-05-30": "red",
+      "2024-05-31": "red"
+    },
+    "source": "manual \u2014 Lucknow City Heat Action Plan 2025 (Table 6, May) red threshold 43.90 \u00b0C; the committed Lucknow ERA5 daily maxima for 28\u201331 May 2024 were 44.2, 46.0, 44.4 and 46.4 \u00b0C. Scenario input, not an archived IMD bulletin.",
+    "steps": 384,
+    "vulnerable_circuits_n": 20
+  },
+  "config_sha256": "30d5770b37c15a24ea31bde021107f81f88d982c143b00d1cec23832fc63bede",
+  "generated_at": "2026-11-26T16:06:04Z",
+  "generator": "dtg.experiments.heat_resilience",
+  "git_dirty": false,
+  "git_sha": "afa9e2d9201ca4061ab4f6696bd219478bc0a40c",
+  "n_steps": {
+    "alert": 384,
+    "no_alert": 384
+  },
+  "no_mortality_claim": true,
+  "numpy": "2.5.5",
+  "outputs": {
+    "heat_resilience.csv": "46471b4041bd85f0e0634df599930478de15e9d2f241bac9b66efc64d23cd545",
+    "heat_resilience.md": "0d0d18f6742f36e1506d35d9c92631142745509cc1bed0ac0f763425aa0312f8"
+  },
+  "pair": {
+    "alert": "heatwave_alert_2024",
+    "no_alert": "heatwave_alert_2024_noalert"
+  },
+  "pandas": "3.1.1",
+  "python": "3.12.16",
+  "results_version": "results-v2",
+  "runtime_s": {
+    "alert": 181.814,
+    "no_alert": 180.233
+  },
+  "seed": 20261207,
+  "synthetic": true,
+  "total_runtime_s": 362.077,
+  "twin_config_sha256": "bbbfd7a8d8933cca5f1391b74b7fbd2a84a0b177ea7c9d776aa4578535ccb9b1"
+}

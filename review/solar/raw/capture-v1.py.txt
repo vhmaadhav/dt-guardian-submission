@@ -1,0 +1,141 @@
+"""Internal review of synthetic solar cases. See review/solar/PROTOCOL.md."""
+
+from __future__ import annotations
+
+import hashlib
+import json
+import math
+import sys
+from collections import Counter
+from pathlib import Path
+
+from dtg.config import repo_root, value
+from dtg.experiments.metrics import compute
+from dtg.simulator.run import ScenarioRun
+
+ROOT = repo_root()
+REVIEW = ROOT / "review" / "solar"
+ORIGINAL = ROOT / "outputs" / "intermittency_review"
+FALLBACK = {"hold_last", "fallback_greedy"}
+KEYS = """
+outage_min essential_eens_kwh total_unserved_kwh peak_kva peak_pu max_hot_spot_c max_top_oil_c
+minutes_over_normal_criterion_min minutes_over_hot_spot_min minutes_over_top_oil_min minutes_over_current_min
+insufficient_flex_events_n hours_above_1pu_h losses_kwh pv_self_consumption_kwh flex_kwh_solar_window_kwh
+pump_shortfall_h tod_energy_cost_inr curtailed_kwh ev_unmet_kwh
+""".split()
+
+
+def sha(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def save(path, data, *, compact=False):
+    path.write_bytes((json.dumps(data, allow_nan=False, indent=None if compact else 2) + "\n").encode())
+
+
+def check_supply(ctx):
+    flags = ctx.signals.supply_available
+    if bool(flags[0]) != ctx.supply or not all(flags[1:]):
+        raise ValueError(f"Incorrect present supply or exposed future outage at {ctx.t}")
+
+
+class TracedRun(ScenarioRun):
+    """Observe completed steps without changing plans, sensor values or metrics."""
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.start_soc = float(self.plant.bess.soc)
+        self.pumps = {key: [] for key in self.pump_ids}
+        self.demand = []
+
+    def begin_step(self, i):
+        ctx = super().begin_step(i)
+        check_supply(ctx)
+        return ctx
+
+    def apply(self, ctx, plan):
+        record = super().apply(ctx, plan)
+        for key in self.pump_ids:
+            self.pumps[key].append(float(record.result.p_kw[key]))
+        self.demand.append(float(record.result.p_kw.sum()))
+        return record
+
+    def snapshot(self, result):
+        ts = result.timeseries
+        if len(ts) != 96 or not self.hide_future_outages:
+            raise ValueError("Expected one complete day with future outages hidden")
+        name = "reserve_tariff" if self.controller_label == "tariff_dr" else self.controller_label
+        statuses = ts.solver_status.tolist()
+        common = {
+            "time": [t.isoformat() for t in ts.index],
+            "grid": ts.supply_available.tolist(),
+            "pv_potential_kw": self.pv.tolist(),
+            "rated_kva": float(self.params.rated_kva),
+            "pv_kwp": float(value(self.cfg, "pv.aggregate_kwp")),
+            "bess_topology": self.plant.bess.topology,
+            "initial_soc": self.start_soc,
+        }
+        trace = {
+            "pv_kw": ts.pv_kw.tolist(),
+            "demand_kw": self.demand,
+            "net_kw": ts.dt_p_kw.tolist(),
+            "loading_kva": ts.dt_kva.tolist(),
+            "soc": ts.bess_soc.tolist(),
+            "bess_kw": ts.bess_p_kw.tolist(),
+            "hot_spot_c": ts.hot_spot_c.tolist(),
+            "pump_kw": [sum(values) for values in zip(*self.pumps.values(), strict=True)],
+            "pumps_kw": self.pumps,
+            "fallback": [s in FALLBACK for s in statuses],
+            "status": statuses,
+            "critical_unserved_kw": ts.critical_unserved_kw.tolist(),
+        }
+        metrics = compute(result)
+        pumps = result.load_tables["pump_run_by_day"]
+        summary = {
+            "scenario": self.spec["name"],
+            "controller": name,
+            **{k: float(metrics[k]) if math.isfinite(metrics[k]) else None for k in KEYS},
+            **{k: v for k, v in result.summary.items() if k.startswith("ev_")},
+            "pv_potential_kwh": float(self.pv.sum() * self.step_h),
+            "pv_total_kwh": float(ts.pv_kw.sum() * self.step_h),
+            "pump_extra_h": float((pumps.run_h - pumps.target_run_h).clip(lower=0).sum()),
+            "final_bess_soc": float(ts.bess_soc.iloc[-1]),
+            "status_counts": dict(Counter(statuses)),
+            "fallback_n": sum(trace["fallback"]),
+            "supply_checks": len(ts),
+        }
+        return {"summary": summary, "common": common, "trace": trace}
+
+
+def original(out):
+    """Use the original CLI for both scenarios, retaining an additional trace per cell."""
+    import eval_intermittency as evaluation
+
+    cells = []
+    script_sha = sha(Path(__file__))
+
+    class Capture(TracedRun):
+        def finish(self, *args, **kwargs):
+            result = super().finish(*args, **kwargs)
+            cells.append(self.snapshot(result))
+            return result
+
+    old_args = sys.argv
+    runner = evaluation.ScenarioRun
+    try:
+        evaluation.ScenarioRun = Capture
+        sys.argv = [evaluation.__file__, "--out", str(out)]
+        evaluation.main()
+    finally:
+        evaluation.ScenarioRun = runner
+        sys.argv = old_args
+    save(out / "captured.json", {"script_sha256": script_sha, "cells": cells}, compact=True)
+
+
+if __name__ == "__main__":
+    import argparse
+
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--original", action="store_true", required=True)
+    parser.add_argument("--out", type=Path, default=ORIGINAL)
+    original(parser.parse_args().out)

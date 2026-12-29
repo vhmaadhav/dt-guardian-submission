@@ -1,0 +1,3 @@
+case,outages,runtime_s,run_dir,steps,discharge_kwh_per_day,charge_kwh_per_day,equivalent_cycles_per_day,soc_min,soc_max,spec_sha256
+normal_no_outage,False,66.200000,outputs/secondlife_throughput_normal_no_outage/20261128-173509-46561204,96,6.907695,0.000000,0.230257,0.657625,0.894783,1cb28734560ff83d3ca0503cb0cf2af43bd1be98c9301ae6452b38fe8d4d7763
+outage_6h_daily,True,51.600000,outputs/secondlife_throughput_outage_6h_daily/20261128-173601-46561204,96,38.810660,26.842105,1.293689,0.100000,0.950000,08280e19980a615636e2e12ea06bca8f780692c2079ce009c8835a87e51ecd23

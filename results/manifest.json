@@ -1,0 +1,1585 @@
+{
+  "cells": [
+    {
+      "bess_kwh": 0.0,
+      "bess_topology": "none",
+      "config_sha256": "d82e02886cc62b7770b77c1844515bd09323f46cd1454ca5404dd6db2e219bdc",
+      "controller": "no_control",
+      "forecaster": "persistence",
+      "n_steps": 288,
+      "optimiser_fallback_events_n": 0,
+      "runtime_s": 1.959,
+      "scenario": "hot_evening",
+      "seed": 20261207,
+      "solver_status_counts": {
+        "optimal": 288
+      },
+      "spec_sha256": "0d65229e89278a28f6ecd0ad08dee1831822e2e890665fca86abf924cc5d6787"
+    },
+    {
+      "bess_kwh": 0.0,
+      "bess_topology": "none",
+      "config_sha256": "d82e02886cc62b7770b77c1844515bd09323f46cd1454ca5404dd6db2e219bdc",
+      "controller": "fixed_threshold",
+      "forecaster": "persistence",
+      "n_steps": 288,
+      "optimiser_fallback_events_n": 0,
+      "runtime_s": 2.036,
+      "scenario": "hot_evening",
+      "seed": 20261207,
+      "solver_status_counts": {
+        "optimal": 288
+      },
+      "spec_sha256": "0a137d53a86828b6a7a714d579d3de83407dd16645703af15333c594dc3a7f4e"
+    },
+    {
+      "bess_kwh": 0.0,
+      "bess_topology": "none",
+      "config_sha256": "d82e02886cc62b7770b77c1844515bd09323f46cd1454ca5404dd6db2e219bdc",
+      "controller": "tariff_dr",
+      "forecaster": "persistence",
+      "n_steps": 288,
+      "optimiser_fallback_events_n": 0,
+      "runtime_s": 2.673,
+      "scenario": "hot_evening",
+      "seed": 20261207,
+      "solver_status_counts": {
+        "optimal": 288
+      },
+      "spec_sha256": "d70134ba80aeb5dcde1110eff2dfd2417db2602fea6eea3925421db11848608d"
+    },
+    {
+      "bess_kwh": 0.0,
+      "bess_topology": "none",
+      "config_sha256": "d82e02886cc62b7770b77c1844515bd09323f46cd1454ca5404dd6db2e219bdc",
+      "controller": "battery_only",
+      "forecaster": "persistence",
+      "n_steps": 288,
+      "optimiser_fallback_events_n": 0,
+      "runtime_s": 1.945,
+      "scenario": "hot_evening",
+      "seed": 20261207,
+      "solver_status_counts": {
+        "optimal": 288
+      },
+      "spec_sha256": "304e327a059633fed0d48e0cc5c7c5307e0ff38bc8d9ac8bcb4e31eea9722b6e"
+    },
+    {
+      "bess_kwh": 0.0,
+      "bess_topology": "none",
+      "config_sha256": "d82e02886cc62b7770b77c1844515bd09323f46cd1454ca5404dd6db2e219bdc",
+      "controller": "dt_guardian",
+      "forecaster": "quantile_gbm",
+      "n_steps": 288,
+      "optimiser_fallback_events_n": 0,
+      "runtime_s": 142.734,
+      "scenario": "hot_evening",
+      "seed": 20261207,
+      "solver_status_counts": {
+        "optimal": 288
+      },
+      "spec_sha256": "f3bf34e5181c72b224325460142d05a649ae0a7fac90412db2d69ff12fb6097e"
+    },
+    {
+      "bess_kwh": 0.0,
+      "bess_topology": "none",
+      "config_sha256": "d82e02886cc62b7770b77c1844515bd09323f46cd1454ca5404dd6db2e219bdc",
+      "controller": "oracle",
+      "forecaster": "oracle",
+      "n_steps": 288,
+      "optimiser_fallback_events_n": 0,
+      "runtime_s": 225.783,
+      "scenario": "hot_evening",
+      "seed": 20261207,
+      "solver_status_counts": {
+        "optimal": 288
+      },
+      "spec_sha256": "efa8b7068e03a065c11e260fb36bbb0b7feb7836d423da49616a4e223ccdff2f"
+    },
+    {
+      "bess_kwh": 0.0,
+      "bess_topology": "none",
+      "config_sha256": "d82e02886cc62b7770b77c1844515bd09323f46cd1454ca5404dd6db2e219bdc",
+      "controller": "dtg_no_uncertainty",
+      "forecaster": "quantile_gbm",
+      "n_steps": 288,
+      "optimiser_fallback_events_n": 0,
+      "runtime_s": 135.882,
+      "scenario": "hot_evening",
+      "seed": 20261207,
+      "solver_status_counts": {
+        "optimal": 288
+      },
+      "spec_sha256": "27fd54e99882eccf559af41a254a1a5cb816fec68e2b378c97ab6db2a0740a07"
+    },
+    {
+      "bess_kwh": 0.0,
+      "bess_topology": "none",
+      "config_sha256": "d82e02886cc62b7770b77c1844515bd09323f46cd1454ca5404dd6db2e219bdc",
+      "controller": "dtg_no_fairness",
+      "forecaster": "quantile_gbm",
+      "n_steps": 288,
+      "optimiser_fallback_events_n": 0,
+      "runtime_s": 147.452,
+      "scenario": "hot_evening",
+      "seed": 20261207,
+      "solver_status_counts": {
+        "optimal": 288
+      },
+      "spec_sha256": "30ccdb7e1346cc14734f90c396640d6b1663ca5b7ea6d6d5a85fce1dc4dbf68c"
+    },
+    {
+      "bess_kwh": 0.0,
+      "bess_topology": "none",
+      "config_sha256": "d82e02886cc62b7770b77c1844515bd09323f46cd1454ca5404dd6db2e219bdc",
+      "controller": "stochastic_mpc",
+      "forecaster": "quantile_gbm",
+      "n_steps": 288,
+      "optimiser_fallback_events_n": 0,
+      "runtime_s": 1397.368,
+      "scenario": "hot_evening",
+      "seed": 20261207,
+      "solver_status_counts": {
+        "optimal": 288
+      },
+      "spec_sha256": "83fb331115af426c6fbb7c32bda95a6529e14b0a087bcae684e464953155ed80"
+    },
+    {
+      "bess_kwh": 0.0,
+      "bess_topology": "none",
+      "config_sha256": "d82e02886cc62b7770b77c1844515bd09323f46cd1454ca5404dd6db2e219bdc",
+      "controller": "no_control",
+      "forecaster": "persistence",
+      "n_steps": 1248,
+      "optimiser_fallback_events_n": 0,
+      "runtime_s": 26.38,
+      "scenario": "heatwave_2024",
+      "seed": 20261207,
+      "solver_status_counts": {
+        "optimal": 1248
+      },
+      "spec_sha256": "4f8a32fdf7016dc8ec0502b47000b577c7609a058874610e94dcdb1237fae236"
+    },
+    {
+      "bess_kwh": 0.0,
+      "bess_topology": "none",
+      "config_sha256": "d82e02886cc62b7770b77c1844515bd09323f46cd1454ca5404dd6db2e219bdc",
+      "controller": "fixed_threshold",
+      "forecaster": "persistence",
+      "n_steps": 1248,
+      "optimiser_fallback_events_n": 0,
+      "runtime_s": 15.459,
+      "scenario": "heatwave_2024",
+      "seed": 20261207,
+      "solver_status_counts": {
+        "optimal": 1248
+      },
+      "spec_sha256": "ea711c8a0523b0bd5ad19262949ad36a5febbc93f7ee09459ca87965c4f3bef8"
+    },
+    {
+      "bess_kwh": 0.0,
+      "bess_topology": "none",
+      "config_sha256": "d82e02886cc62b7770b77c1844515bd09323f46cd1454ca5404dd6db2e219bdc",
+      "controller": "tariff_dr",
+      "forecaster": "persistence",
+      "n_steps": 1248,
+      "optimiser_fallback_events_n": 0,
+      "runtime_s": 17.629,
+      "scenario": "heatwave_2024",
+      "seed": 20261207,
+      "solver_status_counts": {
+        "optimal": 1248
+      },
+      "spec_sha256": "be69ecc76817992cba820e2629d415de1a2b81ebb7f515f788545fb5be1a33b7"
+    },
+    {
+      "bess_kwh": 0.0,
+      "bess_topology": "none",
+      "config_sha256": "d82e02886cc62b7770b77c1844515bd09323f46cd1454ca5404dd6db2e219bdc",
+      "controller": "battery_only",
+      "forecaster": "persistence",
+      "n_steps": 1248,
+      "optimiser_fallback_events_n": 0,
+      "runtime_s": 11.988,
+      "scenario": "heatwave_2024",
+      "seed": 20261207,
+      "solver_status_counts": {
+        "optimal": 1248
+      },
+      "spec_sha256": "79c27113b0fd698c9be46a8edd1f83652641a2cd1a79ba698c1f3d4a33a59b1c"
+    },
+    {
+      "bess_kwh": 0.0,
+      "bess_topology": "none",
+      "config_sha256": "d82e02886cc62b7770b77c1844515bd09323f46cd1454ca5404dd6db2e219bdc",
+      "controller": "dt_guardian",
+      "forecaster": "quantile_gbm",
+      "n_steps": 1248,
+      "optimiser_fallback_events_n": 0,
+      "runtime_s": 712.898,
+      "scenario": "heatwave_2024",
+      "seed": 20261207,
+      "solver_status_counts": {
+        "optimal": 1248
+      },
+      "spec_sha256": "52b252707a62c12c008e7cbbefe2b25d31b6b8a362d8f33ad6f78a4f418b1558"
+    },
+    {
+      "bess_kwh": 0.0,
+      "bess_topology": "none",
+      "config_sha256": "d82e02886cc62b7770b77c1844515bd09323f46cd1454ca5404dd6db2e219bdc",
+      "controller": "oracle",
+      "forecaster": "oracle",
+      "n_steps": 1248,
+      "optimiser_fallback_events_n": 0,
+      "runtime_s": 727.534,
+      "scenario": "heatwave_2024",
+      "seed": 20261207,
+      "solver_status_counts": {
+        "optimal": 1248
+      },
+      "spec_sha256": "bca8068291a7a7927c266b8adfed161ec1fb9579e3be6351b3fa33d17187952d"
+    },
+    {
+      "bess_kwh": 0.0,
+      "bess_topology": "none",
+      "config_sha256": "d82e02886cc62b7770b77c1844515bd09323f46cd1454ca5404dd6db2e219bdc",
+      "controller": "dtg_no_uncertainty",
+      "forecaster": "quantile_gbm",
+      "n_steps": 1248,
+      "optimiser_fallback_events_n": 0,
+      "runtime_s": 776.468,
+      "scenario": "heatwave_2024",
+      "seed": 20261207,
+      "solver_status_counts": {
+        "optimal": 1248
+      },
+      "spec_sha256": "8ece188f50399a57805888a302311b0df6cc6b1048dbcb49c9a26313e7e7b517"
+    },
+    {
+      "bess_kwh": 0.0,
+      "bess_topology": "none",
+      "config_sha256": "d82e02886cc62b7770b77c1844515bd09323f46cd1454ca5404dd6db2e219bdc",
+      "controller": "dtg_no_fairness",
+      "forecaster": "quantile_gbm",
+      "n_steps": 1248,
+      "optimiser_fallback_events_n": 0,
+      "runtime_s": 771.257,
+      "scenario": "heatwave_2024",
+      "seed": 20261207,
+      "solver_status_counts": {
+        "optimal": 1248
+      },
+      "spec_sha256": "16161595032083eadee3f6265104590b1114f05bb07cf2e986e8e9ca7a2dfa8d"
+    },
+    {
+      "bess_kwh": 0.0,
+      "bess_topology": "none",
+      "config_sha256": "d82e02886cc62b7770b77c1844515bd09323f46cd1454ca5404dd6db2e219bdc",
+      "controller": "stochastic_mpc",
+      "forecaster": "quantile_gbm",
+      "n_steps": 1248,
+      "optimiser_fallback_events_n": 0,
+      "runtime_s": 4556.852,
+      "scenario": "heatwave_2024",
+      "seed": 20261207,
+      "solver_status_counts": {
+        "optimal": 1248
+      },
+      "spec_sha256": "57489375906757c77625fb3640608e5114d1988661be98e6ebf4e71a0bd199d7"
+    },
+    {
+      "bess_kwh": 100.0,
+      "bess_topology": "critical_bus",
+      "config_sha256": "bbbfd7a8d8933cca5f1391b74b7fbd2a84a0b177ea7c9d776aa4578535ccb9b1",
+      "controller": "no_control",
+      "forecaster": "persistence",
+      "n_steps": 288,
+      "optimiser_fallback_events_n": 0,
+      "runtime_s": 4.021,
+      "scenario": "outage_2h",
+      "seed": 20261207,
+      "solver_status_counts": {
+        "optimal": 288
+      },
+      "spec_sha256": "3ab0684d765b7af9a84582874324a52227bcc752f4f9e026f79de20da8792c4f"
+    },
+    {
+      "bess_kwh": 100.0,
+      "bess_topology": "critical_bus",
+      "config_sha256": "bbbfd7a8d8933cca5f1391b74b7fbd2a84a0b177ea7c9d776aa4578535ccb9b1",
+      "controller": "fixed_threshold",
+      "forecaster": "persistence",
+      "n_steps": 288,
+      "optimiser_fallback_events_n": 0,
+      "runtime_s": 2.178,
+      "scenario": "outage_2h",
+      "seed": 20261207,
+      "solver_status_counts": {
+        "optimal": 288
+      },
+      "spec_sha256": "853cec1563c4b63894d1b0567f8494696b0c5739194e1a87f72aa55bf0c30003"
+    },
+    {
+      "bess_kwh": 100.0,
+      "bess_topology": "critical_bus",
+      "config_sha256": "bbbfd7a8d8933cca5f1391b74b7fbd2a84a0b177ea7c9d776aa4578535ccb9b1",
+      "controller": "tariff_dr",
+      "forecaster": "persistence",
+      "n_steps": 288,
+      "optimiser_fallback_events_n": 0,
+      "runtime_s": 3.443,
+      "scenario": "outage_2h",
+      "seed": 20261207,
+      "solver_status_counts": {
+        "optimal": 288
+      },
+      "spec_sha256": "d1b0af25d354f7677737f7187660ba59951bd34b2aed934853ba4f81ce83378e"
+    },
+    {
+      "bess_kwh": 100.0,
+      "bess_topology": "critical_bus",
+      "config_sha256": "bbbfd7a8d8933cca5f1391b74b7fbd2a84a0b177ea7c9d776aa4578535ccb9b1",
+      "controller": "battery_only",
+      "forecaster": "persistence",
+      "n_steps": 288,
+      "optimiser_fallback_events_n": 0,
+      "runtime_s": 4.677,
+      "scenario": "outage_2h",
+      "seed": 20261207,
+      "solver_status_counts": {
+        "optimal": 288
+      },
+      "spec_sha256": "430d26d8cee8ae5a7b8dc7d2da7345c9c5806a7ca491aab18dc2ab253a75481f"
+    },
+    {
+      "bess_kwh": 100.0,
+      "bess_topology": "critical_bus",
+      "config_sha256": "bbbfd7a8d8933cca5f1391b74b7fbd2a84a0b177ea7c9d776aa4578535ccb9b1",
+      "controller": "dt_guardian",
+      "forecaster": "quantile_gbm",
+      "n_steps": 288,
+      "optimiser_fallback_events_n": 0,
+      "runtime_s": 153.468,
+      "scenario": "outage_2h",
+      "seed": 20261207,
+      "solver_status_counts": {
+        "no_supply": 24,
+        "optimal": 264
+      },
+      "spec_sha256": "7cc1ee36fd7c666b5f66002eac36a833630fa9be942f8d0493180a767856cd15"
+    },
+    {
+      "bess_kwh": 100.0,
+      "bess_topology": "critical_bus",
+      "config_sha256": "bbbfd7a8d8933cca5f1391b74b7fbd2a84a0b177ea7c9d776aa4578535ccb9b1",
+      "controller": "oracle",
+      "forecaster": "oracle",
+      "n_steps": 288,
+      "optimiser_fallback_events_n": 0,
+      "runtime_s": 143.39,
+      "scenario": "outage_2h",
+      "seed": 20261207,
+      "solver_status_counts": {
+        "no_supply": 24,
+        "optimal": 264
+      },
+      "spec_sha256": "9a2b0bb10958354ed2e70afb0ccb8fd969713c4aa200755c493695454dcd0853"
+    },
+    {
+      "bess_kwh": 100.0,
+      "bess_topology": "critical_bus",
+      "config_sha256": "bbbfd7a8d8933cca5f1391b74b7fbd2a84a0b177ea7c9d776aa4578535ccb9b1",
+      "controller": "dtg_no_uncertainty",
+      "forecaster": "quantile_gbm",
+      "n_steps": 288,
+      "optimiser_fallback_events_n": 0,
+      "runtime_s": 152.841,
+      "scenario": "outage_2h",
+      "seed": 20261207,
+      "solver_status_counts": {
+        "no_supply": 24,
+        "optimal": 264
+      },
+      "spec_sha256": "3a80da58b032ee7625bc83df7ff0407f22f6830f6cc8e760b9083b091d1620bc"
+    },
+    {
+      "bess_kwh": 100.0,
+      "bess_topology": "critical_bus",
+      "config_sha256": "bbbfd7a8d8933cca5f1391b74b7fbd2a84a0b177ea7c9d776aa4578535ccb9b1",
+      "controller": "dtg_no_fairness",
+      "forecaster": "quantile_gbm",
+      "n_steps": 288,
+      "optimiser_fallback_events_n": 0,
+      "runtime_s": 150.828,
+      "scenario": "outage_2h",
+      "seed": 20261207,
+      "solver_status_counts": {
+        "no_supply": 24,
+        "optimal": 264
+      },
+      "spec_sha256": "f6676e3467f92c64815cc9e142f40ae95725050ee973322b77fdb5d3d5770c3a"
+    },
+    {
+      "bess_kwh": 100.0,
+      "bess_topology": "critical_bus",
+      "config_sha256": "bbbfd7a8d8933cca5f1391b74b7fbd2a84a0b177ea7c9d776aa4578535ccb9b1",
+      "controller": "stochastic_mpc",
+      "forecaster": "quantile_gbm",
+      "n_steps": 288,
+      "optimiser_fallback_events_n": 0,
+      "runtime_s": 1237.237,
+      "scenario": "outage_2h",
+      "seed": 20261207,
+      "solver_status_counts": {
+        "no_supply": 24,
+        "optimal": 264
+      },
+      "spec_sha256": "99a220663ac1871446070e97a2fa0df84664523a0da94566e94b82c4143c41c6"
+    },
+    {
+      "bess_kwh": 0.0,
+      "bess_topology": "none",
+      "config_sha256": "4cd03ff32b11df653fa7f05db1d2f70487fc9456df04e3d43c8bb4d7e6de3b94",
+      "controller": "no_control",
+      "forecaster": "persistence",
+      "n_steps": 288,
+      "optimiser_fallback_events_n": 0,
+      "runtime_s": 2.67,
+      "scenario": "legacy_dt",
+      "seed": 20261207,
+      "solver_status_counts": {
+        "optimal": 288
+      },
+      "spec_sha256": "6745cac45481b22f05ff53eef731eeab1f9ba25905fe19ea2d4a8e882ddfe93f"
+    },
+    {
+      "bess_kwh": 0.0,
+      "bess_topology": "none",
+      "config_sha256": "4cd03ff32b11df653fa7f05db1d2f70487fc9456df04e3d43c8bb4d7e6de3b94",
+      "controller": "fixed_threshold",
+      "forecaster": "persistence",
+      "n_steps": 288,
+      "optimiser_fallback_events_n": 0,
+      "runtime_s": 4.247,
+      "scenario": "legacy_dt",
+      "seed": 20261207,
+      "solver_status_counts": {
+        "optimal": 288
+      },
+      "spec_sha256": "a74578b07ea5ed5ebeace4f8bebc2ad899647c184cf1f2db7c5f8cc8e3bb82d8"
+    },
+    {
+      "bess_kwh": 0.0,
+      "bess_topology": "none",
+      "config_sha256": "4cd03ff32b11df653fa7f05db1d2f70487fc9456df04e3d43c8bb4d7e6de3b94",
+      "controller": "tariff_dr",
+      "forecaster": "persistence",
+      "n_steps": 288,
+      "optimiser_fallback_events_n": 0,
+      "runtime_s": 3.498,
+      "scenario": "legacy_dt",
+      "seed": 20261207,
+      "solver_status_counts": {
+        "optimal": 288
+      },
+      "spec_sha256": "1feaf66bfea3163bc1293157af3a9f2e829d3f2cd9eb31973b2f6ca690380cf4"
+    },
+    {
+      "bess_kwh": 0.0,
+      "bess_topology": "none",
+      "config_sha256": "4cd03ff32b11df653fa7f05db1d2f70487fc9456df04e3d43c8bb4d7e6de3b94",
+      "controller": "battery_only",
+      "forecaster": "persistence",
+      "n_steps": 288,
+      "optimiser_fallback_events_n": 0,
+      "runtime_s": 2.358,
+      "scenario": "legacy_dt",
+      "seed": 20261207,
+      "solver_status_counts": {
+        "optimal": 288
+      },
+      "spec_sha256": "60b5eef52c4353314d45e4c361368f38f18cf53a2dfe574fe2906698c948b733"
+    },
+    {
+      "bess_kwh": 0.0,
+      "bess_topology": "none",
+      "config_sha256": "4cd03ff32b11df653fa7f05db1d2f70487fc9456df04e3d43c8bb4d7e6de3b94",
+      "controller": "dt_guardian",
+      "forecaster": "quantile_gbm",
+      "n_steps": 288,
+      "optimiser_fallback_events_n": 128,
+      "runtime_s": 3909.784,
+      "scenario": "legacy_dt",
+      "seed": 20261207,
+      "solver_status_counts": {
+        "fallback_greedy": 128,
+        "optimal": 4,
+        "thermal_unverified": 156
+      },
+      "spec_sha256": "acded8444b6ab750a5243ebdf75ebb1ae00dd14d9d5ffffa182eb54b7cb1def8"
+    },
+    {
+      "bess_kwh": 0.0,
+      "bess_topology": "none",
+      "config_sha256": "4cd03ff32b11df653fa7f05db1d2f70487fc9456df04e3d43c8bb4d7e6de3b94",
+      "controller": "oracle",
+      "forecaster": "oracle",
+      "n_steps": 288,
+      "optimiser_fallback_events_n": 135,
+      "runtime_s": 3219.664,
+      "scenario": "legacy_dt",
+      "seed": 20261207,
+      "solver_status_counts": {
+        "fallback_greedy": 135,
+        "optimal": 87,
+        "thermal_unverified": 66
+      },
+      "spec_sha256": "c2e6c491b9e9360bf181ad79c82ab56a169325b54d79a04f5ff8b368201779ef"
+    },
+    {
+      "bess_kwh": 0.0,
+      "bess_topology": "none",
+      "config_sha256": "4cd03ff32b11df653fa7f05db1d2f70487fc9456df04e3d43c8bb4d7e6de3b94",
+      "controller": "dtg_no_uncertainty",
+      "forecaster": "quantile_gbm",
+      "n_steps": 288,
+      "optimiser_fallback_events_n": 0,
+      "runtime_s": 534.756,
+      "scenario": "legacy_dt",
+      "seed": 20261207,
+      "solver_status_counts": {
+        "optimal": 183,
+        "thermal_unverified": 105
+      },
+      "spec_sha256": "043b460bd4557e4a5c5a55c108f9b1d493fcb82cf5a88c292ef343236a1b7f73"
+    },
+    {
+      "bess_kwh": 0.0,
+      "bess_topology": "none",
+      "config_sha256": "4cd03ff32b11df653fa7f05db1d2f70487fc9456df04e3d43c8bb4d7e6de3b94",
+      "controller": "dtg_no_fairness",
+      "forecaster": "quantile_gbm",
+      "n_steps": 288,
+      "optimiser_fallback_events_n": 54,
+      "runtime_s": 2518.016,
+      "scenario": "legacy_dt",
+      "seed": 20261207,
+      "solver_status_counts": {
+        "fallback_greedy": 54,
+        "optimal": 4,
+        "thermal_unverified": 230
+      },
+      "spec_sha256": "f903a572913a0b7c13c89b8eb30afb0fcc2950509e69372502508419cd02e188"
+    },
+    {
+      "bess_kwh": 0.0,
+      "bess_topology": "none",
+      "config_sha256": "4cd03ff32b11df653fa7f05db1d2f70487fc9456df04e3d43c8bb4d7e6de3b94",
+      "controller": "stochastic_mpc",
+      "forecaster": "quantile_gbm",
+      "n_steps": 288,
+      "optimiser_fallback_events_n": 179,
+      "runtime_s": 11582.767,
+      "scenario": "legacy_dt",
+      "seed": 20261207,
+      "solver_status_counts": {
+        "fallback_greedy": 179,
+        "thermal_unverified": 109
+      },
+      "spec_sha256": "954e670492734a748888e7bf235f1ad39f7b2e6a1e56153b25b8250df5281de9"
+    },
+    {
+      "bess_kwh": 0.0,
+      "bess_topology": "none",
+      "config_sha256": "a5c9273c9b2daf3dc1564b176f320d7ceb0527a5d002e0d163cce26b5ba89e6e",
+      "controller": "no_control",
+      "forecaster": "persistence",
+      "n_steps": 288,
+      "optimiser_fallback_events_n": 0,
+      "runtime_s": 2.459,
+      "scenario": "overloaded_1p5",
+      "seed": 20261207,
+      "solver_status_counts": {
+        "optimal": 288
+      },
+      "spec_sha256": "9dc11a71adcf32656ac415777a5da43ea7ef62c7a16b70ed36a31143015958cc"
+    },
+    {
+      "bess_kwh": 0.0,
+      "bess_topology": "none",
+      "config_sha256": "a5c9273c9b2daf3dc1564b176f320d7ceb0527a5d002e0d163cce26b5ba89e6e",
+      "controller": "fixed_threshold",
+      "forecaster": "persistence",
+      "n_steps": 288,
+      "optimiser_fallback_events_n": 0,
+      "runtime_s": 3.502,
+      "scenario": "overloaded_1p5",
+      "seed": 20261207,
+      "solver_status_counts": {
+        "optimal": 288
+      },
+      "spec_sha256": "424ebc4e61d4e06aeea1553f39afaf6c925478c992788c036e0f6957a1bb21cf"
+    },
+    {
+      "bess_kwh": 0.0,
+      "bess_topology": "none",
+      "config_sha256": "a5c9273c9b2daf3dc1564b176f320d7ceb0527a5d002e0d163cce26b5ba89e6e",
+      "controller": "tariff_dr",
+      "forecaster": "persistence",
+      "n_steps": 288,
+      "optimiser_fallback_events_n": 0,
+      "runtime_s": 4.159,
+      "scenario": "overloaded_1p5",
+      "seed": 20261207,
+      "solver_status_counts": {
+        "optimal": 288
+      },
+      "spec_sha256": "f814b73883a98e6fda05c2431723ad766c41f95f005fb2b159a3e2883874db34"
+    },
+    {
+      "bess_kwh": 0.0,
+      "bess_topology": "none",
+      "config_sha256": "a5c9273c9b2daf3dc1564b176f320d7ceb0527a5d002e0d163cce26b5ba89e6e",
+      "controller": "battery_only",
+      "forecaster": "persistence",
+      "n_steps": 288,
+      "optimiser_fallback_events_n": 0,
+      "runtime_s": 2.739,
+      "scenario": "overloaded_1p5",
+      "seed": 20261207,
+      "solver_status_counts": {
+        "optimal": 288
+      },
+      "spec_sha256": "4ae29749c4b95902777ccbc03dc7733a9db02f0758b75a6a7c47bf067f365660"
+    },
+    {
+      "bess_kwh": 0.0,
+      "bess_topology": "none",
+      "config_sha256": "a5c9273c9b2daf3dc1564b176f320d7ceb0527a5d002e0d163cce26b5ba89e6e",
+      "controller": "dt_guardian",
+      "forecaster": "quantile_gbm",
+      "n_steps": 288,
+      "optimiser_fallback_events_n": 1,
+      "runtime_s": 378.268,
+      "scenario": "overloaded_1p5",
+      "seed": 20261207,
+      "solver_status_counts": {
+        "fallback_greedy": 1,
+        "optimal": 253,
+        "thermal_unverified": 34
+      },
+      "spec_sha256": "37541accdc866fc02f4d3a8f87fcebf10843405e9864519aeac445176ebfee19"
+    },
+    {
+      "bess_kwh": 0.0,
+      "bess_topology": "none",
+      "config_sha256": "a5c9273c9b2daf3dc1564b176f320d7ceb0527a5d002e0d163cce26b5ba89e6e",
+      "controller": "oracle",
+      "forecaster": "oracle",
+      "n_steps": 288,
+      "optimiser_fallback_events_n": 71,
+      "runtime_s": 1815.835,
+      "scenario": "overloaded_1p5",
+      "seed": 20261207,
+      "solver_status_counts": {
+        "fallback_greedy": 71,
+        "optimal": 216,
+        "thermal_unverified": 1
+      },
+      "spec_sha256": "d7bd7605ced53804fa7a444da4abe4f773044aabad0cf3c5f83783b4632c37bc"
+    },
+    {
+      "bess_kwh": 0.0,
+      "bess_topology": "none",
+      "config_sha256": "a5c9273c9b2daf3dc1564b176f320d7ceb0527a5d002e0d163cce26b5ba89e6e",
+      "controller": "dtg_no_uncertainty",
+      "forecaster": "quantile_gbm",
+      "n_steps": 288,
+      "optimiser_fallback_events_n": 0,
+      "runtime_s": 277.023,
+      "scenario": "overloaded_1p5",
+      "seed": 20261207,
+      "solver_status_counts": {
+        "optimal": 288
+      },
+      "spec_sha256": "f15c40a4522d5957bc015ac180bdec2f319b5bbf1ebd4d887e3a59027ab9bca6"
+    },
+    {
+      "bess_kwh": 0.0,
+      "bess_topology": "none",
+      "config_sha256": "a5c9273c9b2daf3dc1564b176f320d7ceb0527a5d002e0d163cce26b5ba89e6e",
+      "controller": "dtg_no_fairness",
+      "forecaster": "quantile_gbm",
+      "n_steps": 288,
+      "optimiser_fallback_events_n": 1,
+      "runtime_s": 371.713,
+      "scenario": "overloaded_1p5",
+      "seed": 20261207,
+      "solver_status_counts": {
+        "fallback_greedy": 1,
+        "optimal": 252,
+        "thermal_unverified": 35
+      },
+      "spec_sha256": "ad4e902449c54d43580d9cbe6c000b04c6a6a9adf637212413712c6b5351148d"
+    },
+    {
+      "bess_kwh": 0.0,
+      "bess_topology": "none",
+      "config_sha256": "a5c9273c9b2daf3dc1564b176f320d7ceb0527a5d002e0d163cce26b5ba89e6e",
+      "controller": "stochastic_mpc",
+      "forecaster": "quantile_gbm",
+      "n_steps": 288,
+      "optimiser_fallback_events_n": 13,
+      "runtime_s": 3280.124,
+      "scenario": "overloaded_1p5",
+      "seed": 20261207,
+      "solver_status_counts": {
+        "fallback_greedy": 13,
+        "optimal": 214,
+        "thermal_unverified": 61
+      },
+      "spec_sha256": "bd7164eb5acb4c53d93a59f43b46ce411e23b4a67eeff37680c8e897eaef12d5"
+    },
+    {
+      "bess_kwh": 0.0,
+      "bess_topology": "none",
+      "config_sha256": "d82e02886cc62b7770b77c1844515bd09323f46cd1454ca5404dd6db2e219bdc",
+      "controller": "no_control",
+      "forecaster": "persistence",
+      "n_steps": 288,
+      "optimiser_fallback_events_n": 0,
+      "runtime_s": 2.77,
+      "scenario": "forecast_miss_4C",
+      "seed": 20261207,
+      "solver_status_counts": {
+        "optimal": 288
+      },
+      "spec_sha256": "c3e091d34122ade5066ddd4dc53a4c926b046618bd5f7b9c156b9cb78648f1a8"
+    },
+    {
+      "bess_kwh": 0.0,
+      "bess_topology": "none",
+      "config_sha256": "d82e02886cc62b7770b77c1844515bd09323f46cd1454ca5404dd6db2e219bdc",
+      "controller": "fixed_threshold",
+      "forecaster": "persistence",
+      "n_steps": 288,
+      "optimiser_fallback_events_n": 0,
+      "runtime_s": 3.191,
+      "scenario": "forecast_miss_4C",
+      "seed": 20261207,
+      "solver_status_counts": {
+        "optimal": 288
+      },
+      "spec_sha256": "f532c5b3ddeb7b65ce1a1733d5d929e8bd871c802dbc1a64e7161eae976ccf54"
+    },
+    {
+      "bess_kwh": 0.0,
+      "bess_topology": "none",
+      "config_sha256": "d82e02886cc62b7770b77c1844515bd09323f46cd1454ca5404dd6db2e219bdc",
+      "controller": "tariff_dr",
+      "forecaster": "persistence",
+      "n_steps": 288,
+      "optimiser_fallback_events_n": 0,
+      "runtime_s": 3.51,
+      "scenario": "forecast_miss_4C",
+      "seed": 20261207,
+      "solver_status_counts": {
+        "optimal": 288
+      },
+      "spec_sha256": "1077b6e6ae68bc63e382b82abd080601be73b2a7c8f44978b5136c49ab96d738"
+    },
+    {
+      "bess_kwh": 0.0,
+      "bess_topology": "none",
+      "config_sha256": "d82e02886cc62b7770b77c1844515bd09323f46cd1454ca5404dd6db2e219bdc",
+      "controller": "battery_only",
+      "forecaster": "persistence",
+      "n_steps": 288,
+      "optimiser_fallback_events_n": 0,
+      "runtime_s": 2.614,
+      "scenario": "forecast_miss_4C",
+      "seed": 20261207,
+      "solver_status_counts": {
+        "optimal": 288
+      },
+      "spec_sha256": "e4b2e9a855272723037f76d024de7e65627b16e648479f11255dba951196c4f9"
+    },
+    {
+      "bess_kwh": 0.0,
+      "bess_topology": "none",
+      "config_sha256": "d82e02886cc62b7770b77c1844515bd09323f46cd1454ca5404dd6db2e219bdc",
+      "controller": "dt_guardian",
+      "forecaster": "quantile_gbm",
+      "n_steps": 288,
+      "optimiser_fallback_events_n": 0,
+      "runtime_s": 229.185,
+      "scenario": "forecast_miss_4C",
+      "seed": 20261207,
+      "solver_status_counts": {
+        "optimal": 288
+      },
+      "spec_sha256": "c1713a8574b82462363d277d292519b7e2bd37d3e475c1d8cdbfcda3408d5f4d"
+    },
+    {
+      "bess_kwh": 0.0,
+      "bess_topology": "none",
+      "config_sha256": "d82e02886cc62b7770b77c1844515bd09323f46cd1454ca5404dd6db2e219bdc",
+      "controller": "oracle",
+      "forecaster": "oracle",
+      "n_steps": 288,
+      "optimiser_fallback_events_n": 0,
+      "runtime_s": 169.22,
+      "scenario": "forecast_miss_4C",
+      "seed": 20261207,
+      "solver_status_counts": {
+        "optimal": 288
+      },
+      "spec_sha256": "ec1d112adca67d0cecb27acea0b7a9fd1d78bb57f74763938f780fdbcbb0d19b"
+    },
+    {
+      "bess_kwh": 0.0,
+      "bess_topology": "none",
+      "config_sha256": "d82e02886cc62b7770b77c1844515bd09323f46cd1454ca5404dd6db2e219bdc",
+      "controller": "dtg_no_uncertainty",
+      "forecaster": "quantile_gbm",
+      "n_steps": 288,
+      "optimiser_fallback_events_n": 0,
+      "runtime_s": 159.69,
+      "scenario": "forecast_miss_4C",
+      "seed": 20261207,
+      "solver_status_counts": {
+        "optimal": 288
+      },
+      "spec_sha256": "8a464eeb35e929f30f97e9bd7c2e1437722c2cf37a1f2e780399901bf67b2ab3"
+    },
+    {
+      "bess_kwh": 0.0,
+      "bess_topology": "none",
+      "config_sha256": "d82e02886cc62b7770b77c1844515bd09323f46cd1454ca5404dd6db2e219bdc",
+      "controller": "dtg_no_fairness",
+      "forecaster": "quantile_gbm",
+      "n_steps": 288,
+      "optimiser_fallback_events_n": 0,
+      "runtime_s": 199.139,
+      "scenario": "forecast_miss_4C",
+      "seed": 20261207,
+      "solver_status_counts": {
+        "optimal": 288
+      },
+      "spec_sha256": "e7a72d1434c6d26bdee4fd7407cdc665bd8b30045915fd222c017d51fc93e866"
+    },
+    {
+      "bess_kwh": 0.0,
+      "bess_topology": "none",
+      "config_sha256": "d82e02886cc62b7770b77c1844515bd09323f46cd1454ca5404dd6db2e219bdc",
+      "controller": "stochastic_mpc",
+      "forecaster": "quantile_gbm",
+      "n_steps": 288,
+      "optimiser_fallback_events_n": 0,
+      "runtime_s": 1532.885,
+      "scenario": "forecast_miss_4C",
+      "seed": 20261207,
+      "solver_status_counts": {
+        "optimal": 288
+      },
+      "spec_sha256": "17f58cbdca316322fe84233c547a5c74770b23341a643299c09041f3acbc8d66"
+    },
+    {
+      "bess_kwh": 100.0,
+      "bess_topology": "critical_bus",
+      "config_sha256": "bbbfd7a8d8933cca5f1391b74b7fbd2a84a0b177ea7c9d776aa4578535ccb9b1",
+      "controller": "no_control",
+      "forecaster": "persistence",
+      "n_steps": 288,
+      "optimiser_fallback_events_n": 0,
+      "runtime_s": 3.826,
+      "scenario": "outage_4h",
+      "seed": 20261207,
+      "solver_status_counts": {
+        "optimal": 288
+      },
+      "spec_sha256": "777a8163baed3b4e86a480942259bc5d1b75dce5502042b93a637af777d228f0"
+    },
+    {
+      "bess_kwh": 100.0,
+      "bess_topology": "critical_bus",
+      "config_sha256": "bbbfd7a8d8933cca5f1391b74b7fbd2a84a0b177ea7c9d776aa4578535ccb9b1",
+      "controller": "fixed_threshold",
+      "forecaster": "persistence",
+      "n_steps": 288,
+      "optimiser_fallback_events_n": 0,
+      "runtime_s": 2.425,
+      "scenario": "outage_4h",
+      "seed": 20261207,
+      "solver_status_counts": {
+        "optimal": 288
+      },
+      "spec_sha256": "b4bffae08585e180742b9fee06340f8b966858e5a3ecd48df2c6c2bff2683391"
+    },
+    {
+      "bess_kwh": 100.0,
+      "bess_topology": "critical_bus",
+      "config_sha256": "bbbfd7a8d8933cca5f1391b74b7fbd2a84a0b177ea7c9d776aa4578535ccb9b1",
+      "controller": "tariff_dr",
+      "forecaster": "persistence",
+      "n_steps": 288,
+      "optimiser_fallback_events_n": 0,
+      "runtime_s": 5.475,
+      "scenario": "outage_4h",
+      "seed": 20261207,
+      "solver_status_counts": {
+        "optimal": 288
+      },
+      "spec_sha256": "44ddad372811a81be7d75fc1cd4b0b42f7aaad7859e3af050a831be799a7f9f2"
+    },
+    {
+      "bess_kwh": 100.0,
+      "bess_topology": "critical_bus",
+      "config_sha256": "bbbfd7a8d8933cca5f1391b74b7fbd2a84a0b177ea7c9d776aa4578535ccb9b1",
+      "controller": "battery_only",
+      "forecaster": "persistence",
+      "n_steps": 288,
+      "optimiser_fallback_events_n": 0,
+      "runtime_s": 4.502,
+      "scenario": "outage_4h",
+      "seed": 20261207,
+      "solver_status_counts": {
+        "optimal": 288
+      },
+      "spec_sha256": "dd8b275283d6643123aec749f3d5daca99d27b05a874a4922c74b00f5b30414d"
+    },
+    {
+      "bess_kwh": 100.0,
+      "bess_topology": "critical_bus",
+      "config_sha256": "bbbfd7a8d8933cca5f1391b74b7fbd2a84a0b177ea7c9d776aa4578535ccb9b1",
+      "controller": "dt_guardian",
+      "forecaster": "quantile_gbm",
+      "n_steps": 288,
+      "optimiser_fallback_events_n": 0,
+      "runtime_s": 228.512,
+      "scenario": "outage_4h",
+      "seed": 20261207,
+      "solver_status_counts": {
+        "no_supply": 48,
+        "optimal": 213,
+        "thermal_unverified": 27
+      },
+      "spec_sha256": "2c3798c6ffe5f98cc299742951b9ebca424d902c9f208617b7d87c0ff77c37ce"
+    },
+    {
+      "bess_kwh": 100.0,
+      "bess_topology": "critical_bus",
+      "config_sha256": "bbbfd7a8d8933cca5f1391b74b7fbd2a84a0b177ea7c9d776aa4578535ccb9b1",
+      "controller": "oracle",
+      "forecaster": "oracle",
+      "n_steps": 288,
+      "optimiser_fallback_events_n": 0,
+      "runtime_s": 122.344,
+      "scenario": "outage_4h",
+      "seed": 20261207,
+      "solver_status_counts": {
+        "no_supply": 48,
+        "optimal": 240
+      },
+      "spec_sha256": "0e67603a220bb4a360b75ae56ab022b3f1207e8d455ff1d51babf10d5d1f92e0"
+    },
+    {
+      "bess_kwh": 100.0,
+      "bess_topology": "critical_bus",
+      "config_sha256": "bbbfd7a8d8933cca5f1391b74b7fbd2a84a0b177ea7c9d776aa4578535ccb9b1",
+      "controller": "dtg_no_uncertainty",
+      "forecaster": "quantile_gbm",
+      "n_steps": 288,
+      "optimiser_fallback_events_n": 0,
+      "runtime_s": 160.161,
+      "scenario": "outage_4h",
+      "seed": 20261207,
+      "solver_status_counts": {
+        "no_supply": 48,
+        "optimal": 240
+      },
+      "spec_sha256": "bb1db61015994fddd5be0b6da0303dce252ee64a62d0a1822cb03f129fc220a2"
+    },
+    {
+      "bess_kwh": 100.0,
+      "bess_topology": "critical_bus",
+      "config_sha256": "bbbfd7a8d8933cca5f1391b74b7fbd2a84a0b177ea7c9d776aa4578535ccb9b1",
+      "controller": "dtg_no_fairness",
+      "forecaster": "quantile_gbm",
+      "n_steps": 288,
+      "optimiser_fallback_events_n": 0,
+      "runtime_s": 219.711,
+      "scenario": "outage_4h",
+      "seed": 20261207,
+      "solver_status_counts": {
+        "no_supply": 48,
+        "optimal": 213,
+        "thermal_unverified": 27
+      },
+      "spec_sha256": "d61f85b24ad4127cd5d2cd182d7f53f8a9813fce303057b8ceb15c4b263dac5c"
+    },
+    {
+      "bess_kwh": 100.0,
+      "bess_topology": "critical_bus",
+      "config_sha256": "bbbfd7a8d8933cca5f1391b74b7fbd2a84a0b177ea7c9d776aa4578535ccb9b1",
+      "controller": "stochastic_mpc",
+      "forecaster": "quantile_gbm",
+      "n_steps": 288,
+      "optimiser_fallback_events_n": 0,
+      "runtime_s": 2415.285,
+      "scenario": "outage_4h",
+      "seed": 20261207,
+      "solver_status_counts": {
+        "no_supply": 48,
+        "optimal": 199,
+        "thermal_unverified": 41
+      },
+      "spec_sha256": "c4400a9ea3cfdb8779feab87fdf325e8a7588f188deec055ee6ed23df562a27d"
+    },
+    {
+      "bess_kwh": 100.0,
+      "bess_topology": "lv_busbar",
+      "config_sha256": "887af6b34da7d2420e8cc43aebd57256682f2b902d9e94c8f43613616b5501ef",
+      "controller": "no_control",
+      "forecaster": "persistence",
+      "n_steps": 288,
+      "optimiser_fallback_events_n": 0,
+      "runtime_s": 2.405,
+      "scenario": "outage_2h_busbar",
+      "seed": 20261207,
+      "solver_status_counts": {
+        "optimal": 288
+      },
+      "spec_sha256": "b780c407c1eec62440f8a4a742e83b5f0506993dc1e18bf9344fa4dcea0e1a66"
+    },
+    {
+      "bess_kwh": 100.0,
+      "bess_topology": "lv_busbar",
+      "config_sha256": "887af6b34da7d2420e8cc43aebd57256682f2b902d9e94c8f43613616b5501ef",
+      "controller": "fixed_threshold",
+      "forecaster": "persistence",
+      "n_steps": 288,
+      "optimiser_fallback_events_n": 0,
+      "runtime_s": 2.454,
+      "scenario": "outage_2h_busbar",
+      "seed": 20261207,
+      "solver_status_counts": {
+        "optimal": 288
+      },
+      "spec_sha256": "21bf4a38178326dcbc0ec5e9e263ec0d346f87c5d0d913916a2b44eb842f2a1f"
+    },
+    {
+      "bess_kwh": 100.0,
+      "bess_topology": "lv_busbar",
+      "config_sha256": "887af6b34da7d2420e8cc43aebd57256682f2b902d9e94c8f43613616b5501ef",
+      "controller": "tariff_dr",
+      "forecaster": "persistence",
+      "n_steps": 288,
+      "optimiser_fallback_events_n": 0,
+      "runtime_s": 4.307,
+      "scenario": "outage_2h_busbar",
+      "seed": 20261207,
+      "solver_status_counts": {
+        "optimal": 288
+      },
+      "spec_sha256": "3dc05f1d87e7871d224a246499c558b8f28ebc21505c5b64b17dd4b29df1815a"
+    },
+    {
+      "bess_kwh": 100.0,
+      "bess_topology": "lv_busbar",
+      "config_sha256": "887af6b34da7d2420e8cc43aebd57256682f2b902d9e94c8f43613616b5501ef",
+      "controller": "battery_only",
+      "forecaster": "persistence",
+      "n_steps": 288,
+      "optimiser_fallback_events_n": 0,
+      "runtime_s": 2.894,
+      "scenario": "outage_2h_busbar",
+      "seed": 20261207,
+      "solver_status_counts": {
+        "optimal": 288
+      },
+      "spec_sha256": "e1c84308d8c3c75e5ed57f22acbba836e96750f3abecdf1b8a13505e2067f9cc"
+    },
+    {
+      "bess_kwh": 100.0,
+      "bess_topology": "lv_busbar",
+      "config_sha256": "887af6b34da7d2420e8cc43aebd57256682f2b902d9e94c8f43613616b5501ef",
+      "controller": "dt_guardian",
+      "forecaster": "quantile_gbm",
+      "n_steps": 288,
+      "optimiser_fallback_events_n": 0,
+      "runtime_s": 160.025,
+      "scenario": "outage_2h_busbar",
+      "seed": 20261207,
+      "solver_status_counts": {
+        "no_supply": 24,
+        "optimal": 264
+      },
+      "spec_sha256": "014bc72be83e2ba2042a9b884b77cdecf1efa38f6a4345dab76b4098c5a8c65f"
+    },
+    {
+      "bess_kwh": 100.0,
+      "bess_topology": "lv_busbar",
+      "config_sha256": "887af6b34da7d2420e8cc43aebd57256682f2b902d9e94c8f43613616b5501ef",
+      "controller": "oracle",
+      "forecaster": "oracle",
+      "n_steps": 288,
+      "optimiser_fallback_events_n": 0,
+      "runtime_s": 144.204,
+      "scenario": "outage_2h_busbar",
+      "seed": 20261207,
+      "solver_status_counts": {
+        "no_supply": 24,
+        "optimal": 264
+      },
+      "spec_sha256": "a06ce3a0002fd6512ffc72067415c5b52d9894f4879d2392af580dd0e0ce97ce"
+    },
+    {
+      "bess_kwh": 100.0,
+      "bess_topology": "lv_busbar",
+      "config_sha256": "887af6b34da7d2420e8cc43aebd57256682f2b902d9e94c8f43613616b5501ef",
+      "controller": "dtg_no_uncertainty",
+      "forecaster": "quantile_gbm",
+      "n_steps": 288,
+      "optimiser_fallback_events_n": 0,
+      "runtime_s": 160.845,
+      "scenario": "outage_2h_busbar",
+      "seed": 20261207,
+      "solver_status_counts": {
+        "no_supply": 24,
+        "optimal": 264
+      },
+      "spec_sha256": "bb73a52c7d42db9a202ae669fa8544bd287f490402d5bde7540bac0becd0a27f"
+    },
+    {
+      "bess_kwh": 100.0,
+      "bess_topology": "lv_busbar",
+      "config_sha256": "887af6b34da7d2420e8cc43aebd57256682f2b902d9e94c8f43613616b5501ef",
+      "controller": "dtg_no_fairness",
+      "forecaster": "quantile_gbm",
+      "n_steps": 288,
+      "optimiser_fallback_events_n": 0,
+      "runtime_s": 167.11,
+      "scenario": "outage_2h_busbar",
+      "seed": 20261207,
+      "solver_status_counts": {
+        "no_supply": 24,
+        "optimal": 264
+      },
+      "spec_sha256": "099d888899b0015b36222174d381f1fc5e506ef54ef223483db516e0af39f8f0"
+    },
+    {
+      "bess_kwh": 100.0,
+      "bess_topology": "lv_busbar",
+      "config_sha256": "887af6b34da7d2420e8cc43aebd57256682f2b902d9e94c8f43613616b5501ef",
+      "controller": "stochastic_mpc",
+      "forecaster": "quantile_gbm",
+      "n_steps": 288,
+      "optimiser_fallback_events_n": 0,
+      "runtime_s": 1267.724,
+      "scenario": "outage_2h_busbar",
+      "seed": 20261207,
+      "solver_status_counts": {
+        "no_supply": 24,
+        "optimal": 264
+      },
+      "spec_sha256": "df9a17fb4cfb7a01f808a343e1eecb98f1f310633b0cbdead304cdef4f367a1f"
+    },
+    {
+      "bess_kwh": 100.0,
+      "bess_topology": "lv_busbar",
+      "config_sha256": "887af6b34da7d2420e8cc43aebd57256682f2b902d9e94c8f43613616b5501ef",
+      "controller": "no_control",
+      "forecaster": "persistence",
+      "n_steps": 288,
+      "optimiser_fallback_events_n": 0,
+      "runtime_s": 2.386,
+      "scenario": "hot_evening_bess_busbar",
+      "seed": 20261207,
+      "solver_status_counts": {
+        "optimal": 288
+      },
+      "spec_sha256": "8d2e9bdf0ae6a3011be8fdcafd7626d5bfa93c24f1023d9b6beb1928a200d83c"
+    },
+    {
+      "bess_kwh": 100.0,
+      "bess_topology": "lv_busbar",
+      "config_sha256": "887af6b34da7d2420e8cc43aebd57256682f2b902d9e94c8f43613616b5501ef",
+      "controller": "fixed_threshold",
+      "forecaster": "persistence",
+      "n_steps": 288,
+      "optimiser_fallback_events_n": 0,
+      "runtime_s": 2.396,
+      "scenario": "hot_evening_bess_busbar",
+      "seed": 20261207,
+      "solver_status_counts": {
+        "optimal": 288
+      },
+      "spec_sha256": "c480890e6167f90b3de0dc62aaef014e4927da3efad7396d0925e5ccd9673989"
+    },
+    {
+      "bess_kwh": 100.0,
+      "bess_topology": "lv_busbar",
+      "config_sha256": "887af6b34da7d2420e8cc43aebd57256682f2b902d9e94c8f43613616b5501ef",
+      "controller": "tariff_dr",
+      "forecaster": "persistence",
+      "n_steps": 288,
+      "optimiser_fallback_events_n": 0,
+      "runtime_s": 4.044,
+      "scenario": "hot_evening_bess_busbar",
+      "seed": 20261207,
+      "solver_status_counts": {
+        "optimal": 288
+      },
+      "spec_sha256": "e7b34375fbb3abf20e0b3eca9b25b65ae3ca09def521db32a395a94e7aec6594"
+    },
+    {
+      "bess_kwh": 100.0,
+      "bess_topology": "lv_busbar",
+      "config_sha256": "887af6b34da7d2420e8cc43aebd57256682f2b902d9e94c8f43613616b5501ef",
+      "controller": "battery_only",
+      "forecaster": "persistence",
+      "n_steps": 288,
+      "optimiser_fallback_events_n": 0,
+      "runtime_s": 2.52,
+      "scenario": "hot_evening_bess_busbar",
+      "seed": 20261207,
+      "solver_status_counts": {
+        "optimal": 288
+      },
+      "spec_sha256": "7636fe429cc969a30020a79951d507224e862267a51ec36bdc3c72f8ac339fbf"
+    },
+    {
+      "bess_kwh": 100.0,
+      "bess_topology": "lv_busbar",
+      "config_sha256": "887af6b34da7d2420e8cc43aebd57256682f2b902d9e94c8f43613616b5501ef",
+      "controller": "dt_guardian",
+      "forecaster": "quantile_gbm",
+      "n_steps": 288,
+      "optimiser_fallback_events_n": 0,
+      "runtime_s": 171.601,
+      "scenario": "hot_evening_bess_busbar",
+      "seed": 20261207,
+      "solver_status_counts": {
+        "optimal": 288
+      },
+      "spec_sha256": "5f255bb9142694b82604969d848e2746ddc974c769d8bc5638a72feecc3e28dd"
+    },
+    {
+      "bess_kwh": 100.0,
+      "bess_topology": "lv_busbar",
+      "config_sha256": "887af6b34da7d2420e8cc43aebd57256682f2b902d9e94c8f43613616b5501ef",
+      "controller": "oracle",
+      "forecaster": "oracle",
+      "n_steps": 288,
+      "optimiser_fallback_events_n": 0,
+      "runtime_s": 174.854,
+      "scenario": "hot_evening_bess_busbar",
+      "seed": 20261207,
+      "solver_status_counts": {
+        "optimal": 288
+      },
+      "spec_sha256": "4247c10bdf3ee95bee07e89862a585bf457775e6ed314763d54bc8a6a56d3574"
+    },
+    {
+      "bess_kwh": 100.0,
+      "bess_topology": "lv_busbar",
+      "config_sha256": "887af6b34da7d2420e8cc43aebd57256682f2b902d9e94c8f43613616b5501ef",
+      "controller": "dtg_no_uncertainty",
+      "forecaster": "quantile_gbm",
+      "n_steps": 288,
+      "optimiser_fallback_events_n": 0,
+      "runtime_s": 167.679,
+      "scenario": "hot_evening_bess_busbar",
+      "seed": 20261207,
+      "solver_status_counts": {
+        "optimal": 288
+      },
+      "spec_sha256": "287f83d6800f7a05aab1e04028a91721ee217bccaead614568b528e4da359d57"
+    },
+    {
+      "bess_kwh": 100.0,
+      "bess_topology": "lv_busbar",
+      "config_sha256": "887af6b34da7d2420e8cc43aebd57256682f2b902d9e94c8f43613616b5501ef",
+      "controller": "dtg_no_fairness",
+      "forecaster": "quantile_gbm",
+      "n_steps": 288,
+      "optimiser_fallback_events_n": 0,
+      "runtime_s": 189.653,
+      "scenario": "hot_evening_bess_busbar",
+      "seed": 20261207,
+      "solver_status_counts": {
+        "optimal": 288
+      },
+      "spec_sha256": "5287d153e240727b682695fd838ec7b00131ea14b4ef67d73f2818c6bfd68353"
+    },
+    {
+      "bess_kwh": 100.0,
+      "bess_topology": "lv_busbar",
+      "config_sha256": "887af6b34da7d2420e8cc43aebd57256682f2b902d9e94c8f43613616b5501ef",
+      "controller": "stochastic_mpc",
+      "forecaster": "quantile_gbm",
+      "n_steps": 288,
+      "optimiser_fallback_events_n": 0,
+      "runtime_s": 1293.297,
+      "scenario": "hot_evening_bess_busbar",
+      "seed": 20261207,
+      "solver_status_counts": {
+        "optimal": 288
+      },
+      "spec_sha256": "8ed1a885d3dfa4aaddb1890bc35870be20f2c187b906a2af161c9e27f2576578"
+    },
+    {
+      "bess_kwh": 30.0,
+      "bess_topology": "lv_busbar",
+      "config_sha256": "94f32094f4f4ac89548c622f62fa6ede06b347e2ded7e0cefccbb4cd31646217",
+      "controller": "no_control",
+      "forecaster": "persistence",
+      "n_steps": 288,
+      "optimiser_fallback_events_n": 0,
+      "runtime_s": 3.004,
+      "scenario": "outage_6h_30kwh_busbar",
+      "seed": 20261207,
+      "solver_status_counts": {
+        "optimal": 288
+      },
+      "spec_sha256": "0133f392be6c6295bc62e050acc8318cb344449d70e3e380eb0539115a36c6ab"
+    },
+    {
+      "bess_kwh": 30.0,
+      "bess_topology": "lv_busbar",
+      "config_sha256": "94f32094f4f4ac89548c622f62fa6ede06b347e2ded7e0cefccbb4cd31646217",
+      "controller": "fixed_threshold",
+      "forecaster": "persistence",
+      "n_steps": 288,
+      "optimiser_fallback_events_n": 0,
+      "runtime_s": 2.849,
+      "scenario": "outage_6h_30kwh_busbar",
+      "seed": 20261207,
+      "solver_status_counts": {
+        "optimal": 288
+      },
+      "spec_sha256": "9fc5cbd154c9df3f6a2704bafb9602fc74e5f7f93d32fc7cd353aa008aecdc4a"
+    },
+    {
+      "bess_kwh": 30.0,
+      "bess_topology": "lv_busbar",
+      "config_sha256": "94f32094f4f4ac89548c622f62fa6ede06b347e2ded7e0cefccbb4cd31646217",
+      "controller": "tariff_dr",
+      "forecaster": "persistence",
+      "n_steps": 288,
+      "optimiser_fallback_events_n": 0,
+      "runtime_s": 3.367,
+      "scenario": "outage_6h_30kwh_busbar",
+      "seed": 20261207,
+      "solver_status_counts": {
+        "optimal": 288
+      },
+      "spec_sha256": "0d68acdc6d96c9bfad83486b2d5db3b04840f32891f8533b22792d93c0ef2262"
+    },
+    {
+      "bess_kwh": 30.0,
+      "bess_topology": "lv_busbar",
+      "config_sha256": "94f32094f4f4ac89548c622f62fa6ede06b347e2ded7e0cefccbb4cd31646217",
+      "controller": "battery_only",
+      "forecaster": "persistence",
+      "n_steps": 288,
+      "optimiser_fallback_events_n": 0,
+      "runtime_s": 2.978,
+      "scenario": "outage_6h_30kwh_busbar",
+      "seed": 20261207,
+      "solver_status_counts": {
+        "optimal": 288
+      },
+      "spec_sha256": "7b0ee58b29532194a4bc8c8e75f61def36403856bc68b69417266160119f5b31"
+    },
+    {
+      "bess_kwh": 30.0,
+      "bess_topology": "lv_busbar",
+      "config_sha256": "94f32094f4f4ac89548c622f62fa6ede06b347e2ded7e0cefccbb4cd31646217",
+      "controller": "dt_guardian",
+      "forecaster": "quantile_gbm",
+      "n_steps": 288,
+      "optimiser_fallback_events_n": 0,
+      "runtime_s": 119.204,
+      "scenario": "outage_6h_30kwh_busbar",
+      "seed": 20261207,
+      "solver_status_counts": {
+        "no_supply": 72,
+        "optimal": 216
+      },
+      "spec_sha256": "d162650da5d6ceef4d3235b6d61896e57078926790bd4aef36ebd27fe59c0b58"
+    },
+    {
+      "bess_kwh": 30.0,
+      "bess_topology": "lv_busbar",
+      "config_sha256": "94f32094f4f4ac89548c622f62fa6ede06b347e2ded7e0cefccbb4cd31646217",
+      "controller": "oracle",
+      "forecaster": "oracle",
+      "n_steps": 288,
+      "optimiser_fallback_events_n": 0,
+      "runtime_s": 105.208,
+      "scenario": "outage_6h_30kwh_busbar",
+      "seed": 20261207,
+      "solver_status_counts": {
+        "no_supply": 72,
+        "optimal": 216
+      },
+      "spec_sha256": "a1928c9150409ae05040f6aff737474d596502262d13bad7877f2dd0d2b1ccc9"
+    },
+    {
+      "bess_kwh": 30.0,
+      "bess_topology": "lv_busbar",
+      "config_sha256": "94f32094f4f4ac89548c622f62fa6ede06b347e2ded7e0cefccbb4cd31646217",
+      "controller": "dtg_no_uncertainty",
+      "forecaster": "quantile_gbm",
+      "n_steps": 288,
+      "optimiser_fallback_events_n": 0,
+      "runtime_s": 114.207,
+      "scenario": "outage_6h_30kwh_busbar",
+      "seed": 20261207,
+      "solver_status_counts": {
+        "no_supply": 72,
+        "optimal": 216
+      },
+      "spec_sha256": "c6db7c9fa90bd17135db7dae466b55416e63fe33e8aff8034db56b997662b4de"
+    },
+    {
+      "bess_kwh": 30.0,
+      "bess_topology": "lv_busbar",
+      "config_sha256": "94f32094f4f4ac89548c622f62fa6ede06b347e2ded7e0cefccbb4cd31646217",
+      "controller": "dtg_no_fairness",
+      "forecaster": "quantile_gbm",
+      "n_steps": 288,
+      "optimiser_fallback_events_n": 0,
+      "runtime_s": 117.903,
+      "scenario": "outage_6h_30kwh_busbar",
+      "seed": 20261207,
+      "solver_status_counts": {
+        "no_supply": 72,
+        "optimal": 216
+      },
+      "spec_sha256": "6d63502d5caa90f9921f6a3bb015566644d8359ac20fe1e576ce15801a29db52"
+    },
+    {
+      "bess_kwh": 30.0,
+      "bess_topology": "lv_busbar",
+      "config_sha256": "94f32094f4f4ac89548c622f62fa6ede06b347e2ded7e0cefccbb4cd31646217",
+      "controller": "stochastic_mpc",
+      "forecaster": "quantile_gbm",
+      "n_steps": 288,
+      "optimiser_fallback_events_n": 0,
+      "runtime_s": 756.531,
+      "scenario": "outage_6h_30kwh_busbar",
+      "seed": 20261207,
+      "solver_status_counts": {
+        "no_supply": 72,
+        "optimal": 216
+      },
+      "spec_sha256": "cdd587f218efed7b2da3779a9f452f6ddd980457a5a906afac9ad2b1eeb77805"
+    }
+  ],
+  "controllers": [
+    "no_control",
+    "fixed_threshold",
+    "tariff_dr",
+    "battery_only",
+    "dt_guardian",
+    "oracle",
+    "dtg_no_uncertainty",
+    "dtg_no_fairness",
+    "stochastic_mpc"
+  ],
+  "cpu_count": 24,
+  "dtg": "0.0.1",
+  "generator": "dtg.experiments.headline",
+  "git_dirty": false,
+  "git_dirty_allowed": false,
+  "git_sha": "afa9e2d9201ca4061ab4f6696bd219478bc0a40c",
+  "headline_forecaster": "quantile_gbm",
+  "headline_forecaster_source": "config",
+  "mode": "full",
+  "outputs": {
+    "headline.csv": "bd22566fccc33ae76cdfed552e05a0668576ab9751a28af46e7adb42ca704395",
+    "headline.md": "9b3d8aa46cbd8ec3197e145676cf44e2bf9a90b86c7f3374412b57c050dbe65b",
+    "headline_vs_no_control.csv": "8200d8782cbf04092efa63d490b0a12a7a75809c86b40e1bc76471daa342261e"
+  },
+  "packages": {
+    "PuLP": "4.1.0",
+    "PyYAML": "6.0.4",
+    "highspy": "1.15.1",
+    "numpy": "2.5.5",
+    "pandas": "3.1.1"
+  },
+  "params_mode": "default",
+  "pip_freeze": [
+    "annotated-types==0.8.0",
+    "attrs==26.1.0",
+    "cfgv==3.5.0",
+    "cloudpickle==3.1.3",
+    "contourpy==1.4.0",
+    "cpsat-logutils==1.0.0",
+    "cycler==0.12.1",
+    "distlib==0.4.4",
+    "dtg==0.0.1",
+    "execnet==2.1.2",
+    "Farama-Notifications==0.0.6",
+    "filelock==4.3.1",
+    "fonttools==4.69.1",
+    "gymnasium==1.4.0",
+    "highspy==1.15.1",
+    "identify==2.6.20",
+    "iniconfig==2.3.1",
+    "jsonschema-specifications==2025.9.1",
+    "jsonschema==4.26.0",
+    "kiwisolver==1.5.1",
+    "lightgbm==4.7.0",
+    "matplotlib==3.11.2",
+    "narwhals==2.29.0",
+    "nodeenv==1.12.0",
+    "numpy==2.5.5",
+    "orloge==1.0.0",
+    "packaging==26.4",
+    "pandas==3.1.1",
+    "pillow==13.0.0",
+    "platformdirs==4.14.8",
+    "pluggy==1.7.0",
+    "pre_commit==4.7.0",
+    "PuLP==4.1.0",
+    "pydantic==2.14.4",
+    "pydantic_core==2.50.5",
+    "Pygments==2.21.0",
+    "pyparsing==3.3.3",
+    "pytest-xdist==3.8.0",
+    "pytest==9.2.0",
+    "python-dateutil==4.0.0",
+    "python-discovery==1.9.7",
+    "PyYAML==6.0.4",
+    "referencing==0.37.0",
+    "rpds-py==2026.9.1",
+    "ruff==0.17.6",
+    "scipy==1.18.1",
+    "typing-inspection==0.4.5",
+    "typing_extensions==4.16.0",
+    "tzdata==2026.6",
+    "virtualenv==21.15.13"
+  ],
+  "primary_metric": "essential_eens_kwh",
+  "python": "3.12.16",
+  "results_version": "results-v2",
+  "scenarios": [
+    "hot_evening",
+    "heatwave_2024",
+    "outage_2h",
+    "legacy_dt",
+    "overloaded_1p5",
+    "forecast_miss_4C",
+    "outage_4h",
+    "outage_2h_busbar",
+    "hot_evening_bess_busbar",
+    "outage_6h_30kwh_busbar"
+  ],
+  "total_runtime_s": 11876.861,
+  "workers": 12
+}

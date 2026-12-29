@@ -1,0 +1,28 @@
+{
+  "git_sha": "be0518e6c66e9c2b3dad27c77579fd42107dfcc4",
+  "git_dirty": false,
+  "seed": 20261219,
+  "policies": [
+    "battery_only",
+    "reserve_only",
+    "reserve_tariff",
+    "reserve_flex"
+  ],
+  "workers": 3,
+  "runs": 224,
+  "steps": 64896,
+  "synthetic": true,
+  "python": "3.12.15",
+  "platform": "Linux",
+  "packages": {
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "pyyaml": "6.0.5",
+    "scipy": "1.18.1"
+  },
+  "sha256": {
+    "samples.csv": "14cfe809623a000da260738a3f0a55c5e69d1086b579aa033d3069308530ff62",
+    "paired.csv": "83276b6f36a55f99929c048b1cd0ae486cc9920ecb74249ef1bf89bba7d0ae5e",
+    "worlds.json": "8679b69a5932f809525f004fb93815ce3e33fbddeb353ea4a167e22bf6d88aa2"
+  }
+}

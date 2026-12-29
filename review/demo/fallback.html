@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">
+<title>DT Guardian | Offline comparison</title><meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer">
+<style>
+body{background:#f6f6ed;color:#113c33;max-width:900px;margin:auto;padding:5%;
+font:17px/1.5 system-ui,sans-serif}a{color:#116a4d}strong{color:#007052}
+h1{font-size:clamp(23px,4vw,36px);line-height:1.19;letter-spacing:-.03em}
+div{overflow:auto}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+td,th{padding:10px;text-align:right;border-bottom:1px solid #b4c9bc}
+th:first-child{text-align:left}tbody tr:last-child{background:#15473a;color:white}
+small{font-size:14px} @media(max-width:650px){body{font-size:16px}
+table{font-size:13px} th,td{padding:7px 3px}}
+</style></head><body>
+<header><strong>DT Guardian</strong> &nbsp; / &nbsp; Synthetic simulation · Offline table</header>
+<h1>When rooftop solar falls and the feeder is under stress, which pump can run now, how much battery should we keep for the clinic, and when must the local operator ask the utility for help?</h1>
+<p>All three policies reserve the same battery for a clinic and telecom. Local scheduling
+eliminated the average 13.67 missed pump-hours and lowered the peak by 11.38 kVA
+versus simple recharge. Critical shortfall stayed the same.</p>
+<div role="region" tabindex="0" aria-label="Policy outcomes">
+<table><caption>12 paired cases with clustered outages · means per three days</caption>
+<thead><tr><th scope="col">Policy</th><th scope="col">Missed pump-hours</th><th scope="col">Peak (kVA)</th><th scope="col">Unmet EV (kWh)</th><th scope="col">Unserved critical (kWh)</th></tr></thead><tbody><tr><th scope="row">Simple recharge</th><td>13.67</td><td>241.21</td><td>2.76</td><td>47.80</td></tr><tr><th scope="row">Recharge + tariff timing</th><td>19.17</td><td>222.63</td><td>32.29</td><td>47.80</td></tr><tr><th scope="row">DT Guardian scheduling</th><td>0.00</td><td>229.84</td><td>1.59</td><td>47.80</td></tr></tbody></table></div>
+<p>Against tariff timing, scheduling recovered 30.69 kWh of vehicle charging at a
+7.20 kVA higher peak. Differences use unrounded pairs. Pump runtime does not measure
+water delivered. A lower peak cannot establish thermal safety.</p>
+<p>These pump schedules stop at fixed times. In a separate exploratory replay, a four-hour
+timer that could resume after a cut also met every pump target. With default chargers,
+its mean peak was 232.16 kVA and it left 2.76 kWh of vehicle demand unmet.</p>
+<h2>One decision</h2>
+<p>At 15:30 on day three of clustered_06 the supply returned for one interval.
+All three recharged at 15 kW with pumps off. None knew it would fail again at 15:45.
+The old meter still read zero. Wait for a fresh reading before advising an operator.
+The local rule checks remaining pump hours
+and charger deadlines after reserving energy for critical loads. If the required work will not fit,
+the proposed operator pauses scheduling and calls the utility. There is no live switching.</p>
+<p><small>Source · results/reserve/samples.csv and paired.csv, matched by case and input hash.
+Synthetic demand and imposed outages, 15-minute steps. Weather data by Open-Meteo.com (CC BY 4.0).
+Lucknow reanalysis. Generated using Copernicus Climate Change Service information.</small></p>
+<a href="index.html">Open the interactive replay</a></body></html>

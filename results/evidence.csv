@@ -1,0 +1,63 @@
+section,key,scenario,controller,value,unit,comparator,comparator_value,note
+margin,essential_eens_vs_best_baseline,forecast_miss_4C,dt_guardian,0.0,kWh,fixed_threshold,0.0,"lower is better; the best of fixed_threshold, tariff_dr and battery_only"
+margin,essential_eens_cut_vs_best_baseline_pct,forecast_miss_4C,dt_guardian,nan,%,fixed_threshold,0.0,reduction against the best simple baseline; negative means the baseline is better
+margin,max_hot_spot_vs_best_baseline,forecast_miss_4C,dt_guardian,92.13840085601518,°C,tariff_dr,95.38909580335331,"lower is better; the best of fixed_threshold, tariff_dr and battery_only"
+margin,essential_eens_vs_best_baseline,heatwave_2024,dt_guardian,0.0,kWh,fixed_threshold,0.0,"lower is better; the best of fixed_threshold, tariff_dr and battery_only"
+margin,essential_eens_cut_vs_best_baseline_pct,heatwave_2024,dt_guardian,nan,%,fixed_threshold,0.0,reduction against the best simple baseline; negative means the baseline is better
+margin,max_hot_spot_vs_best_baseline,heatwave_2024,dt_guardian,95.15317089490509,°C,tariff_dr,97.31643930393724,"lower is better; the best of fixed_threshold, tariff_dr and battery_only"
+margin,essential_eens_vs_best_baseline,hot_evening,dt_guardian,0.0,kWh,fixed_threshold,0.0,"lower is better; the best of fixed_threshold, tariff_dr and battery_only"
+margin,essential_eens_cut_vs_best_baseline_pct,hot_evening,dt_guardian,nan,%,fixed_threshold,0.0,reduction against the best simple baseline; negative means the baseline is better
+margin,max_hot_spot_vs_best_baseline,hot_evening,dt_guardian,92.11808904993873,°C,tariff_dr,95.38909580335331,"lower is better; the best of fixed_threshold, tariff_dr and battery_only"
+margin,essential_eens_vs_best_baseline,hot_evening_bess_busbar,dt_guardian,0.0,kWh,fixed_threshold,0.0,"lower is better; the best of fixed_threshold, tariff_dr and battery_only"
+margin,essential_eens_cut_vs_best_baseline_pct,hot_evening_bess_busbar,dt_guardian,nan,%,fixed_threshold,0.0,reduction against the best simple baseline; negative means the baseline is better
+margin,max_hot_spot_vs_best_baseline,hot_evening_bess_busbar,dt_guardian,91.06456781586296,°C,tariff_dr,95.38909580335331,"lower is better; the best of fixed_threshold, tariff_dr and battery_only"
+margin,essential_eens_vs_best_baseline,legacy_dt,dt_guardian,0.0,kWh,fixed_threshold,0.0,"lower is better; the best of fixed_threshold, tariff_dr and battery_only"
+margin,essential_eens_cut_vs_best_baseline_pct,legacy_dt,dt_guardian,nan,%,fixed_threshold,0.0,reduction against the best simple baseline; negative means the baseline is better
+margin,max_hot_spot_vs_best_baseline,legacy_dt,dt_guardian,120.80715162362932,°C,tariff_dr,117.65210895612255,"lower is better; the best of fixed_threshold, tariff_dr and battery_only"
+margin,essential_eens_vs_best_baseline,outage_2h,dt_guardian,0.0,kWh,fixed_threshold,0.0,"lower is better; the best of fixed_threshold, tariff_dr and battery_only"
+margin,essential_eens_cut_vs_best_baseline_pct,outage_2h,dt_guardian,nan,%,fixed_threshold,0.0,reduction against the best simple baseline; negative means the baseline is better
+margin,max_hot_spot_vs_best_baseline,outage_2h,dt_guardian,92.27581032451099,°C,fixed_threshold,95.05035047852789,"lower is better; the best of fixed_threshold, tariff_dr and battery_only"
+margin,essential_eens_vs_best_baseline,outage_2h_busbar,dt_guardian,0.0,kWh,fixed_threshold,0.0,"lower is better; the best of fixed_threshold, tariff_dr and battery_only"
+margin,essential_eens_cut_vs_best_baseline_pct,outage_2h_busbar,dt_guardian,nan,%,fixed_threshold,0.0,reduction against the best simple baseline; negative means the baseline is better
+margin,max_hot_spot_vs_best_baseline,outage_2h_busbar,dt_guardian,92.2453972266362,°C,fixed_threshold,95.05035047852789,"lower is better; the best of fixed_threshold, tariff_dr and battery_only"
+margin,essential_eens_vs_best_baseline,outage_4h,dt_guardian,0.0,kWh,battery_only,0.0,"lower is better; the best of fixed_threshold, tariff_dr and battery_only"
+margin,essential_eens_cut_vs_best_baseline_pct,outage_4h,dt_guardian,nan,%,battery_only,0.0,reduction against the best simple baseline; negative means the baseline is better
+margin,max_hot_spot_vs_best_baseline,outage_4h,dt_guardian,86.844204740476,°C,fixed_threshold,86.844204740476,"lower is better; the best of fixed_threshold, tariff_dr and battery_only"
+margin,essential_eens_vs_best_baseline,outage_6h_30kwh_busbar,dt_guardian,56.66947970413969,kWh,battery_only,86.47006623348781,"lower is better; the best of fixed_threshold, tariff_dr and battery_only"
+margin,essential_eens_cut_vs_best_baseline_pct,outage_6h_30kwh_busbar,dt_guardian,34.463471380813004,%,battery_only,86.47006623348781,reduction against the best simple baseline; negative means the baseline is better
+margin,max_hot_spot_vs_best_baseline,outage_6h_30kwh_busbar,dt_guardian,93.77242968412381,°C,fixed_threshold,95.03009882942021,"lower is better; the best of fixed_threshold, tariff_dr and battery_only"
+margin,essential_eens_vs_best_baseline,overloaded_1p5,dt_guardian,0.0,kWh,fixed_threshold,0.0,"lower is better; the best of fixed_threshold, tariff_dr and battery_only"
+margin,essential_eens_cut_vs_best_baseline_pct,overloaded_1p5,dt_guardian,nan,%,fixed_threshold,0.0,reduction against the best simple baseline; negative means the baseline is better
+margin,max_hot_spot_vs_best_baseline,overloaded_1p5,dt_guardian,113.48001038813885,°C,fixed_threshold,114.90254157657445,"lower is better; the best of fixed_threshold, tariff_dr and battery_only"
+life,loss_of_life_reduction_vs_no_control_pct,hot_evening,dt_guardian,42.4252685563238,%,no_control,14.376953811017682,modelled loss of life over the run; positive is better; dt_guardian 8.2775 h
+life,loss_of_life_reduction_vs_best_baseline_pct,hot_evening,dt_guardian,11.803349764924944,%,tariff_dr,9.385268629151305,modelled loss of life over the run; positive is better; dt_guardian 8.2775 h; negative means the baseline retains more life
+life,loss_of_life_reduction_vs_no_control_pct,heatwave_2024,dt_guardian,43.353769812782055,%,no_control,63.020656465579506,modelled loss of life over the run; positive is better; dt_guardian 35.6988 h
+life,loss_of_life_reduction_vs_best_baseline_pct,heatwave_2024,dt_guardian,11.615420740460761,%,tariff_dr,40.39033327540006,modelled loss of life over the run; positive is better; dt_guardian 35.6988 h; negative means the baseline retains more life
+life,loss_of_life_reduction_vs_no_control_pct,overloaded_1p5,dt_guardian,54.64085029911873,%,no_control,145.10688701830628,modelled loss of life over the run; positive is better; dt_guardian 65.8193 h
+life,loss_of_life_reduction_vs_best_baseline_pct,overloaded_1p5,dt_guardian,2.8090868821848303,%,fixed_threshold,67.72160894211979,modelled loss of life over the run; positive is better; dt_guardian 65.8193 h; negative means the baseline retains more life
+life,loss_of_life_reduction_vs_no_control_pct,legacy_dt,dt_guardian,42.18580844054452,%,no_control,193.33169930728997,modelled loss of life over the run; positive is better; dt_guardian 111.7732 h
+life,loss_of_life_reduction_vs_best_baseline_pct,legacy_dt,dt_guardian,-13.039316691829624,%,tariff_dr,98.87989617575771,modelled loss of life over the run; positive is better; dt_guardian 111.7732 h; negative means the baseline retains more life
+life,loss_of_life_reduction_vs_no_control_pct,outage_4h,dt_guardian,-8.50692483714827,%,no_control,3.525995426834672,modelled loss of life over the run; positive is better; dt_guardian 3.8259 h
+life,loss_of_life_reduction_vs_best_baseline_pct,outage_4h,dt_guardian,-8.50692483714827,%,fixed_threshold,3.525995426834672,modelled loss of life over the run; positive is better; dt_guardian 3.8259 h; negative means the baseline retains more life
+life,loss_of_life_reduction_vs_no_control_pct,outage_6h_30kwh_busbar,dt_guardian,23.920019621925945,%,no_control,5.232828373261696,modelled loss of life over the run; positive is better; dt_guardian 3.9811 h
+life,loss_of_life_reduction_vs_best_baseline_pct,outage_6h_30kwh_busbar,dt_guardian,5.298121027526078,%,tariff_dr,4.203860412054705,modelled loss of life over the run; positive is better; dt_guardian 3.9811 h; negative means the baseline retains more life
+economics,break_even_long_outage_days_per_year,outage_6h_30kwh_busbar,,18.5986,days per year,,nan,annual cost of the resilience tier divided by the value of one committed 6-hour stress-outage day
+economics,resilience_annual_cost_inr,outage_6h_30kwh_busbar,,58037.5,INR per year,,nan,"a floor: battery maintenance, insurance and replacement are excluded"
+economics,esmi_long_outage_days_per_year_municipal,,,21.69585,days per year,municipal,0.0594,"89 ESMI sites; share of site-days with an outage longer than 180 min, times 365.25; 2014-2015 monitoring data"
+economics,esmi_long_outage_days_per_year_rural,,,89.121,days per year,rural,0.244,"46 ESMI sites; share of site-days with an outage longer than 180 min, times 365.25; 2014-2015 monitoring data"
+economics,esmi_long_outage_days_per_year_urban,,,6.245775,days per year,urban,0.0171,"55 ESMI sites; share of site-days with an outage longer than 180 min, times 365.25; 2014-2015 monitoring data"
+battery,essential_eens_kwh,outage_4h,tariff_dr,19.975875660611806,kWh,no_control,19.975875660611806,a time-of-use signal with the same battery; it does not manage the battery
+battery,essential_eens_kwh,outage_4h,battery_only,0.0,kWh,no_control,19.975875660611806,"the battery alone, with no load control"
+battery,essential_eens_kwh,outage_4h,dt_guardian,0.0,kWh,battery_only,0.0,battery management and load control together
+battery,essential_eens_kwh,outage_6h_30kwh_busbar,tariff_dr,121.14630914053933,kWh,no_control,121.14630914053933,a time-of-use signal with the same battery; it does not manage the battery
+battery,essential_eens_kwh,outage_6h_30kwh_busbar,battery_only,86.47006623348781,kWh,no_control,121.14630914053933,"the battery alone, with no load control"
+battery,essential_eens_kwh,outage_6h_30kwh_busbar,dt_guardian,56.66947970413969,kWh,battery_only,86.47006623348781,battery management and load control together
+montecarlo,wins,outage_6h_30kwh_busbar,no_control,40.0,samples,dt_guardian,40.0,"vs no_control; essential_eens_kwh; samples where DT Guardian is strictly better; ties 0, losses 0"
+montecarlo,win_rate,outage_6h_30kwh_busbar,no_control,1.0,share of samples,dt_guardian,40.0,vs no_control; essential_eens_kwh; ties are not wins
+montecarlo,median_improvement,outage_6h_30kwh_busbar,no_control,64.43723886015844,kWh,dt_guardian,40.0,"vs no_control; essential_eens_kwh; 95 % bootstrap CI [64.426, 64.484]"
+montecarlo,wins,outage_6h_30kwh_busbar,tariff_dr,40.0,samples,dt_guardian,40.0,"vs tariff_dr; essential_eens_kwh; samples where DT Guardian is strictly better; ties 0, losses 0"
+montecarlo,win_rate,outage_6h_30kwh_busbar,tariff_dr,1.0,share of samples,dt_guardian,40.0,vs tariff_dr; essential_eens_kwh; ties are not wins
+montecarlo,median_improvement,outage_6h_30kwh_busbar,tariff_dr,64.43723886015844,kWh,dt_guardian,40.0,"vs tariff_dr; essential_eens_kwh; 95 % bootstrap CI [64.426, 64.484]"
+montecarlo,wins,outage_6h_30kwh_busbar,battery_only,40.0,samples,dt_guardian,40.0,"vs battery_only; essential_eens_kwh; samples where DT Guardian is strictly better; ties 0, losses 0"
+montecarlo,win_rate,outage_6h_30kwh_busbar,battery_only,1.0,share of samples,dt_guardian,40.0,vs battery_only; essential_eens_kwh; ties are not wins
+montecarlo,median_improvement,outage_6h_30kwh_busbar,battery_only,30.224505396857662,kWh,dt_guardian,40.0,"vs battery_only; essential_eens_kwh; 95 % bootstrap CI [30.120, 30.240]"

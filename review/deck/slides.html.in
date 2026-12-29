@@ -1,0 +1,202 @@
+<section id="cover" class="cover">
+<header><div class="brand">@@logo@@ Yuva Yodha 2026</div><span>Challenge 03 &nbsp; / &nbsp; Grid Reliability &amp; Renewable Intermittency</span></header>
+<div class="hero">
+<div><h1>DT Guardian</h1><p>Which pumps can run now while we reserve backup for the clinic?</p></div>
+@@scene@@
+</div>
+<div class="credit"><b>Maadhav V H &nbsp; &amp; &nbsp; Sachin A S</b><span>Offline prototype &nbsp; / &nbsp; Synthetic simulation &nbsp; / &nbsp; Prototype Round</span></div>
+</section>
+
+<section id="comparison">
+<header><h2>Pump service and peak load varied by schedule</h2>
+<p>Each rule reserved the same 30 kWh battery for the clinic and telecom. None knew about future outages</p></header>
+<main>
+<figure>
+@@comparison@@
+<figcaption>Three-day means for 12 matched cases with clustered outages. Each column starts at zero. Lower values are better.</figcaption>
+</figure>
+<div class="two">
+<div><h3>Compared with simple recharge</h3>
+<p>DT Guardian recovered <strong>@@simple_h@@ pump-hours</strong> and cut peak load by <strong>@@lower@@ kVA</strong> on average. The 95% interval for recovered runtime was @@lo@@ to @@hi@@ hours.</p></div>
+<div><h3>Compared with tariff timing</h3>
+<p>It recovered <strong>@@tariff_h@@ pump-hours</strong> and <strong>@@ev@@ kWh</strong> of vehicle charging. The trade-off was a <span class="warn">@@higher@@ kVA higher peak</span>. Critical shortfall stayed the same.</p></div>
+</div>
+<p class="note">All ended at 28.5 kWh with no extra pumping. Runtime cannot prove water delivery. We scored 40 complete EV sessions per case and excluded 20 partial sessions.</p>
+</main>
+<footer>DT Guardian reserve study, clustered cases. Differences use unrounded pairs. The 95% interval resamples whole cases 10,000 times.</footer>
+</section>
+
+<section id="pumps">
+<header><h2>At 10:00, DT Guardian kept four pumps running</h2>
+<p>20 June 2025. Local rule · 3 hours left per pump by 22:00. All rules charged at 15 kW</p></header>
+<main>
+<div class="split">
+<figure>
+<div class="legend"><span><i></i>Imposed outage</span><span>Each pump needs 4 hours at 3.7 kW</span></div>
+@@pump_chart@@
+<figcaption>Simple recharge kept the default schedule. Tariff timing allowed pumping only from 05:00–10:00 with no catch-up. Both stopped by 10:00.</figcaption>
+</figure>
+<div class="side">
+<div><h3>What the rule knew</h3><p>Solar supplied @@pv@@ kW. Removing earlier commands from the @@meter@@ kVA meter reading gave a base near @@base@@ kVA.</p></div>
+<div><h3>Why the pumps could run</h3><p>The model’s one-hour limit of 300&nbsp;kVA exceeds the 200&nbsp;kVA rating. It left <strong>@@available@@&nbsp;kVA</strong> for 14.8&nbsp;kW of pumping plus 15&nbsp;kW of charging.</p></div>
+<p>Load reached <strong>@@actual@@ kVA</strong>. Advice expires at 10:15. An operator can veto it in the replay. No field switching.</p>
+</div>
+</div>
+<p class="note"><strong>A simple timer also met every pump target.</strong> In a separate test, it resumed after cuts to count four hours per pump from 05:00 to 22:00. With the same battery and no charger control, mean peak was @@timer_peak@@ kVA and unmet charging was @@timer_ev@@ kWh. DT Guardian cut those by <strong>@@peak_gain@@ kVA</strong> and <strong>@@ev_gain@@ kWh</strong> per three days.</p>
+</main>
+<footer>Reconstructed case clustered_06, step 40. Scores match within 10⁻⁷. Input hashes differ for unknown reasons. Timer test, 12 matched cases.</footer>
+</section>
+
+<section id="restoration" class="dark">
+<header><h2>Supply returned for just 15 minutes</h2>
+<p>Day 3, 22 June 2025. At 15:30, all three rules recharged at 15 kW. None ran pumps or vehicle chargers</p></header>
+<main>
+<div class="split">
+<figure>
+<div class="legend"><span><i></i>Imposed outage</span><span><i class="local"></i>All three rules</span></div>
+@@battery_chart@@
+<figcaption>Charging added 3.56 kWh after losses. The meter still read 0 kVA from the cut. The 300 kVA estimate was unreliable. Wait for a fresh powered reading.</figcaption>
+</figure>
+<div class="side">
+<div><h3>What the rules knew at 15:30</h3><p>Local and tariff scheduling had met the day’s targets. Tariff timing missed 10 pump-hours on day 1 and 9 on day 2. Simple recharge still had two pumps to run.</p></div>
+<div><h3>What happened at 15:45</h3><p>The next cut came without warning and lasted until 18:00. The clinic and telecom still lacked <strong>@@second_cut@@ kWh</strong> over that cut.</p></div>
+</div>
+</div>
+<p class="wide">Each rule left <strong>@@example@@ kWh</strong> of critical demand unmet over three days. Across all 36 interrupted cases, they reached the same battery-model minimum, which ignores network limits.</p>
+</main>
+<footer>Reconstructed simulation, clustered_06, steps 244–264. The archive holds scores only. Reconstructed input hashes differ.</footer>
+</section>
+
+<section id="architecture">
+<header><h2>How DT Guardian makes a 15-minute decision</h2>
+<p>A Python simulation records the decisions. An offline browser replays the actions and reasons</p></header>
+<main>
+<div>
+<div class="flow"><b>Power</b><span>Grid supply through a 200&nbsp;kVA transformer</span>@@arrow@@<span>Local network with rooftop solar and shared loads</span>@@arrow@@<span>Pumps and chargers share power. A 30&nbsp;kWh battery serves the clinic and telecom.</span></div>
+<div class="flow"><b>Data</b><span>Previous meter reading, temperature, battery level, consent and deadlines</span>@@arrow@@<span>Reserve battery power and rank tasks by deadline within the thermal limit</span>@@arrow@@<span>Log setpoints, reasons and expiry. Flag risks to deadlines when detected.</span></div>
+<div class="flow"><b>Operator</b><span>Offline replay of the recorded simulation</span>@@arrow@@<span>Pump and yard operators can rehearse a veto</span>@@arrow@@<span>Call the distribution utility (DISCOM) when local options run out</span></div>
+<div class="flow"><b>Funding</b><span>DISCOM funds pump controls. The yard funds charger retrofits.</span>@@arrow@@<span>A separate owner funds battery upkeep and replacement</span>@@arrow@@<span>Pump and yard accounts keep savings unless they agree to share</span></div>
+</div>
+<p class="note">The local rule uses no forecast. Operator roles, funding and equipment are proposals. No live switching or utility integration.</p>
+</main>
+<footer>DT Guardian mixed-load simulation, reserve dispatch rules, ownership model and proposed read-only trial.</footer>
+</section>
+
+<section id="solar-trace">
+<header><h2>As rooftop solar fell, grid demand nearly doubled</h2>
+<p>7 May 2024 simulation with Lucknow weather, 200 kWp of solar and a 200 kVA transformer</p></header>
+<main>
+<div class="split">
+<figure>
+<div class="legend"><span><i class="local"></i>Local scheduling</span><span><i class="tariff"></i>Tariff timing</span><span><i></i>Imposed outage</span></div>
+@@solar_chart@@
+<figcaption>15-minute readings. Lines overlap when both rules give the same result.</figcaption>
+</figure>
+<div class="side">
+<div><h3>15:00 to 16:00 IST</h3><p>Solar output fell from <strong>@@pv15@@ to @@pv16@@ kW</strong>. Under local scheduling, net grid demand rose from <strong>@@net15@@ to @@net16@@ kW</strong> while site demand barely changed.</p></div>
+<div><h3>17:30 to 21:30 IST</h3><p>We imposed a separate power cut. This experiment cannot tell us whether clouds caused an outage.</p></div>
+<p class="note">A 30 kWh battery sits on the low-voltage bus. The model disconnects solar when grid supply fails.</p>
+</div>
+</div>
+</main>
+<footer>Cloud-ramp replay. Weather data by Open-Meteo.com (CC BY 4.0). Generated using Copernicus Climate Change Service information.</footer>
+</section>
+
+<section id="solar-test">
+<header><h2>Variable solar gave no extra pump benefit</h2>
+<p>We tested variable and smoothed solar inputs with the same @@potential@@ kWh of daily potential</p></header>
+<main>
+<figure>
+@@solar_table@@
+<figcaption>7 May 2024 simulation with a four-hour cut. All runs ended at 95% battery charge, with zero minutes over the model’s thermal limits.</figcaption>
+</figure>
+<div class="two">
+<div><h3>One day, two supply conditions</h3><p>Both schedules met every pump target. Variable solar added <strong>zero pump-hours</strong> of benefit, even when we repeated the test with the grid available all day.</p></div>
+<div><h3>Solar use and tariff hours differ</h3><p>In the separate 12 clustered cases, all three rules used <strong>@@samepv@@ kWh</strong> of solar on site on average. Shifting demand into tariff hours establishes no carbon saving.</p></div>
+</div>
+</main>
+<footer>DT Guardian controlled solar study, 8 runs. We held demand and equipment fixed, hid future cuts and recorded no fallback decisions.</footer>
+</section>
+
+<section id="limits">
+<header><h2>A lower peak still leaves a risk of overheating</h2>
+<p>Local scheduling exceeded 200 kVA in @@over@@ of 12 clustered runs. All stayed within the model’s thermal limits</p></header>
+<main>
+<div class="split">
+<figure>
+@@thermal_table@@
+<figcaption>Three-day means use assumed tariffs. Legacy counts track the hottest point in the windings across 12 simulated cases.</figcaption>
+</figure>
+<div class="side">
+<div><p class="lead"><span class="large">@@hot@@ of 12</span>legacy cases crossed 120&nbsp;°C under local control</p></div>
+<p>This hotter model had no cuts or batteries. Operators should ask the utility to review capacity before adding load.</p>
+</div>
+</div>
+<div class="two"><p><b>Cost of serving more demand.</b> In clustered cases, local scheduling cost an estimated ₹@@simple_cost@@ more than simple recharge and ₹@@tariff_cost@@ more than tariff timing per run.</p>
+<p><b>Where the gain vanished.</b> With sampled outages, local and tariff scheduling tied on pump and EV service. With longer cuts, both left @@long@@ kWh of critical demand unmet on average.</p></div>
+</main>
+<footer>DT Guardian reserve study, 12 matched cases per family. Designed stress cases cannot estimate field failure rates or actual bills.</footer>
+</section>
+
+<section id="water">
+<header><h2>Does adding a meter improve water collection?</h2>
+<p>In a separate water study, each rule faced @@windows@@ simulated collection deadlines</p></header>
+<main>
+<div class="split"><figure>
+@@water_table@@
+<figcaption>13 weather weeks, two tank sizes and four import limits make 104 weekly cases. A reserve deficit means at least one tank ended below its starting stock.</figcaption>
+</figure>
+<div class="side">
+<p class="lead"><span class="large">1 fewer miss</span>with a meter than with tank sensing alone</p>
+<p>The meter rule also finished below starting stock in <span class="warn">17 more cases</span>. Removing week four erased its advantage. Forecasting added no further fills.</p>
+</div></div>
+<p class="wide">The meter failed our test for a meaningful improvement. If timely readings are unavailable, keep the existing timer in charge and test tank sensing first.</p>
+</main>
+<footer>DT Guardian water service study, 2025 weather weeks. Weekly resets prevent a full-season conclusion. No field collections were measured.</footer>
+</section>
+
+<section id="cost">
+<header><h2>What would one site cost?</h2>
+<p>The software prototype cost ₹0 in direct spending, excluding student time and existing AI access</p></header>
+<main>
+<figure>@@cost_table@@
+<figcaption>Estimates in rupees for existing pumps and chargers. Annual costs include staff, upkeep, connectivity and equipment over ten years.</figcaption>
+</figure>
+<div class="two">
+<div><h3>Who covers the gap?</h3>
+<p>Pump controls alone cost <strong>₹@@month@@ per home per month</strong> across 315 homes. Repeating one stress day all year leaves a <b>₹@@gap@@ gap</b> with pooled savings or ₹@@gap_no_share@@ without transfers. We propose no resident fee.</p></div>
+<div><h3>What still needs a quote?</h3>
+<p>We assume timely meter access. Wiring, integration and training need quotes. The battery’s ten-year present cost of <b>₹@@pv_cost@@</b> includes maintenance and one replacement, before recharge costs.</p></div>
+</div>
+</main>
+<footer>DT Guardian cost register, public references from 21 October 2026 and project assumptions. Payer review, 24 December 2026. No supplier quotes.</footer>
+</section>
+
+<section id="roles">
+<header><h2>When should the operator call the utility?</h2>
+<p>At 05:00, the rule flagged three vehicles with too little time to charge. Transformer load was @@alert_kva@@ kVA</p></header>
+<main>
+<div>
+<div class="job"><h3>Yard manager</h3><p>Check departures for EV-05, EV-02 and EV-04. Warn drivers. If no local schedule can meet their commitments, call the DISCOM and log the shortfall.</p></div>
+<div class="job"><h3>Missed alerts</h3><p>Check departures even without a warning. In the three-day replay, <span class="warn">@@unalerted@@ eligible EV sessions</span> fell short by @@missed_energy@@ kWh in total. The local rule raised no alerts.</p></div>
+<div class="job"><h3>Pump operator</h3><p>Veto advice that conflicts with a collection or a safety limit. After supply changes or a delay over 15 minutes, keep the timer and local logs only. Record the veto and arrange maintenance.</p></div>
+<div class="job"><h3>Residents</h3><p>Agree on collection windows in advance. Use the local desk to opt out or report a missed collection without a smartphone. The operator records the lane and follows up.</p></div>
+</div>
+<p class="note"><b>Separate offline test.</b> The dt_guardian optimiser completed 96 decisions in one simulated day on a quarter of one laptop core with 1 GB of memory. The slowest took 1.299 s excluding startup. This test used no field hardware.</p>
+</main>
+<footer>Reconstructed alert, clustered_04. Unalerted shortfalls, clustered_06. Proposed responses. Offline test F, 22 December 2026.</footer>
+</section>
+
+<section id="trial" class="dark">
+<header><h2>We propose eight weeks at one transformer</h2>
+<p>We seek a water operator and a DISCOM engineer for a trial with all switching outputs disconnected</p></header>
+<main>
+<div>
+<div class="job"><h3>Weeks 1–2</h3><p>Obtain written consent and utility permission. Name the local operator and utility contact. Check 15-minute readings against the site meter and agree on reserve limits.</p></div>
+<div class="job"><h3>Weeks 3–8</h3><p>Compare recommendations with the timer and local sensing. Track actual water collections and misses by lane, vehicle charging, reserves, peak load, overrides and data gaps.</p></div>
+<div class="job"><h3>Stop criteria</h3><p>Pause on stale data or safety concerns. Stop for consent withdrawal, misuse of data or any attempt at live switching.</p></div>
+</div>
+<p class="lead">Require <strong>95% usable readings</strong> and fewer misses with no lane, reserve or peak worse off. A control trial needs quotes, a payer, fresh consent and engineering approval.</p>
+</main>
+<footer>Proposed read-only trial. No site or partner has signed on. DT Guardian has no live utility integration.</footer>
+</section>

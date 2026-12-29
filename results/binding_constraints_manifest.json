@@ -1,0 +1,16 @@
+{
+  "generator": "dtg.experiments.binding_constraints",
+  "git_dirty": false,
+  "git_sha": "bc70aa396f093e753b31bf5e4efdef984112e031",
+  "outputs": {
+    "binding_constraints.csv": "d95ed8a2aeb4db30b689364aceda77506457077ea224f6d66ff049fff0170452",
+    "binding_constraints.md": "e48af4ea9b29193c8a68f36bf488bb95a4045a9908fa572dac5f9a89280cea28",
+    "binding_constraints.png": "0712f875423f8fa5e45b05f0671e494c049642e4a96b4c9f40eafbe499bed306"
+  },
+  "results_version": "results-v2",
+  "source_headline_csv": "results/headline.csv",
+  "source_headline_sha256": "bd22566fccc33ae76cdfed552e05a0668576ab9751a28af46e7adb42ca704395",
+  "source_manifest_git_sha": "afa9e2d9201ca4061ab4f6696bd219478bc0a40c",
+  "synthetic": true,
+  "voltage_basis": "simplified lumped LV feeder proxy, not OpenDSS power flow"
+}

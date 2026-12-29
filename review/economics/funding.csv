@@ -1,0 +1,4 @@
+case,stress_365_bill_proxy_inr,stress_365_loss_proxy_inr,stress_no_transfer_gap_inr,stress_pooled_gap_inr,separate_service_increment_inr_yr,service_91d_pump_retained_inr,service_91d_loss_proxy_inr,service_no_transfer_gap_inr_yr
+low,18434.325,490.493023,9591.506977,-8842.818023,1148.0,374.390859,6.453615,1141.546385
+central,18434.325,490.493023,25697.506977,7263.181977,2788.0,374.390859,6.453615,2781.546385
+high,18434.325,490.493023,65257.506978,46823.181977,5388.0,374.390859,6.453615,5381.546385

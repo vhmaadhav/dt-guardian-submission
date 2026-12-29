@@ -1,0 +1,2560 @@
+[
+  {
+    "bess_kwh": 0,
+    "controller": {
+      "name": "no_control",
+      "params": {}
+    },
+    "days": {
+      "n": 3,
+      "pick": "hottest_contiguous"
+    },
+    "description": "IEC example: hotter asset sensitivity.",
+    "events": {
+      "overrides": {
+        "disable": [
+          "outages",
+          "comms",
+          "meter",
+          "timeouts"
+        ]
+      }
+    },
+    "family": "anchor",
+    "forecaster": {
+      "name": "persistence",
+      "params": {
+        "spread_frac": 0.1
+      }
+    },
+    "headroom_every_steps": 4,
+    "name": "legacy_dt",
+    "seed": 20261207,
+    "thermal_profile": "iec_example_onan",
+    "variant": "DT-REF"
+  },
+  {
+    "bess_kwh": 0,
+    "controller": {
+      "name": "no_control",
+      "params": {}
+    },
+    "days": {
+      "n": 3,
+      "pick": "hottest_contiguous"
+    },
+    "description": "Hottest three consecutive days: evening ramp without control.",
+    "events": {
+      "overrides": {
+        "disable": [
+          "outages",
+          "comms",
+          "meter",
+          "timeouts"
+        ]
+      }
+    },
+    "family": "anchor",
+    "forecaster": {
+      "name": "persistence",
+      "params": {
+        "spread_frac": 0.1
+      }
+    },
+    "headroom_every_steps": 4,
+    "name": "hot_evening",
+    "seed": 20261207,
+    "variant": "DT-REF"
+  },
+  {
+    "bess_kwh": 0,
+    "controller": {
+      "name": "no_control",
+      "params": {}
+    },
+    "days": {
+      "n": 3,
+      "pick": "hottest_contiguous"
+    },
+    "description": "Bisection-calibrated 1.5 pu mean design-hot peak.",
+    "events": {
+      "overrides": {
+        "disable": [
+          "outages",
+          "comms",
+          "meter",
+          "timeouts"
+        ]
+      }
+    },
+    "family": "anchor",
+    "forecaster": {
+      "name": "persistence",
+      "params": {
+        "spread_frac": 0.1
+      }
+    },
+    "headroom_every_steps": 4,
+    "name": "overloaded_1p5",
+    "overrides": {
+      "neighbourhood.household_scale": 0.9368119714781642
+    },
+    "seed": 20261207,
+    "variant": "DT-REF"
+  },
+  {
+    "bess_kwh": 30,
+    "bess_topology": "lv_busbar",
+    "controller": {
+      "name": "battery_only",
+      "params": {}
+    },
+    "days": {
+      "n": 3,
+      "pick": "hottest_contiguous"
+    },
+    "description": "Six-hour daily outage (22:00-04:00, two windows because a window cannot cross midnight) with a 30 kWh, 15 kW LV-busbar battery. Stress case: about 8 kW critical load for 6 h needs roughly 48 kWh against about 24 kWh usable, so reserve management decides essential EENS. The evidence memo UP 2016-19 figure of 37 % of outages above 3 h is not reproduced by the 2014-15 detection (16.1 % rural; docs/data-esmi.md), so this is a stress case, not a calibrated duration.",
+    "events": {
+      "overrides": {
+        "disable": [
+          "comms",
+          "meter",
+          "timeouts"
+        ],
+        "outages_local": [
+          [
+            "22:00",
+            "24:00"
+          ],
+          [
+            "00:00",
+            "04:00"
+          ]
+        ]
+      }
+    },
+    "family": "anchor",
+    "forecaster": {
+      "name": "persistence",
+      "params": {
+        "spread_frac": 0.1
+      }
+    },
+    "headroom_every_steps": 4,
+    "name": "outage_6h_30kwh_busbar",
+    "overrides": {
+      "bess.p_max_kw": 15
+    },
+    "seed": 20261207,
+    "variant": "DT-REF"
+  },
+  {
+    "bess_kwh": 100,
+    "controller": {
+      "name": "dt_guardian",
+      "params": {}
+    },
+    "days": {
+      "end": "2024-06-01",
+      "start": "2024-05-28"
+    },
+    "description": "2024 Lucknow heatwave window with manual heat-alert days: heat-resilience mode against its no-alert twin.",
+    "events": {
+      "overrides": {
+        "disable": [
+          "comms",
+          "meter",
+          "timeouts"
+        ]
+      }
+    },
+    "family": "anchor",
+    "forecaster": {
+      "name": "persistence",
+      "params": {
+        "spread_frac": 0.1
+      }
+    },
+    "headroom_every_steps": 4,
+    "heat_alert": {
+      "dates": [
+        "2024-05-28",
+        "2024-05-29",
+        "2024-05-30",
+        "2024-05-31"
+      ],
+      "level": "red",
+      "source": "manual \u2014 Lucknow City Heat Action Plan 2025 (Table 6, May) red threshold 43.90 \u00b0C; the committed Lucknow ERA5 daily maxima for 28\u201331 May 2024 were 44.2, 46.0, 44.4 and 46.4 \u00b0C. Scenario input, not an archived IMD bulletin."
+    },
+    "name": "heatwave_alert_2024",
+    "overrides": {
+      "heat_resilience.cooling_centre_kw": 3
+    },
+    "seed": 20261207,
+    "variant": "DT-REF"
+  },
+  {
+    "bess_kwh": 100,
+    "bess_topology": "lv_busbar",
+    "controller": {
+      "name": "dt_guardian",
+      "params": {}
+    },
+    "days": {
+      "n": 3,
+      "pick": "hottest_contiguous"
+    },
+    "description": "Hottest three consecutive days with 200 kWp PV and a 100 kWh LV-busbar battery under DT Guardian.",
+    "events": {
+      "overrides": {
+        "disable": [
+          "outages",
+          "comms",
+          "meter",
+          "timeouts"
+        ]
+      }
+    },
+    "family": "anchor",
+    "forecaster": {
+      "name": "persistence",
+      "params": {
+        "spread_frac": 0.1
+      }
+    },
+    "headroom_every_steps": 4,
+    "name": "high_pv_100pct_bess_busbar",
+    "overrides": {
+      "pv.aggregate_kwp": 200
+    },
+    "seed": 20261207,
+    "variant": "DT-REF"
+  },
+  {
+    "bess_kwh": 0,
+    "controller": {
+      "name": "no_control",
+      "params": {}
+    },
+    "days": {
+      "n": 3,
+      "pick": "hottest_contiguous"
+    },
+    "description": "Noisy/missing meter: hold last good measurement.",
+    "events": {
+      "overrides": {
+        "disable": [
+          "outages",
+          "comms",
+          "timeouts"
+        ]
+      }
+    },
+    "family": "anchor",
+    "forecaster": {
+      "name": "persistence",
+      "params": {
+        "spread_frac": 0.1
+      }
+    },
+    "headroom_every_steps": 4,
+    "name": "noisy_meter_contiguous",
+    "overrides": {
+      "events.meter_missing_prob": 0.2,
+      "events.meter_noise_sd_frac": 0.1
+    },
+    "seed": 20261207,
+    "variant": "DT-REF"
+  },
+  {
+    "bess_kwh": 0,
+    "controller": {
+      "name": "no_control",
+      "params": {}
+    },
+    "days": {
+      "n": 3,
+      "pick": "hottest_contiguous"
+    },
+    "description": "Endpoint faults: offline loads remain BAU.",
+    "events": {
+      "overrides": {
+        "disable": [
+          "outages",
+          "meter",
+          "timeouts"
+        ]
+      }
+    },
+    "family": "anchor",
+    "forecaster": {
+      "name": "persistence",
+      "params": {
+        "spread_frac": 0.1
+      }
+    },
+    "headroom_every_steps": 4,
+    "name": "comms_failure_contiguous",
+    "overrides": {
+      "events.comms_endpoint_rate_per_day": 4
+    },
+    "seed": 20261207,
+    "variant": "DT-REF"
+  },
+  {
+    "bess_kwh": 0,
+    "controller": {
+      "name": "no_control",
+      "params": {}
+    },
+    "days": {
+      "n": 3,
+      "pick": "hottest_contiguous"
+    },
+    "events": {
+      "overrides": {
+        "disable": [
+          "outages",
+          "comms",
+          "meter",
+          "timeouts"
+        ]
+      }
+    },
+    "family": "legacy",
+    "forecaster": {
+      "name": "persistence",
+      "params": {
+        "spread_frac": 0.1
+      }
+    },
+    "headroom_every_steps": 4,
+    "name": "legacy_00",
+    "overrides": {
+      "loads.mc_load_multiplier": 0.9716888509759684
+    },
+    "seed": 1620839545,
+    "thermal_profile": "iec_example_onan",
+    "variant": "DT-REF"
+  },
+  {
+    "bess_kwh": 0,
+    "controller": {
+      "name": "no_control",
+      "params": {}
+    },
+    "days": {
+      "n": 3,
+      "pick": "hottest_contiguous"
+    },
+    "events": {
+      "overrides": {
+        "disable": [
+          "outages",
+          "comms",
+          "meter",
+          "timeouts"
+        ]
+      }
+    },
+    "family": "legacy",
+    "forecaster": {
+      "name": "persistence",
+      "params": {
+        "spread_frac": 0.1
+      }
+    },
+    "headroom_every_steps": 4,
+    "name": "legacy_01",
+    "overrides": {
+      "loads.mc_load_multiplier": 1.0960341219205634
+    },
+    "seed": 1032466353,
+    "thermal_profile": "iec_example_onan",
+    "variant": "DT-REF"
+  },
+  {
+    "bess_kwh": 0,
+    "controller": {
+      "name": "no_control",
+      "params": {}
+    },
+    "days": {
+      "n": 3,
+      "pick": "hottest_contiguous"
+    },
+    "events": {
+      "overrides": {
+        "disable": [
+          "outages",
+          "comms",
+          "meter",
+          "timeouts"
+        ]
+      }
+    },
+    "family": "legacy",
+    "forecaster": {
+      "name": "persistence",
+      "params": {
+        "spread_frac": 0.1
+      }
+    },
+    "headroom_every_steps": 4,
+    "name": "legacy_02",
+    "overrides": {
+      "loads.mc_load_multiplier": 1.0633803518326592
+    },
+    "seed": 1911822841,
+    "thermal_profile": "iec_example_onan",
+    "variant": "DT-REF"
+  },
+  {
+    "bess_kwh": 0,
+    "controller": {
+      "name": "no_control",
+      "params": {}
+    },
+    "days": {
+      "n": 3,
+      "pick": "hottest_contiguous"
+    },
+    "events": {
+      "overrides": {
+        "disable": [
+          "outages",
+          "comms",
+          "meter",
+          "timeouts"
+        ]
+      }
+    },
+    "family": "legacy",
+    "forecaster": {
+      "name": "persistence",
+      "params": {
+        "spread_frac": 0.1
+      }
+    },
+    "headroom_every_steps": 4,
+    "name": "legacy_03",
+    "overrides": {
+      "loads.mc_load_multiplier": 0.9598087295707434
+    },
+    "seed": 233737623,
+    "thermal_profile": "iec_example_onan",
+    "variant": "DT-REF"
+  },
+  {
+    "bess_kwh": 0,
+    "controller": {
+      "name": "no_control",
+      "params": {}
+    },
+    "days": {
+      "n": 3,
+      "pick": "hottest_contiguous"
+    },
+    "events": {
+      "overrides": {
+        "disable": [
+          "outages",
+          "comms",
+          "meter",
+          "timeouts"
+        ]
+      }
+    },
+    "family": "legacy",
+    "forecaster": {
+      "name": "persistence",
+      "params": {
+        "spread_frac": 0.1
+      }
+    },
+    "headroom_every_steps": 4,
+    "name": "legacy_04",
+    "overrides": {
+      "loads.mc_load_multiplier": 1.1084588613321793
+    },
+    "seed": 1375379026,
+    "thermal_profile": "iec_example_onan",
+    "variant": "DT-REF"
+  },
+  {
+    "bess_kwh": 0,
+    "controller": {
+      "name": "no_control",
+      "params": {}
+    },
+    "days": {
+      "n": 3,
+      "pick": "hottest_contiguous"
+    },
+    "events": {
+      "overrides": {
+        "disable": [
+          "outages",
+          "comms",
+          "meter",
+          "timeouts"
+        ]
+      }
+    },
+    "family": "legacy",
+    "forecaster": {
+      "name": "persistence",
+      "params": {
+        "spread_frac": 0.1
+      }
+    },
+    "headroom_every_steps": 4,
+    "name": "legacy_05",
+    "overrides": {
+      "loads.mc_load_multiplier": 1.1266490586230804
+    },
+    "seed": 1453089601,
+    "thermal_profile": "iec_example_onan",
+    "variant": "DT-REF"
+  },
+  {
+    "bess_kwh": 0,
+    "controller": {
+      "name": "no_control",
+      "params": {}
+    },
+    "days": {
+      "n": 3,
+      "pick": "hottest_contiguous"
+    },
+    "events": {
+      "overrides": {
+        "disable": [
+          "outages",
+          "comms",
+          "meter",
+          "timeouts"
+        ]
+      }
+    },
+    "family": "legacy",
+    "forecaster": {
+      "name": "persistence",
+      "params": {
+        "spread_frac": 0.1
+      }
+    },
+    "headroom_every_steps": 4,
+    "name": "legacy_06",
+    "overrides": {
+      "loads.mc_load_multiplier": 1.1469517504741158
+    },
+    "seed": 1405586798,
+    "thermal_profile": "iec_example_onan",
+    "variant": "DT-REF"
+  },
+  {
+    "bess_kwh": 0,
+    "controller": {
+      "name": "no_control",
+      "params": {}
+    },
+    "days": {
+      "n": 3,
+      "pick": "hottest_contiguous"
+    },
+    "events": {
+      "overrides": {
+        "disable": [
+          "outages",
+          "comms",
+          "meter",
+          "timeouts"
+        ]
+      }
+    },
+    "family": "legacy",
+    "forecaster": {
+      "name": "persistence",
+      "params": {
+        "spread_frac": 0.1
+      }
+    },
+    "headroom_every_steps": 4,
+    "name": "legacy_07",
+    "overrides": {
+      "loads.mc_load_multiplier": 0.8860984078464726
+    },
+    "seed": 820961058,
+    "thermal_profile": "iec_example_onan",
+    "variant": "DT-REF"
+  },
+  {
+    "bess_kwh": 0,
+    "controller": {
+      "name": "no_control",
+      "params": {}
+    },
+    "days": {
+      "n": 3,
+      "pick": "hottest_contiguous"
+    },
+    "events": {
+      "overrides": {
+        "disable": [
+          "outages",
+          "comms",
+          "meter",
+          "timeouts"
+        ]
+      }
+    },
+    "family": "legacy",
+    "forecaster": {
+      "name": "persistence",
+      "params": {
+        "spread_frac": 0.1
+      }
+    },
+    "headroom_every_steps": 4,
+    "name": "legacy_08",
+    "overrides": {
+      "loads.mc_load_multiplier": 1.1089307097240793
+    },
+    "seed": 2025208924,
+    "thermal_profile": "iec_example_onan",
+    "variant": "DT-REF"
+  },
+  {
+    "bess_kwh": 0,
+    "controller": {
+      "name": "no_control",
+      "params": {}
+    },
+    "days": {
+      "n": 3,
+      "pick": "hottest_contiguous"
+    },
+    "events": {
+      "overrides": {
+        "disable": [
+          "outages",
+          "comms",
+          "meter",
+          "timeouts"
+        ]
+      }
+    },
+    "family": "legacy",
+    "forecaster": {
+      "name": "persistence",
+      "params": {
+        "spread_frac": 0.1
+      }
+    },
+    "headroom_every_steps": 4,
+    "name": "legacy_09",
+    "overrides": {
+      "loads.mc_load_multiplier": 0.9635400628082216
+    },
+    "seed": 247957994,
+    "thermal_profile": "iec_example_onan",
+    "variant": "DT-REF"
+  },
+  {
+    "bess_kwh": 0,
+    "controller": {
+      "name": "no_control",
+      "params": {}
+    },
+    "days": {
+      "n": 3,
+      "pick": "hottest_contiguous"
+    },
+    "events": {
+      "overrides": {
+        "disable": [
+          "outages",
+          "comms",
+          "meter",
+          "timeouts"
+        ]
+      }
+    },
+    "family": "legacy",
+    "forecaster": {
+      "name": "persistence",
+      "params": {
+        "spread_frac": 0.1
+      }
+    },
+    "headroom_every_steps": 4,
+    "name": "legacy_10",
+    "overrides": {
+      "loads.mc_load_multiplier": 1.0026598665061914
+    },
+    "seed": 1602996021,
+    "thermal_profile": "iec_example_onan",
+    "variant": "DT-REF"
+  },
+  {
+    "bess_kwh": 0,
+    "controller": {
+      "name": "no_control",
+      "params": {}
+    },
+    "days": {
+      "n": 3,
+      "pick": "hottest_contiguous"
+    },
+    "events": {
+      "overrides": {
+        "disable": [
+          "outages",
+          "comms",
+          "meter",
+          "timeouts"
+        ]
+      }
+    },
+    "family": "legacy",
+    "forecaster": {
+      "name": "persistence",
+      "params": {
+        "spread_frac": 0.1
+      }
+    },
+    "headroom_every_steps": 4,
+    "name": "legacy_11",
+    "overrides": {
+      "loads.mc_load_multiplier": 1.0762879535050354
+    },
+    "seed": 98958983,
+    "thermal_profile": "iec_example_onan",
+    "variant": "DT-REF"
+  },
+  {
+    "bess_kwh": 30,
+    "bess_topology": "lv_busbar",
+    "controller": {
+      "name": "battery_only",
+      "params": {}
+    },
+    "days": {
+      "end": "2025-04-21",
+      "start": "2025-04-18"
+    },
+    "events": {
+      "overrides": {
+        "disable": [
+          "comms",
+          "meter",
+          "timeouts"
+        ],
+        "outage_profile": "scaled_rural"
+      }
+    },
+    "family": "sampled",
+    "forecaster": {
+      "name": "persistence",
+      "params": {
+        "spread_frac": 0.1
+      }
+    },
+    "headroom_every_steps": 4,
+    "name": "sampled_00",
+    "overrides": {
+      "bess.p_max_kw": 15,
+      "bess.soc_init": 0.5719217438137567,
+      "loads.mc_load_multiplier": 0.8580120650600479
+    },
+    "seed": 1554886156,
+    "variant": "DT-REF"
+  },
+  {
+    "bess_kwh": 30,
+    "bess_topology": "lv_busbar",
+    "controller": {
+      "name": "battery_only",
+      "params": {}
+    },
+    "days": {
+      "end": "2025-06-22",
+      "start": "2025-06-19"
+    },
+    "events": {
+      "overrides": {
+        "disable": [
+          "comms",
+          "meter",
+          "timeouts"
+        ],
+        "outage_profile": "scaled_urban"
+      }
+    },
+    "family": "sampled",
+    "forecaster": {
+      "name": "persistence",
+      "params": {
+        "spread_frac": 0.1
+      }
+    },
+    "headroom_every_steps": 4,
+    "name": "sampled_01",
+    "overrides": {
+      "bess.p_max_kw": 15,
+      "bess.soc_init": 0.9394883589395044,
+      "loads.mc_load_multiplier": 1.0701750947800424
+    },
+    "seed": 545452740,
+    "variant": "DT-REF"
+  },
+  {
+    "bess_kwh": 30,
+    "bess_topology": "lv_busbar",
+    "controller": {
+      "name": "battery_only",
+      "params": {}
+    },
+    "days": {
+      "end": "2025-05-11",
+      "start": "2025-05-08"
+    },
+    "events": {
+      "overrides": {
+        "disable": [
+          "comms",
+          "meter",
+          "timeouts"
+        ],
+        "outage_profile": "scaled_rural"
+      }
+    },
+    "family": "sampled",
+    "forecaster": {
+      "name": "persistence",
+      "params": {
+        "spread_frac": 0.1
+      }
+    },
+    "headroom_every_steps": 4,
+    "name": "sampled_02",
+    "overrides": {
+      "bess.p_max_kw": 15,
+      "bess.soc_init": 0.5842478712554133,
+      "loads.mc_load_multiplier": 0.8978515386311733
+    },
+    "seed": 832802607,
+    "variant": "DT-REF"
+  },
+  {
+    "bess_kwh": 30,
+    "bess_topology": "lv_busbar",
+    "controller": {
+      "name": "battery_only",
+      "params": {}
+    },
+    "days": {
+      "end": "2025-06-27",
+      "start": "2025-06-24"
+    },
+    "events": {
+      "overrides": {
+        "disable": [
+          "comms",
+          "meter",
+          "timeouts"
+        ],
+        "outage_profile": "scaled_urban"
+      }
+    },
+    "family": "sampled",
+    "forecaster": {
+      "name": "persistence",
+      "params": {
+        "spread_frac": 0.1
+      }
+    },
+    "headroom_every_steps": 4,
+    "name": "sampled_03",
+    "overrides": {
+      "bess.p_max_kw": 15,
+      "bess.soc_init": 0.7018521355972979,
+      "loads.mc_load_multiplier": 0.9791357629592832
+    },
+    "seed": 306223539,
+    "variant": "DT-REF"
+  },
+  {
+    "bess_kwh": 30,
+    "bess_topology": "lv_busbar",
+    "controller": {
+      "name": "battery_only",
+      "params": {}
+    },
+    "days": {
+      "end": "2024-04-04",
+      "start": "2024-04-01"
+    },
+    "events": {
+      "overrides": {
+        "disable": [
+          "comms",
+          "meter",
+          "timeouts"
+        ],
+        "outage_profile": "scaled_urban"
+      }
+    },
+    "family": "sampled",
+    "forecaster": {
+      "name": "persistence",
+      "params": {
+        "spread_frac": 0.1
+      }
+    },
+    "headroom_every_steps": 4,
+    "name": "sampled_04",
+    "overrides": {
+      "bess.p_max_kw": 15,
+      "bess.soc_init": 0.745887363349441,
+      "loads.mc_load_multiplier": 0.8687492049879073
+    },
+    "seed": 1778053367,
+    "variant": "DT-REF"
+  },
+  {
+    "bess_kwh": 30,
+    "bess_topology": "lv_busbar",
+    "controller": {
+      "name": "battery_only",
+      "params": {}
+    },
+    "days": {
+      "end": "2024-04-28",
+      "start": "2024-04-25"
+    },
+    "events": {
+      "overrides": {
+        "disable": [
+          "comms",
+          "meter",
+          "timeouts"
+        ],
+        "outage_profile": "scaled_urban"
+      }
+    },
+    "family": "sampled",
+    "forecaster": {
+      "name": "persistence",
+      "params": {
+        "spread_frac": 0.1
+      }
+    },
+    "headroom_every_steps": 4,
+    "name": "sampled_05",
+    "overrides": {
+      "bess.p_max_kw": 15,
+      "bess.soc_init": 0.8149385797169229,
+      "loads.mc_load_multiplier": 0.9827524504744045
+    },
+    "seed": 1809872097,
+    "variant": "DT-REF"
+  },
+  {
+    "bess_kwh": 30,
+    "bess_topology": "lv_busbar",
+    "controller": {
+      "name": "battery_only",
+      "params": {}
+    },
+    "days": {
+      "end": "2024-06-19",
+      "start": "2024-06-16"
+    },
+    "events": {
+      "overrides": {
+        "disable": [
+          "comms",
+          "meter",
+          "timeouts"
+        ],
+        "outage_profile": "scaled_urban"
+      }
+    },
+    "family": "sampled",
+    "forecaster": {
+      "name": "persistence",
+      "params": {
+        "spread_frac": 0.1
+      }
+    },
+    "headroom_every_steps": 4,
+    "name": "sampled_06",
+    "overrides": {
+      "bess.p_max_kw": 15,
+      "bess.soc_init": 0.6527341717037894,
+      "loads.mc_load_multiplier": 0.9711008217835545
+    },
+    "seed": 355501279,
+    "variant": "DT-REF"
+  },
+  {
+    "bess_kwh": 30,
+    "bess_topology": "lv_busbar",
+    "controller": {
+      "name": "battery_only",
+      "params": {}
+    },
+    "days": {
+      "end": "2024-05-28",
+      "start": "2024-05-25"
+    },
+    "events": {
+      "overrides": {
+        "disable": [
+          "comms",
+          "meter",
+          "timeouts"
+        ],
+        "outage_profile": "scaled_urban"
+      }
+    },
+    "family": "sampled",
+    "forecaster": {
+      "name": "persistence",
+      "params": {
+        "spread_frac": 0.1
+      }
+    },
+    "headroom_every_steps": 4,
+    "name": "sampled_07",
+    "overrides": {
+      "bess.p_max_kw": 15,
+      "bess.soc_init": 0.9133623762718245,
+      "loads.mc_load_multiplier": 0.9664250649590268
+    },
+    "seed": 1874679131,
+    "variant": "DT-REF"
+  },
+  {
+    "bess_kwh": 30,
+    "bess_topology": "lv_busbar",
+    "controller": {
+      "name": "battery_only",
+      "params": {}
+    },
+    "days": {
+      "end": "2024-05-16",
+      "start": "2024-05-13"
+    },
+    "events": {
+      "overrides": {
+        "disable": [
+          "comms",
+          "meter",
+          "timeouts"
+        ],
+        "outage_profile": "scaled_urban"
+      }
+    },
+    "family": "sampled",
+    "forecaster": {
+      "name": "persistence",
+      "params": {
+        "spread_frac": 0.1
+      }
+    },
+    "headroom_every_steps": 4,
+    "name": "sampled_08",
+    "overrides": {
+      "bess.p_max_kw": 15,
+      "bess.soc_init": 0.7575433639767706,
+      "loads.mc_load_multiplier": 1.1332281037865157
+    },
+    "seed": 743166461,
+    "variant": "DT-REF"
+  },
+  {
+    "bess_kwh": 30,
+    "bess_topology": "lv_busbar",
+    "controller": {
+      "name": "battery_only",
+      "params": {}
+    },
+    "days": {
+      "end": "2025-04-17",
+      "start": "2025-04-14"
+    },
+    "events": {
+      "overrides": {
+        "disable": [
+          "comms",
+          "meter",
+          "timeouts"
+        ],
+        "outage_profile": "scaled_urban"
+      }
+    },
+    "family": "sampled",
+    "forecaster": {
+      "name": "persistence",
+      "params": {
+        "spread_frac": 0.1
+      }
+    },
+    "headroom_every_steps": 4,
+    "name": "sampled_09",
+    "overrides": {
+      "bess.p_max_kw": 15,
+      "bess.soc_init": 0.5481745960044312,
+      "loads.mc_load_multiplier": 0.9918366174187057
+    },
+    "seed": 801412919,
+    "variant": "DT-REF"
+  },
+  {
+    "bess_kwh": 30,
+    "bess_topology": "lv_busbar",
+    "controller": {
+      "name": "battery_only",
+      "params": {}
+    },
+    "days": {
+      "end": "2025-04-04",
+      "start": "2025-04-01"
+    },
+    "events": {
+      "overrides": {
+        "disable": [
+          "comms",
+          "meter",
+          "timeouts"
+        ],
+        "outage_profile": "scaled_urban"
+      }
+    },
+    "family": "sampled",
+    "forecaster": {
+      "name": "persistence",
+      "params": {
+        "spread_frac": 0.1
+      }
+    },
+    "headroom_every_steps": 4,
+    "name": "sampled_10",
+    "overrides": {
+      "bess.p_max_kw": 15,
+      "bess.soc_init": 0.5218176700957705,
+      "loads.mc_load_multiplier": 0.9461781470734646
+    },
+    "seed": 995791794,
+    "variant": "DT-REF"
+  },
+  {
+    "bess_kwh": 30,
+    "bess_topology": "lv_busbar",
+    "controller": {
+      "name": "battery_only",
+      "params": {}
+    },
+    "days": {
+      "end": "2024-06-29",
+      "start": "2024-06-26"
+    },
+    "events": {
+      "overrides": {
+        "disable": [
+          "comms",
+          "meter",
+          "timeouts"
+        ],
+        "outage_profile": "scaled_rural"
+      }
+    },
+    "family": "sampled",
+    "forecaster": {
+      "name": "persistence",
+      "params": {
+        "spread_frac": 0.1
+      }
+    },
+    "headroom_every_steps": 4,
+    "name": "sampled_11",
+    "overrides": {
+      "bess.p_max_kw": 15,
+      "bess.soc_init": 0.8025000461783034,
+      "loads.mc_load_multiplier": 0.9401440926909764
+    },
+    "seed": 1237933317,
+    "variant": "DT-REF"
+  },
+  {
+    "bess_kwh": 30,
+    "bess_topology": "lv_busbar",
+    "controller": {
+      "name": "battery_only",
+      "params": {}
+    },
+    "days": {
+      "end": "2024-05-21",
+      "start": "2024-05-18"
+    },
+    "events": {
+      "overrides": {
+        "disable": [
+          "comms",
+          "meter",
+          "timeouts"
+        ],
+        "outages": [
+          [
+            "2024-05-18 07:45:00",
+            "2024-05-18 14:00:00"
+          ],
+          [
+            "2024-05-19 12:00:00",
+            "2024-05-19 16:30:00"
+          ],
+          [
+            "2024-05-20 01:00:00",
+            "2024-05-20 07:30:00"
+          ]
+        ]
+      }
+    },
+    "family": "long",
+    "forecaster": {
+      "name": "persistence",
+      "params": {
+        "spread_frac": 0.1
+      }
+    },
+    "headroom_every_steps": 4,
+    "name": "long_00",
+    "overrides": {
+      "bess.p_max_kw": 15,
+      "bess.soc_init": 0.7469308989813102,
+      "loads.mc_load_multiplier": 0.9291006252376975
+    },
+    "seed": 2093228962,
+    "variant": "DT-REF"
+  },
+  {
+    "bess_kwh": 30,
+    "bess_topology": "lv_busbar",
+    "controller": {
+      "name": "battery_only",
+      "params": {}
+    },
+    "days": {
+      "end": "2024-05-19",
+      "start": "2024-05-16"
+    },
+    "events": {
+      "overrides": {
+        "disable": [
+          "comms",
+          "meter",
+          "timeouts"
+        ],
+        "outages": [
+          [
+            "2024-05-16 03:30:00",
+            "2024-05-16 10:45:00"
+          ],
+          [
+            "2024-05-17 13:15:00",
+            "2024-05-17 20:00:00"
+          ],
+          [
+            "2024-05-18 08:00:00",
+            "2024-05-18 12:45:00"
+          ]
+        ]
+      }
+    },
+    "family": "long",
+    "forecaster": {
+      "name": "persistence",
+      "params": {
+        "spread_frac": 0.1
+      }
+    },
+    "headroom_every_steps": 4,
+    "name": "long_01",
+    "overrides": {
+      "bess.p_max_kw": 15,
+      "bess.soc_init": 0.6584484194962729,
+      "loads.mc_load_multiplier": 1.145594906255257
+    },
+    "seed": 1830998051,
+    "variant": "DT-REF"
+  },
+  {
+    "bess_kwh": 30,
+    "bess_topology": "lv_busbar",
+    "controller": {
+      "name": "battery_only",
+      "params": {}
+    },
+    "days": {
+      "end": "2024-06-04",
+      "start": "2024-06-01"
+    },
+    "events": {
+      "overrides": {
+        "disable": [
+          "comms",
+          "meter",
+          "timeouts"
+        ],
+        "outages": [
+          [
+            "2024-06-01 11:00:00",
+            "2024-06-01 15:00:00"
+          ],
+          [
+            "2024-06-02 06:00:00",
+            "2024-06-02 12:15:00"
+          ],
+          [
+            "2024-06-03 06:15:00",
+            "2024-06-03 12:30:00"
+          ]
+        ]
+      }
+    },
+    "family": "long",
+    "forecaster": {
+      "name": "persistence",
+      "params": {
+        "spread_frac": 0.1
+      }
+    },
+    "headroom_every_steps": 4,
+    "name": "long_02",
+    "overrides": {
+      "bess.p_max_kw": 15,
+      "bess.soc_init": 0.6096927235413261,
+      "loads.mc_load_multiplier": 1.0024490344110828
+    },
+    "seed": 554924074,
+    "variant": "DT-REF"
+  },
+  {
+    "bess_kwh": 30,
+    "bess_topology": "lv_busbar",
+    "controller": {
+      "name": "battery_only",
+      "params": {}
+    },
+    "days": {
+      "end": "2024-05-26",
+      "start": "2024-05-23"
+    },
+    "events": {
+      "overrides": {
+        "disable": [
+          "comms",
+          "meter",
+          "timeouts"
+        ],
+        "outages": [
+          [
+            "2024-05-23 04:45:00",
+            "2024-05-23 11:30:00"
+          ],
+          [
+            "2024-05-24 03:45:00",
+            "2024-05-24 08:45:00"
+          ],
+          [
+            "2024-05-25 01:15:00",
+            "2024-05-25 08:30:00"
+          ]
+        ]
+      }
+    },
+    "family": "long",
+    "forecaster": {
+      "name": "persistence",
+      "params": {
+        "spread_frac": 0.1
+      }
+    },
+    "headroom_every_steps": 4,
+    "name": "long_03",
+    "overrides": {
+      "bess.p_max_kw": 15,
+      "bess.soc_init": 0.4832565086291316,
+      "loads.mc_load_multiplier": 1.0381798112770522
+    },
+    "seed": 1792282114,
+    "variant": "DT-REF"
+  },
+  {
+    "bess_kwh": 30,
+    "bess_topology": "lv_busbar",
+    "controller": {
+      "name": "battery_only",
+      "params": {}
+    },
+    "days": {
+      "end": "2025-05-24",
+      "start": "2025-05-21"
+    },
+    "events": {
+      "overrides": {
+        "disable": [
+          "comms",
+          "meter",
+          "timeouts"
+        ],
+        "outages": [
+          [
+            "2025-05-21 13:15:00",
+            "2025-05-21 20:30:00"
+          ],
+          [
+            "2025-05-22 07:30:00",
+            "2025-05-22 14:45:00"
+          ],
+          [
+            "2025-05-23 11:45:00",
+            "2025-05-23 17:30:00"
+          ]
+        ]
+      }
+    },
+    "family": "long",
+    "forecaster": {
+      "name": "persistence",
+      "params": {
+        "spread_frac": 0.1
+      }
+    },
+    "headroom_every_steps": 4,
+    "name": "long_04",
+    "overrides": {
+      "bess.p_max_kw": 15,
+      "bess.soc_init": 0.8325975263309932,
+      "loads.mc_load_multiplier": 0.8961014712569096
+    },
+    "seed": 1753100056,
+    "variant": "DT-REF"
+  },
+  {
+    "bess_kwh": 30,
+    "bess_topology": "lv_busbar",
+    "controller": {
+      "name": "battery_only",
+      "params": {}
+    },
+    "days": {
+      "end": "2025-04-15",
+      "start": "2025-04-12"
+    },
+    "events": {
+      "overrides": {
+        "disable": [
+          "comms",
+          "meter",
+          "timeouts"
+        ],
+        "outages": [
+          [
+            "2025-04-12 01:00:00",
+            "2025-04-12 07:45:00"
+          ],
+          [
+            "2025-04-13 00:15:00",
+            "2025-04-13 08:15:00"
+          ],
+          [
+            "2025-04-14 11:00:00",
+            "2025-04-14 15:45:00"
+          ]
+        ]
+      }
+    },
+    "family": "long",
+    "forecaster": {
+      "name": "persistence",
+      "params": {
+        "spread_frac": 0.1
+      }
+    },
+    "headroom_every_steps": 4,
+    "name": "long_05",
+    "overrides": {
+      "bess.p_max_kw": 15,
+      "bess.soc_init": 0.7878525813106155,
+      "loads.mc_load_multiplier": 0.8921292094756653
+    },
+    "seed": 1405636378,
+    "variant": "DT-REF"
+  },
+  {
+    "bess_kwh": 30,
+    "bess_topology": "lv_busbar",
+    "controller": {
+      "name": "battery_only",
+      "params": {}
+    },
+    "days": {
+      "end": "2025-05-13",
+      "start": "2025-05-10"
+    },
+    "events": {
+      "overrides": {
+        "disable": [
+          "comms",
+          "meter",
+          "timeouts"
+        ],
+        "outages": [
+          [
+            "2025-05-10 08:45:00",
+            "2025-05-10 13:45:00"
+          ],
+          [
+            "2025-05-11 01:45:00",
+            "2025-05-11 07:45:00"
+          ],
+          [
+            "2025-05-12 02:15:00",
+            "2025-05-12 07:00:00"
+          ]
+        ]
+      }
+    },
+    "family": "long",
+    "forecaster": {
+      "name": "persistence",
+      "params": {
+        "spread_frac": 0.1
+      }
+    },
+    "headroom_every_steps": 4,
+    "name": "long_06",
+    "overrides": {
+      "bess.p_max_kw": 15,
+      "bess.soc_init": 0.8213495918219784,
+      "loads.mc_load_multiplier": 0.9145973598846707
+    },
+    "seed": 2040210495,
+    "variant": "DT-REF"
+  },
+  {
+    "bess_kwh": 30,
+    "bess_topology": "lv_busbar",
+    "controller": {
+      "name": "battery_only",
+      "params": {}
+    },
+    "days": {
+      "end": "2024-04-16",
+      "start": "2024-04-13"
+    },
+    "events": {
+      "overrides": {
+        "disable": [
+          "comms",
+          "meter",
+          "timeouts"
+        ],
+        "outages": [
+          [
+            "2024-04-13 10:30:00",
+            "2024-04-13 15:45:00"
+          ],
+          [
+            "2024-04-14 07:15:00",
+            "2024-04-14 14:15:00"
+          ],
+          [
+            "2024-04-15 10:15:00",
+            "2024-04-15 17:15:00"
+          ]
+        ]
+      }
+    },
+    "family": "long",
+    "forecaster": {
+      "name": "persistence",
+      "params": {
+        "spread_frac": 0.1
+      }
+    },
+    "headroom_every_steps": 4,
+    "name": "long_07",
+    "overrides": {
+      "bess.p_max_kw": 15,
+      "bess.soc_init": 0.926170927957138,
+      "loads.mc_load_multiplier": 0.8712778239495813
+    },
+    "seed": 195041009,
+    "variant": "DT-REF"
+  },
+  {
+    "bess_kwh": 30,
+    "bess_topology": "lv_busbar",
+    "controller": {
+      "name": "battery_only",
+      "params": {}
+    },
+    "days": {
+      "end": "2024-06-23",
+      "start": "2024-06-20"
+    },
+    "events": {
+      "overrides": {
+        "disable": [
+          "comms",
+          "meter",
+          "timeouts"
+        ],
+        "outages": [
+          [
+            "2024-06-20 10:45:00",
+            "2024-06-20 14:45:00"
+          ],
+          [
+            "2024-06-21 05:45:00",
+            "2024-06-21 13:45:00"
+          ],
+          [
+            "2024-06-22 01:00:00",
+            "2024-06-22 06:30:00"
+          ]
+        ]
+      }
+    },
+    "family": "long",
+    "forecaster": {
+      "name": "persistence",
+      "params": {
+        "spread_frac": 0.1
+      }
+    },
+    "headroom_every_steps": 4,
+    "name": "long_08",
+    "overrides": {
+      "bess.p_max_kw": 15,
+      "bess.soc_init": 0.939568496004922,
+      "loads.mc_load_multiplier": 1.0288073047127781
+    },
+    "seed": 1715785062,
+    "variant": "DT-REF"
+  },
+  {
+    "bess_kwh": 30,
+    "bess_topology": "lv_busbar",
+    "controller": {
+      "name": "battery_only",
+      "params": {}
+    },
+    "days": {
+      "end": "2025-05-10",
+      "start": "2025-05-07"
+    },
+    "events": {
+      "overrides": {
+        "disable": [
+          "comms",
+          "meter",
+          "timeouts"
+        ],
+        "outages": [
+          [
+            "2025-05-07 11:15:00",
+            "2025-05-07 19:15:00"
+          ],
+          [
+            "2025-05-08 10:00:00",
+            "2025-05-08 18:00:00"
+          ],
+          [
+            "2025-05-09 04:15:00",
+            "2025-05-09 10:00:00"
+          ]
+        ]
+      }
+    },
+    "family": "long",
+    "forecaster": {
+      "name": "persistence",
+      "params": {
+        "spread_frac": 0.1
+      }
+    },
+    "headroom_every_steps": 4,
+    "name": "long_09",
+    "overrides": {
+      "bess.p_max_kw": 15,
+      "bess.soc_init": 0.46189744357332146,
+      "loads.mc_load_multiplier": 1.0550099262467736
+    },
+    "seed": 1409866515,
+    "variant": "DT-REF"
+  },
+  {
+    "bess_kwh": 30,
+    "bess_topology": "lv_busbar",
+    "controller": {
+      "name": "battery_only",
+      "params": {}
+    },
+    "days": {
+      "end": "2024-04-18",
+      "start": "2024-04-15"
+    },
+    "events": {
+      "overrides": {
+        "disable": [
+          "comms",
+          "meter",
+          "timeouts"
+        ],
+        "outages": [
+          [
+            "2024-04-15 05:15:00",
+            "2024-04-15 11:45:00"
+          ],
+          [
+            "2024-04-16 05:15:00",
+            "2024-04-16 10:30:00"
+          ],
+          [
+            "2024-04-17 14:45:00",
+            "2024-04-17 19:30:00"
+          ]
+        ]
+      }
+    },
+    "family": "long",
+    "forecaster": {
+      "name": "persistence",
+      "params": {
+        "spread_frac": 0.1
+      }
+    },
+    "headroom_every_steps": 4,
+    "name": "long_10",
+    "overrides": {
+      "bess.p_max_kw": 15,
+      "bess.soc_init": 0.7905715415820205,
+      "loads.mc_load_multiplier": 1.0881330146367194
+    },
+    "seed": 1519845577,
+    "variant": "DT-REF"
+  },
+  {
+    "bess_kwh": 30,
+    "bess_topology": "lv_busbar",
+    "controller": {
+      "name": "battery_only",
+      "params": {}
+    },
+    "days": {
+      "end": "2024-06-04",
+      "start": "2024-06-01"
+    },
+    "events": {
+      "overrides": {
+        "disable": [
+          "comms",
+          "meter",
+          "timeouts"
+        ],
+        "outages": [
+          [
+            "2024-06-01 05:45:00",
+            "2024-06-01 12:15:00"
+          ],
+          [
+            "2024-06-02 15:00:00",
+            "2024-06-02 19:00:00"
+          ],
+          [
+            "2024-06-03 09:30:00",
+            "2024-06-03 16:30:00"
+          ]
+        ]
+      }
+    },
+    "family": "long",
+    "forecaster": {
+      "name": "persistence",
+      "params": {
+        "spread_frac": 0.1
+      }
+    },
+    "headroom_every_steps": 4,
+    "name": "long_11",
+    "overrides": {
+      "bess.p_max_kw": 15,
+      "bess.soc_init": 0.9417336104489906,
+      "loads.mc_load_multiplier": 0.8685234747422489
+    },
+    "seed": 1201628943,
+    "variant": "DT-REF"
+  },
+  {
+    "bess_kwh": 30,
+    "bess_topology": "lv_busbar",
+    "controller": {
+      "name": "battery_only",
+      "params": {}
+    },
+    "days": {
+      "end": "2025-06-22",
+      "start": "2025-06-19"
+    },
+    "events": {
+      "overrides": {
+        "disable": [
+          "comms",
+          "meter",
+          "timeouts"
+        ],
+        "outages": [
+          [
+            "2025-06-19 05:15:00",
+            "2025-06-19 08:30:00"
+          ],
+          [
+            "2025-06-19 09:15:00",
+            "2025-06-19 12:45:00"
+          ],
+          [
+            "2025-06-20 13:45:00",
+            "2025-06-20 16:45:00"
+          ],
+          [
+            "2025-06-20 17:00:00",
+            "2025-06-20 21:00:00"
+          ],
+          [
+            "2025-06-21 04:30:00",
+            "2025-06-21 08:30:00"
+          ],
+          [
+            "2025-06-21 08:45:00",
+            "2025-06-21 11:30:00"
+          ]
+        ]
+      }
+    },
+    "family": "clustered",
+    "forecaster": {
+      "name": "persistence",
+      "params": {
+        "spread_frac": 0.1
+      }
+    },
+    "headroom_every_steps": 4,
+    "name": "clustered_00",
+    "overrides": {
+      "bess.p_max_kw": 15,
+      "bess.soc_init": 0.870514846271328,
+      "loads.mc_load_multiplier": 0.928690675192467
+    },
+    "seed": 1661704538,
+    "variant": "DT-REF"
+  },
+  {
+    "bess_kwh": 30,
+    "bess_topology": "lv_busbar",
+    "controller": {
+      "name": "battery_only",
+      "params": {}
+    },
+    "days": {
+      "end": "2025-06-03",
+      "start": "2025-05-31"
+    },
+    "events": {
+      "overrides": {
+        "disable": [
+          "comms",
+          "meter",
+          "timeouts"
+        ],
+        "outages": [
+          [
+            "2025-05-31 05:45:00",
+            "2025-05-31 08:45:00"
+          ],
+          [
+            "2025-05-31 09:00:00",
+            "2025-05-31 11:45:00"
+          ],
+          [
+            "2025-06-01 02:30:00",
+            "2025-06-01 06:00:00"
+          ],
+          [
+            "2025-06-01 06:45:00",
+            "2025-06-01 10:45:00"
+          ],
+          [
+            "2025-06-02 08:45:00",
+            "2025-06-02 10:45:00"
+          ],
+          [
+            "2025-06-02 11:30:00",
+            "2025-06-02 13:30:00"
+          ]
+        ]
+      }
+    },
+    "family": "clustered",
+    "forecaster": {
+      "name": "persistence",
+      "params": {
+        "spread_frac": 0.1
+      }
+    },
+    "headroom_every_steps": 4,
+    "name": "clustered_01",
+    "overrides": {
+      "bess.p_max_kw": 15,
+      "bess.soc_init": 0.47650008968463675,
+      "loads.mc_load_multiplier": 0.9298998112761209
+    },
+    "seed": 1925725497,
+    "variant": "DT-REF"
+  },
+  {
+    "bess_kwh": 30,
+    "bess_topology": "lv_busbar",
+    "controller": {
+      "name": "battery_only",
+      "params": {}
+    },
+    "days": {
+      "end": "2025-05-14",
+      "start": "2025-05-11"
+    },
+    "events": {
+      "overrides": {
+        "disable": [
+          "comms",
+          "meter",
+          "timeouts"
+        ],
+        "outages": [
+          [
+            "2025-05-11 03:45:00",
+            "2025-05-11 05:45:00"
+          ],
+          [
+            "2025-05-11 06:15:00",
+            "2025-05-11 09:45:00"
+          ],
+          [
+            "2025-05-12 01:00:00",
+            "2025-05-12 03:15:00"
+          ],
+          [
+            "2025-05-12 03:45:00",
+            "2025-05-12 07:15:00"
+          ],
+          [
+            "2025-05-13 02:00:00",
+            "2025-05-13 05:45:00"
+          ],
+          [
+            "2025-05-13 06:45:00",
+            "2025-05-13 10:00:00"
+          ]
+        ]
+      }
+    },
+    "family": "clustered",
+    "forecaster": {
+      "name": "persistence",
+      "params": {
+        "spread_frac": 0.1
+      }
+    },
+    "headroom_every_steps": 4,
+    "name": "clustered_02",
+    "overrides": {
+      "bess.p_max_kw": 15,
+      "bess.soc_init": 0.7118212537836879,
+      "loads.mc_load_multiplier": 0.9298813125688119
+    },
+    "seed": 439543505,
+    "variant": "DT-REF"
+  },
+  {
+    "bess_kwh": 30,
+    "bess_topology": "lv_busbar",
+    "controller": {
+      "name": "battery_only",
+      "params": {}
+    },
+    "days": {
+      "end": "2024-04-25",
+      "start": "2024-04-22"
+    },
+    "events": {
+      "overrides": {
+        "disable": [
+          "comms",
+          "meter",
+          "timeouts"
+        ],
+        "outages": [
+          [
+            "2024-04-22 14:00:00",
+            "2024-04-22 16:30:00"
+          ],
+          [
+            "2024-04-22 17:30:00",
+            "2024-04-22 20:00:00"
+          ],
+          [
+            "2024-04-23 06:00:00",
+            "2024-04-23 08:30:00"
+          ],
+          [
+            "2024-04-23 09:30:00",
+            "2024-04-23 11:45:00"
+          ],
+          [
+            "2024-04-24 05:15:00",
+            "2024-04-24 08:00:00"
+          ],
+          [
+            "2024-04-24 08:15:00",
+            "2024-04-24 11:15:00"
+          ]
+        ]
+      }
+    },
+    "family": "clustered",
+    "forecaster": {
+      "name": "persistence",
+      "params": {
+        "spread_frac": 0.1
+      }
+    },
+    "headroom_every_steps": 4,
+    "name": "clustered_03",
+    "overrides": {
+      "bess.p_max_kw": 15,
+      "bess.soc_init": 0.6863461563176434,
+      "loads.mc_load_multiplier": 1.0141259702207333
+    },
+    "seed": 1151002064,
+    "variant": "DT-REF"
+  },
+  {
+    "bess_kwh": 30,
+    "bess_topology": "lv_busbar",
+    "controller": {
+      "name": "battery_only",
+      "params": {}
+    },
+    "days": {
+      "end": "2024-06-01",
+      "start": "2024-05-29"
+    },
+    "events": {
+      "overrides": {
+        "disable": [
+          "comms",
+          "meter",
+          "timeouts"
+        ],
+        "outages": [
+          [
+            "2024-05-29 14:30:00",
+            "2024-05-29 17:15:00"
+          ],
+          [
+            "2024-05-29 18:00:00",
+            "2024-05-29 20:15:00"
+          ],
+          [
+            "2024-05-30 06:00:00",
+            "2024-05-30 09:30:00"
+          ],
+          [
+            "2024-05-30 09:45:00",
+            "2024-05-30 12:45:00"
+          ],
+          [
+            "2024-05-31 00:15:00",
+            "2024-05-31 02:15:00"
+          ],
+          [
+            "2024-05-31 02:30:00",
+            "2024-05-31 05:00:00"
+          ]
+        ]
+      }
+    },
+    "family": "clustered",
+    "forecaster": {
+      "name": "persistence",
+      "params": {
+        "spread_frac": 0.1
+      }
+    },
+    "headroom_every_steps": 4,
+    "name": "clustered_04",
+    "overrides": {
+      "bess.p_max_kw": 15,
+      "bess.soc_init": 0.603523316062873,
+      "loads.mc_load_multiplier": 1.025664540067722
+    },
+    "seed": 652555548,
+    "variant": "DT-REF"
+  },
+  {
+    "bess_kwh": 30,
+    "bess_topology": "lv_busbar",
+    "controller": {
+      "name": "battery_only",
+      "params": {}
+    },
+    "days": {
+      "end": "2024-06-09",
+      "start": "2024-06-06"
+    },
+    "events": {
+      "overrides": {
+        "disable": [
+          "comms",
+          "meter",
+          "timeouts"
+        ],
+        "outages": [
+          [
+            "2024-06-06 00:45:00",
+            "2024-06-06 04:45:00"
+          ],
+          [
+            "2024-06-06 05:00:00",
+            "2024-06-06 07:45:00"
+          ],
+          [
+            "2024-06-07 08:30:00",
+            "2024-06-07 12:15:00"
+          ],
+          [
+            "2024-06-07 13:15:00",
+            "2024-06-07 17:15:00"
+          ],
+          [
+            "2024-06-08 05:00:00",
+            "2024-06-08 07:15:00"
+          ],
+          [
+            "2024-06-08 07:30:00",
+            "2024-06-08 10:45:00"
+          ]
+        ]
+      }
+    },
+    "family": "clustered",
+    "forecaster": {
+      "name": "persistence",
+      "params": {
+        "spread_frac": 0.1
+      }
+    },
+    "headroom_every_steps": 4,
+    "name": "clustered_05",
+    "overrides": {
+      "bess.p_max_kw": 15,
+      "bess.soc_init": 0.45388475637198417,
+      "loads.mc_load_multiplier": 0.9404323501416867
+    },
+    "seed": 1289453812,
+    "variant": "DT-REF"
+  },
+  {
+    "bess_kwh": 30,
+    "bess_topology": "lv_busbar",
+    "controller": {
+      "name": "battery_only",
+      "params": {}
+    },
+    "days": {
+      "end": "2025-06-23",
+      "start": "2025-06-20"
+    },
+    "events": {
+      "overrides": {
+        "disable": [
+          "comms",
+          "meter",
+          "timeouts"
+        ],
+        "outages": [
+          [
+            "2025-06-20 01:00:00",
+            "2025-06-20 03:45:00"
+          ],
+          [
+            "2025-06-20 04:30:00",
+            "2025-06-20 08:30:00"
+          ],
+          [
+            "2025-06-21 00:00:00",
+            "2025-06-21 04:00:00"
+          ],
+          [
+            "2025-06-21 04:15:00",
+            "2025-06-21 08:15:00"
+          ],
+          [
+            "2025-06-22 13:00:00",
+            "2025-06-22 15:30:00"
+          ],
+          [
+            "2025-06-22 15:45:00",
+            "2025-06-22 18:00:00"
+          ]
+        ]
+      }
+    },
+    "family": "clustered",
+    "forecaster": {
+      "name": "persistence",
+      "params": {
+        "spread_frac": 0.1
+      }
+    },
+    "headroom_every_steps": 4,
+    "name": "clustered_06",
+    "overrides": {
+      "bess.p_max_kw": 15,
+      "bess.soc_init": 0.4803137681773796,
+      "loads.mc_load_multiplier": 1.0546888312886695
+    },
+    "seed": 1080878495,
+    "variant": "DT-REF"
+  },
+  {
+    "bess_kwh": 30,
+    "bess_topology": "lv_busbar",
+    "controller": {
+      "name": "battery_only",
+      "params": {}
+    },
+    "days": {
+      "end": "2024-05-08",
+      "start": "2024-05-05"
+    },
+    "events": {
+      "overrides": {
+        "disable": [
+          "comms",
+          "meter",
+          "timeouts"
+        ],
+        "outages": [
+          [
+            "2024-05-05 11:45:00",
+            "2024-05-05 14:15:00"
+          ],
+          [
+            "2024-05-05 15:15:00",
+            "2024-05-05 18:00:00"
+          ],
+          [
+            "2024-05-06 03:00:00",
+            "2024-05-06 06:00:00"
+          ],
+          [
+            "2024-05-06 07:00:00",
+            "2024-05-06 10:00:00"
+          ],
+          [
+            "2024-05-07 14:30:00",
+            "2024-05-07 16:45:00"
+          ],
+          [
+            "2024-05-07 17:00:00",
+            "2024-05-07 20:45:00"
+          ]
+        ]
+      }
+    },
+    "family": "clustered",
+    "forecaster": {
+      "name": "persistence",
+      "params": {
+        "spread_frac": 0.1
+      }
+    },
+    "headroom_every_steps": 4,
+    "name": "clustered_07",
+    "overrides": {
+      "bess.p_max_kw": 15,
+      "bess.soc_init": 0.7435642103659772,
+      "loads.mc_load_multiplier": 1.1463822689633347
+    },
+    "seed": 465491902,
+    "variant": "DT-REF"
+  },
+  {
+    "bess_kwh": 30,
+    "bess_topology": "lv_busbar",
+    "controller": {
+      "name": "battery_only",
+      "params": {}
+    },
+    "days": {
+      "end": "2024-05-24",
+      "start": "2024-05-21"
+    },
+    "events": {
+      "overrides": {
+        "disable": [
+          "comms",
+          "meter",
+          "timeouts"
+        ],
+        "outages": [
+          [
+            "2024-05-21 09:15:00",
+            "2024-05-21 12:00:00"
+          ],
+          [
+            "2024-05-21 12:15:00",
+            "2024-05-21 15:45:00"
+          ],
+          [
+            "2024-05-22 04:30:00",
+            "2024-05-22 08:00:00"
+          ],
+          [
+            "2024-05-22 08:45:00",
+            "2024-05-22 12:00:00"
+          ],
+          [
+            "2024-05-23 14:15:00",
+            "2024-05-23 17:45:00"
+          ],
+          [
+            "2024-05-23 18:30:00",
+            "2024-05-23 21:00:00"
+          ]
+        ]
+      }
+    },
+    "family": "clustered",
+    "forecaster": {
+      "name": "persistence",
+      "params": {
+        "spread_frac": 0.1
+      }
+    },
+    "headroom_every_steps": 4,
+    "name": "clustered_08",
+    "overrides": {
+      "bess.p_max_kw": 15,
+      "bess.soc_init": 0.8932736460816424,
+      "loads.mc_load_multiplier": 1.1040410983442228
+    },
+    "seed": 51434827,
+    "variant": "DT-REF"
+  },
+  {
+    "bess_kwh": 30,
+    "bess_topology": "lv_busbar",
+    "controller": {
+      "name": "battery_only",
+      "params": {}
+    },
+    "days": {
+      "end": "2024-04-30",
+      "start": "2024-04-27"
+    },
+    "events": {
+      "overrides": {
+        "disable": [
+          "comms",
+          "meter",
+          "timeouts"
+        ],
+        "outages": [
+          [
+            "2024-04-27 04:15:00",
+            "2024-04-27 07:30:00"
+          ],
+          [
+            "2024-04-27 08:15:00",
+            "2024-04-27 10:15:00"
+          ],
+          [
+            "2024-04-28 14:15:00",
+            "2024-04-28 17:00:00"
+          ],
+          [
+            "2024-04-28 18:00:00",
+            "2024-04-28 20:30:00"
+          ],
+          [
+            "2024-04-29 15:00:00",
+            "2024-04-29 17:30:00"
+          ],
+          [
+            "2024-04-29 18:30:00",
+            "2024-04-29 20:45:00"
+          ]
+        ]
+      }
+    },
+    "family": "clustered",
+    "forecaster": {
+      "name": "persistence",
+      "params": {
+        "spread_frac": 0.1
+      }
+    },
+    "headroom_every_steps": 4,
+    "name": "clustered_09",
+    "overrides": {
+      "bess.p_max_kw": 15,
+      "bess.soc_init": 0.591203004718003,
+      "loads.mc_load_multiplier": 1.0988957948218268
+    },
+    "seed": 1489968729,
+    "variant": "DT-REF"
+  },
+  {
+    "bess_kwh": 30,
+    "bess_topology": "lv_busbar",
+    "controller": {
+      "name": "battery_only",
+      "params": {}
+    },
+    "days": {
+      "end": "2025-05-06",
+      "start": "2025-05-03"
+    },
+    "events": {
+      "overrides": {
+        "disable": [
+          "comms",
+          "meter",
+          "timeouts"
+        ],
+        "outages": [
+          [
+            "2025-05-03 03:45:00",
+            "2025-05-03 07:45:00"
+          ],
+          [
+            "2025-05-03 08:30:00",
+            "2025-05-03 12:00:00"
+          ],
+          [
+            "2025-05-04 05:45:00",
+            "2025-05-04 09:30:00"
+          ],
+          [
+            "2025-05-04 10:30:00",
+            "2025-05-04 13:00:00"
+          ],
+          [
+            "2025-05-05 10:00:00",
+            "2025-05-05 14:00:00"
+          ],
+          [
+            "2025-05-05 14:45:00",
+            "2025-05-05 18:00:00"
+          ]
+        ]
+      }
+    },
+    "family": "clustered",
+    "forecaster": {
+      "name": "persistence",
+      "params": {
+        "spread_frac": 0.1
+      }
+    },
+    "headroom_every_steps": 4,
+    "name": "clustered_10",
+    "overrides": {
+      "bess.p_max_kw": 15,
+      "bess.soc_init": 0.8512727354035601,
+      "loads.mc_load_multiplier": 0.9345555902956396
+    },
+    "seed": 1055498509,
+    "variant": "DT-REF"
+  },
+  {
+    "bess_kwh": 30,
+    "bess_topology": "lv_busbar",
+    "controller": {
+      "name": "battery_only",
+      "params": {}
+    },
+    "days": {
+      "end": "2025-06-21",
+      "start": "2025-06-18"
+    },
+    "events": {
+      "overrides": {
+        "disable": [
+          "comms",
+          "meter",
+          "timeouts"
+        ],
+        "outages": [
+          [
+            "2025-06-18 00:00:00",
+            "2025-06-18 02:30:00"
+          ],
+          [
+            "2025-06-18 03:15:00",
+            "2025-06-18 06:45:00"
+          ],
+          [
+            "2025-06-19 12:15:00",
+            "2025-06-19 14:45:00"
+          ],
+          [
+            "2025-06-19 15:15:00",
+            "2025-06-19 18:30:00"
+          ],
+          [
+            "2025-06-20 07:30:00",
+            "2025-06-20 10:00:00"
+          ],
+          [
+            "2025-06-20 10:45:00",
+            "2025-06-20 13:30:00"
+          ]
+        ]
+      }
+    },
+    "family": "clustered",
+    "forecaster": {
+      "name": "persistence",
+      "params": {
+        "spread_frac": 0.1
+      }
+    },
+    "headroom_every_steps": 4,
+    "name": "clustered_11",
+    "overrides": {
+      "bess.p_max_kw": 15,
+      "bess.soc_init": 0.49618145931165886,
+      "loads.mc_load_multiplier": 0.972604750393686
+    },
+    "seed": 1821132371,
+    "variant": "DT-REF"
+  }
+]

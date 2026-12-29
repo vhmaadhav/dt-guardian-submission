@@ -1,0 +1,43 @@
+item,payer,beneficiary,evidence_review,unit,count,life_years,replacement,installation,status,source,factor,capex_low,annual_low,capex_central,annual_central,capex_high,annual_high,arm
+starters,prospective DISCOM,water operator,2026-12-24,pump,4,10.0,at end of life,included,assumption,capex.smart_relay_inr,,12600.0,1260.0,24000.0,2400.0,30240.0,3024.0,B
+starters,prospective DISCOM,water operator,2026-12-24,pump,4,10.0,at end of life,included,assumption,capex.smart_relay_inr,,12600.0,1260.0,24000.0,2400.0,30240.0,3024.0,C
+starters,prospective DISCOM,water operator,2026-12-24,pump,4,10.0,at end of life,included,assumption,capex.smart_relay_inr,,12600.0,1260.0,24000.0,2400.0,30240.0,3024.0,D
+starters,prospective DISCOM,water operator,2026-12-24,pump,4,10.0,at end of life,included,assumption,capex.smart_relay_inr,,12600.0,1260.0,24000.0,2400.0,30240.0,3024.0,E
+level_stop,prospective DISCOM,water operator,2026-12-24,tank,4,,recurring or unknown,unconfirmed,missing,,,,,,,,,B
+level_stop,prospective DISCOM,water operator,2026-12-24,tank,4,,recurring or unknown,unconfirmed,missing,,,,,,,,,C
+level_stop,prospective DISCOM,water operator,2026-12-24,tank,4,,recurring or unknown,unconfirmed,missing,,,,,,,,,D
+level_stop,prospective DISCOM,water operator,2026-12-24,tank,4,,recurring or unknown,unconfirmed,missing,,,,,,,,,E
+stock_telemetry,prospective DISCOM,water operator,2026-12-24,tank,4,,recurring or unknown,unconfirmed,missing,,,,,,,,,C
+stock_telemetry,prospective DISCOM,water operator,2026-12-24,tank,4,,recurring or unknown,unconfirmed,missing,,,,,,,,,D
+stock_telemetry,prospective DISCOM,water operator,2026-12-24,tank,4,,recurring or unknown,unconfirmed,missing,,,,,,,,,E
+gateway_with_modem,prospective DISCOM,DISCOM,2026-12-24,DT,1,10.0,at end of life,included,assumption,capex.edge_gateway_inr,,8000.0,800.0,16000.0,1600.0,30000.0,3000.0,D
+gateway_with_modem,prospective DISCOM,DISCOM,2026-12-24,DT,1,10.0,at end of life,included,assumption,capex.edge_gateway_inr,,8000.0,800.0,16000.0,1600.0,30000.0,3000.0,E
+meter_access_or_retrofit,prospective DISCOM,DISCOM,2026-12-24,DT,1,,recurring or unknown,unconfirmed,missing,,,,,,,,,D
+meter_access_or_retrofit,prospective DISCOM,DISCOM,2026-12-24,DT,1,,recurring or unknown,unconfirmed,missing,,,,,,,,,E
+utility_integration,prospective DISCOM,DISCOM,2026-12-24,DT,1,,recurring or unknown,unconfirmed,missing,,,,,,,,,D
+utility_integration,prospective DISCOM,DISCOM,2026-12-24,DT,1,,recurring or unknown,unconfirmed,missing,,,,,,,,,E
+sim,prospective DISCOM,DISCOM,2026-12-24,month,12,,recurring or unknown,recurring,assumption,opex.sim_inr_month,,,348.0,,1188.0,,2388.0,D
+sim,prospective DISCOM,DISCOM,2026-12-24,month,12,,recurring or unknown,recurring,assumption,opex.sim_inr_month,,,348.0,,1188.0,,2388.0,E
+operator,prospective DISCOM,water operator,2026-12-24,month,12,,recurring or unknown,recurring,assumption,opex.operator_inr_month,opex.operator_fte_per_dt,,4074.0,,9000.0,,21336.0,B
+operator,prospective DISCOM,water operator,2026-12-24,month,12,,recurring or unknown,recurring,assumption,opex.operator_inr_month,opex.operator_fte_per_dt,,4074.0,,9000.0,,21336.0,C
+operator,prospective DISCOM,water operator,2026-12-24,month,12,,recurring or unknown,recurring,assumption,opex.operator_inr_month,opex.operator_fte_per_dt,,4074.0,,9000.0,,21336.0,D
+operator,prospective DISCOM,water operator,2026-12-24,month,12,,recurring or unknown,recurring,assumption,opex.operator_inr_month,opex.operator_fte_per_dt,,4074.0,,9000.0,,21336.0,E
+maintenance,prospective DISCOM,water operator,2026-12-24,month,12,,recurring or unknown,recurring,assumption,opex.maintenance_inr_month_per_dt,,,3600.0,,12000.0,,36000.0,B
+maintenance,prospective DISCOM,water operator,2026-12-24,month,12,,recurring or unknown,recurring,assumption,opex.maintenance_inr_month_per_dt,,,3600.0,,12000.0,,36000.0,C
+maintenance,prospective DISCOM,water operator,2026-12-24,month,12,,recurring or unknown,recurring,assumption,opex.maintenance_inr_month_per_dt,,,3600.0,,12000.0,,36000.0,D
+maintenance,prospective DISCOM,water operator,2026-12-24,month,12,,recurring or unknown,recurring,assumption,opex.maintenance_inr_month_per_dt,,,3600.0,,12000.0,,36000.0,E
+training,prospective DISCOM,water operator,2026-12-24,DT/year,1,,recurring or unknown,unconfirmed,missing,,,,,,,,,B
+training,prospective DISCOM,water operator,2026-12-24,DT/year,1,,recurring or unknown,unconfirmed,missing,,,,,,,,,C
+training,prospective DISCOM,water operator,2026-12-24,DT/year,1,,recurring or unknown,unconfirmed,missing,,,,,,,,,D
+training,prospective DISCOM,water operator,2026-12-24,DT/year,1,,recurring or unknown,unconfirmed,missing,,,,,,,,,E
+travel,prospective DISCOM,water operator,2026-12-24,DT/year,1,,recurring or unknown,unconfirmed,missing,,,,,,,,,B
+travel,prospective DISCOM,water operator,2026-12-24,DT/year,1,,recurring or unknown,unconfirmed,missing,,,,,,,,,C
+travel,prospective DISCOM,water operator,2026-12-24,DT/year,1,,recurring or unknown,unconfirmed,missing,,,,,,,,,D
+travel,prospective DISCOM,water operator,2026-12-24,DT/year,1,,recurring or unknown,unconfirmed,missing,,,,,,,,,E
+substitute_cover,prospective DISCOM,water operator,2026-12-24,DT/year,1,,recurring or unknown,unconfirmed,missing,,,,,,,,,B
+substitute_cover,prospective DISCOM,water operator,2026-12-24,DT/year,1,,recurring or unknown,unconfirmed,missing,,,,,,,,,C
+substitute_cover,prospective DISCOM,water operator,2026-12-24,DT/year,1,,recurring or unknown,unconfirmed,missing,,,,,,,,,D
+substitute_cover,prospective DISCOM,water operator,2026-12-24,DT/year,1,,recurring or unknown,unconfirmed,missing,,,,,,,,,E
+remote_support,prospective DISCOM,DISCOM,2026-12-24,DT/year,1,,recurring or unknown,unconfirmed,missing,,,,,,,,,D
+remote_support,prospective DISCOM,DISCOM,2026-12-24,DT/year,1,,recurring or unknown,unconfirmed,missing,,,,,,,,,E
+forecast_support,prospective DISCOM,DISCOM,2026-12-24,DT/year,1,,recurring or unknown,unconfirmed,missing,,,,,,,,,E
